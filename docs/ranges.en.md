@@ -1,0 +1,40 @@
+# Ranges and run logs
+
+[Dansk](baner.md) · **English** · [Macros](../README.en.md) · [Installation](setup.en.md)
+
+| Source code | Run log |
+|---|---|
+| [Cops-Beginner](../arkiv/Cops-Beginner/Guldrunde-1300/cops_beginner_gold.py) | [102438_copsPlay](../arkiv/Cops-Beginner/Guldrunde-1300/102438_copsPlay/status.json) |
+| [Cops-Intermediate](../arkiv/Cops-Intermediate/Guldrunde-1800/copsInt_gold.py) | [110320_copsIntPlay](../arkiv/Cops-Intermediate/Guldrunde-1800/110320_copsIntPlay/status.json) |
+| [Cops-Advanced](../arkiv/Cops-Advanced/Guldrunde-3000/copsAdv_gold.py) | [112522_copsAdvPlay](../arkiv/Cops-Advanced/Guldrunde-3000/112522_copsAdvPlay/status.json) |
+| [Cops-Master](../arkiv/Cops-Master/Guldrunde-5000/copsMaster_gold.py) | [123752_copsMasterPlay](../arkiv/Cops-Master/Guldrunde-5000/123752_copsMasterPlay/status.json) |
+| [Market-Intermediate](../arkiv/Market-Intermediate/Kildekopi/fruitplay.py) | [Guldrunde-7-450](../arkiv/Market-Intermediate/Guldrunde-7-450/status.json) |
+| [Market-Advanced](../arkiv/Market-Advanced/Guldrunde-10-916/advanced.py) | [041606_adv](../arkiv/Market-Advanced/Guldrunde-10-916/041606_adv/status.json) |
+| [Market-Master](../arkiv/Market-Master/Guldrunde-13-660/master.py) | [044744_master](../arkiv/Market-Master/Guldrunde-13-660/044744_master/status.json) |
+| [Hunting-Beginner](../arkiv/Hunting-Beginner/Guldrunde-2550/hunt.py) | [051527_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051527_huntPlay/status.json) · [051636_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051636_huntPlay/status.json) |
+| [Hunting-Intermediate](../arkiv/Hunting-Intermediate/Guldrunde-5000/hunt_int.py) | [060943_huntIntPlay](../arkiv/Hunting-Intermediate/Guldrunde-5000/060943_huntIntPlay/status.json) |
+| [Hunting-Advanced](../arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | [082237_huntAdvPlay](../arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json) |
+| [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
+| [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
+
+## Cops & Robbers
+
+The macro recognises the retry menu and waits for a score of zero and a moving countdown. The Bullseyes label shifts ten pixels when the counter reaches two digits. Check both positions if detection fails at 10.
+
+The Master log uses the format `[event, score, multiplier, remaining game time in ms, elapsed PC time in ms]`.
+
+## Market
+
+The code checks the timer and the fruit stand sign. The counter can remain visible after the camera leaves the challenge. A Bullseye earns a 0.500 s bonus, so the clock can jump backwards. Use the final time on the results screen when comparing runs.
+
+## Hunting
+
+The [launcher](../motor/hunting.py) selects the correct version of `hunt_int.py` for Intermediate and Advanced. Advanced splits image matching across multiple threads. Beginner has two logs, one up to the pause and another after the challenge resumed.
+
+## Zombie
+
+The macro checks the camera angle at the start. Intermediate uses a separate reader for the red timer in the final seconds. If the macro pauses the game, resume the challenge and let time expire to see the result.
+
+## Experiments without gold
+
+[Hunting Master](../arkiv/Hunting-Master) and [Saloon Beginner](../arkiv/Saloon-Beginner) are in the archive. Use `python baner.py trin 1` through `trin 12` to inspect Saloon. Each timestamp is relative to the start of the selected step. The [12 steps](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) were recorded in different rounds and cannot be replayed as a single recording.
