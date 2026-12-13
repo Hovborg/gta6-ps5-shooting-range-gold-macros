@@ -1,0 +1,42 @@
+{
+  "stage": 12,
+  "phase": "fejl",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.234
+  ],
+  "elapsed": 1629.706,
+  "start_ms": 52251.45,
+  "events": [
+    {
+      "stage": 12,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 52413.957,
+      "confirmed_ms": 52414.32
+    },
+    {
+      "stage": 12,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 52924.511,
+      "confirmed_ms": 53006.968
+    },
+    {
+      "stage": 12,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 53449.361,
+      "confirmed_ms": 53449.481
+    }
+  ]
+}

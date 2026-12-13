@@ -1,0 +1,97 @@
+"""Fast checks for an archived 1280x720 GTA VI Saloon Beginner layout."""
+from frames import *
+from score_guard import gain
+def points_differ(a,b):
+    delta=gain(a,b)
+    return delta is not None and 0<delta<=750 and delta%25==0
+def normscore(a,b):
+    return round(cv.minMaxLoc(cv.matchTemplate(a,b,cv.TM_CCOEFF_NORMED))[1],3)
+def contrast(ar):
+    f=ar.astype(np.float32)
+    return f-cv.GaussianBlur(f,(5,5),1.45)
+def label(g):
+    return contrast(g[516:543,1118:1214])
+ten_screen=cv.imread(str(BASE/'000905_round100/20c.png'),0)
+double_label=label(ten_screen)
+def hud_screen(g,rgb,ref):
+    title=label(g)
+    if max(normscore(title,h) for h in (*ref['hud'],double_label))<=.82:return False
+    if normscore(g[72:100,556:723],ref['header'])>=.55:return False
+    if normscore(contrast(g[646:668,1167:1257]),contrast(ref['retry']))>=.6:return False
+    r,g,b=cv.split(rgb[637:663,1164:1259])
+    white=int(np.count_nonzero((r>154)&(b>150)&(g>150)))
+    red=(r>150)&(b<108)&(g<105)
+    if white>160 and int(red.sum())<60:return True
+    # Saloon's clock flashes red during the last five seconds.
+    return white<60 and 180<int(red.sum())<860 and all(chunk.sum()>22 for chunk in np.array_split(red,4,axis=1))
+yy,xx=np.mgrid[:40,:160]
+bins=((yy//8)*20+(xx//8))*9
+def directions(small):
+    gx=cv.Sobel(small,cv.CV_32F,1,0,ksize=3)
+    gy=cv.Sobel(small,cv.CV_32F,0,1,ksize=3)
+    mag,orientation=cv.cartToPolar(gx,gy,angleInDegrees=True)
+    group=bins+np.floor((orientation+10)/20).astype(np.int32)%9
+    counts=np.bincount(group.ravel(),weights=mag.ravel(),minlength=900)
+    cells=counts.reshape(100,9).astype(np.float32)
+    cells/=np.sqrt(np.sum(cells*cells,axis=1,keepdims=True)+10000)
+    return cv.normalize(cells,None).ravel()
+def architecture(g):
+    small=cv.resize(g[60:300,100:1100],(160,40),interpolation=cv.INTER_AREA)
+    h=directions(small)
+    light=cv.resize(small,(40,10),interpolation=cv.INTER_AREA).astype(np.float32)
+    c=cv.normalize(light-light.mean(),None).ravel()
+    return h,c
+def score(g,ref):
+    h,c=architecture(g)
+    a=np.einsum('ij,j->i',ref['hog'],h)
+    b=np.einsum('ij,j->i',ref['light'],c)
+    # Compare both signatures to the SAME source frame.
+    return float(np.max(np.minimum(a-.80,b-.50))),float(a.max()),float(b.max())
+
+def similar(g,rect,r):
+    x,y,a,b=rect
+    return normscore(g[y:b,x:a],r[y:b,x:a])
+class Saloon:
+    def __init__(self):
+        with np.load(BASE/'saloon315.npz',allow_pickle=False) as pack:
+            self.r={k:pack[k] for k in pack.files}
+        self.finish=cv.imread(str(BASE/'231503_round100/result.png'),0)
+        if self.r['hog'].shape!=(315,900):raise ValueError('forkert referencebank')
+        evening=BASE/'evening.npz'
+        if evening.exists():
+            with np.load(evening,allow_pickle=False) as pack:
+                for k in ('hog','light'):
+                    self.r[k]=np.vstack([self.r[k],pack[k]])
+    def hud(self,f):
+        return hud_screen(f.gray,f.rgb,self.r)
+    def active(self,f):
+        return self.hud(f) and score(f.gray,self.r)[0]>=0
+    def restart(self,f):
+        return (similar(f.gray,(556,72,723,100),self.r['restart_screen'])>.82 and
+            similar(f.gray,(1167,646,1257,668),self.r['restart_screen'])>.75 and
+            similar(f.gray,(560,110,720,151),self.r['restart_screen'])>.80)
+    def complete(self,f):
+        return (self.finish is not None and
+                similar(f.gray,(556,72,723,100),self.finish)>.90 and
+                similar(f.gray,(539,106,741,155),self.finish)>.89 and
+                similar(f.gray,(1167,646,1257,668),self.finish)>.85)
+    def paused_restart(self,f):
+        return similar(f.gray,(940,104,1260,239),self.r['pause_restart'])>.96
+    def paused(self,f):
+        return similar(f.gray,(940,104,1260,239),self.r['pause_default'])>.96
+    def go(self,f):
+        return similar(f.gray,(565,188,708,272),self.r['go'])>.73
+    def number(self,f):
+        q=f.gray[518:541,1234:1250]
+        values=[normscore(q,x) for x in self.r['digits']]
+        return int(np.argmax(values)) if max(values)>.87 else -1
+    def bar(self,f):
+        ar=f.rgb[577:585,1118:1258].astype(np.int16)
+        n=int(np.sum(((ar[:,:,0]-ar[:,:,1])>35).sum(axis=0)>=4))
+        return round(n/28) if abs(n-28*round(n/28))<=4 else -1
+    def inspect(self,f):
+        t=ms()
+        panel=self.hud(f)
+        confidence=score(f.gray,self.r)[0] if panel else None
+        return dict(panel=panel,scene=confidence is not None and confidence>=0,margin=None if confidence is None else round(confidence,4),
+                    count=self.number(f) if panel else None,bar=self.bar(f) if panel else None,analysis_ms=round(ms()-t,4))

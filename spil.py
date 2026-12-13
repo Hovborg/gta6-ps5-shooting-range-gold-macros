@@ -1,0 +1,84 @@
+"""Prøv én arkiveret bane. Kun --live med den kontrollerede klient tillader input."""
+import argparse
+import json
+from pathlib import Path
+import runpy
+import sys
+
+from baner import INDEX, ROOT, check_row
+
+MOTOR = ROOT / "motor"
+sys.path.insert(0, str(MOTOR))
+import lokale_filer as local
+
+
+def references(name, refs):
+    files = json.loads((ROOT / "referencer.json").read_bytes())[name]
+    if name.startswith(("Cops-", "Hunting-")):
+        if (refs / "timing_live" / "saloon315.npz").is_file():
+            files.extend(["timing_live/saloon315.npz", "timing_live/000905_round100/20c.png"])
+        else:
+            files.extend(["timing_live/" + s + ".png" for s in ("enkelt", "dobbelt", "resultat")])
+    return sorted(set(files))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("bane", choices=list(INDEX))
+    parser.add_argument("--data", type=Path, default=ROOT / "lokalt" / "work",
+                        help="Lokal datamappe med timing_live, ranch og fruitclock")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--filer", action="store_true", help="Vis kendte referencefiler uden forbindelse")
+    mode.add_argument("--billede", type=Path, help="Prøv åbningen på ét billede uden controller")
+    mode.add_argument("--live", type=Path, metavar="PSCONNECTOR.PY",
+                      help="Send input til det aktive lokale PS5-vindue. Kontrollér bane og niveau først.")
+    args = parser.parse_args()
+    if (ROOT / "work").exists() or (ROOT / "work").is_symlink():
+        raise ValueError("Flyt mappen work ud af projektroden. Brug lokalt/work som datamappe.")
+    row = INDEX[args.bane]
+    check_row(args.bane, row)
+    files = references(args.bane, args.data)
+    missing = [file for file in files if not (args.data / file).is_file()]
+    if args.filer:
+        for file in files:
+            print("mangler" if file in missing else "     OK", file)
+        print(f"{len(missing)} af {len(files)} kendte filer mangler.")
+        return
+    if missing:
+        raise ValueError(f"{len(missing)} lokale referencer mangler, bl.a. {missing[0]}. "
+                         "Se --filer og docs/opsaetning.md.")
+    local.configure(args.data, args.live, args.billede)
+    local.guard()
+    # De fælles moduler ligger i tidligere runders mapper. Niveauets udgave har førsteprioritet.
+    script = ROOT / row["kode"]
+    shared = ["Market-Intermediate", "Market-Advanced", "Hunting-Beginner",
+              "Hunting-Advanced", "Cops-Master"]
+    paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
+    sys.path[1:1] = [str(path) for path in dict.fromkeys(paths)]
+    import session
+    import fruit
+    import check_market_frames
+    # Hold data ude af Pythons importsti, også når billeder og kildetekst ligger sammen.
+    fruit.archive = check_market_frames.read
+    if args.live is None:
+        session.Session.save = lambda self: None
+        print("Offlineprøve • ingen forbindelse til PS5")
+    if args.bane.startswith("Hunting-"):
+        from hunting import play
+        play(args.bane)
+    else:
+        sys.argv = [str(script), "0", "retry"]
+        runpy.run_path(str(script), run_name="__main__")
+    if args.live is None:
+        raise ValueError("Ingen startkommando foreslået. Kontrollér menu og niveau.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except local.OfflineStop as done:
+        print(done)
+    except KeyboardInterrupt:
+        sys.exit("Stoppet.")
+    except (ModuleNotFoundError, OSError, RuntimeError, ValueError) as error:
+        sys.exit(f"Afbrudt • {error}")

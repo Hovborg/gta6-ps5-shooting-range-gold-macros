@@ -1,0 +1,64 @@
+{
+  "stage": 6,
+  "phase": "fejl",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.2
+  ],
+  "elapsed": 1850.001,
+  "start_ms": 25710.56,
+  "events": [
+    {
+      "stage": 6,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 25873.691,
+      "confirmed_ms": 25873.859
+    },
+    {
+      "stage": 6,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        -1
+      ],
+      "at_ms": 26381.385,
+      "confirmed_ms": 26381.56
+    },
+    {
+      "stage": 6,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        0
+      ],
+      "at_ms": 26582.327,
+      "confirmed_ms": 26582.448
+    },
+    {
+      "stage": 6,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 26914.565,
+      "confirmed_ms": 26995.977
+    },
+    {
+      "stage": 6,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 27132.056,
+      "confirmed_ms": 27132.182
+    }
+  ]
+}

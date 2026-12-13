@@ -1,0 +1,42 @@
+{
+  "stage": 2,
+  "phase": "afvigelse",
+  "settings": [
+    0.35,
+    0.46,
+    1,
+    0.24,
+    1
+  ],
+  "elapsed": 1640.394,
+  "start_ms": 5110.4,
+  "events": [
+    {
+      "stage": 2,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 5211.293,
+      "confirmed_ms": 5211.471
+    },
+    {
+      "stage": 2,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 5700.271,
+      "confirmed_ms": 5700.408
+    },
+    {
+      "stage": 2,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 6261.293,
+      "confirmed_ms": 6261.479
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "position": 9,
+    "file": "Skive-09-234747_round100.json",
+    "sha256": "08d09043731db71d21f25343caf39bbc2365e8c6b1a36b5b238797c10dd06874",
+    "score": [
+      825,
+      925
+    ],
+    "counter": [
+      7,
+      8
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 12,
+    "file": "Skive-12-234747_round100.json",
+    "sha256": "d301ae5ae736b0d9daa0104d2b2722f9befdb118a8f2cda66416812e98929b61",
+    "score": [
+      950,
+      1050
+    ],
+    "counter": [
+      8,
+      9
+    ],
+    "original": "Bullseye"
+  }
+]

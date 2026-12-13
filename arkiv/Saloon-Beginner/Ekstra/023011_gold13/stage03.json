@@ -1,0 +1,32 @@
+{
+  "stage": 3,
+  "phase": "late",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.4
+  ],
+  "elapsed": 808.003,
+  "start_ms": 11590.24,
+  "events": [
+    {
+      "stage": 3,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 11710.609,
+      "confirmed_ms": 11710.756
+    },
+    {
+      "stage": 3,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 12398.096,
+      "confirmed_ms": 12398.239
+    }
+  ]
+}

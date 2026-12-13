@@ -1,0 +1,105 @@
+{
+  "game": "GTA VI · Saloon Beginner · PS5",
+  "session": "000905_round100",
+  "stages": [
+    {
+      "stage": 1,
+      "points": 125,
+      "bullseyes": 1,
+      "result": "Skive-01.png",
+      "recording": "stage01.json",
+      "sha256": "3d0faa84e65fb70b0324d710e2ddd6b63662640ab5a9d45c60ab9cca9a70cd52",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 2,
+      "points": 250,
+      "bullseyes": 2,
+      "result": "Skive-02.png",
+      "recording": "stage02.json",
+      "sha256": "5bfdb7ad49f96c87e2749a76fba2c4dc082b7c2241915388cbd31252cc7ec6c8",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 3,
+      "points": 350,
+      "bullseyes": 3,
+      "result": "Skive-03.png",
+      "recording": "stage03.json",
+      "sha256": "372a4453565d9b97a575d6998b557780e1be6f7fa4405f36de1efc917fa69628",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 4,
+      "points": 550,
+      "bullseyes": 4,
+      "result": "Skive-04.png",
+      "recording": "stage04.json",
+      "sha256": "2fc5d7b678d3b0a5f0ef37008f1107fe8c970e82f85a93ef2738862468868247",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 5,
+      "points": 750,
+      "bullseyes": 5,
+      "result": "Skive-05.png",
+      "recording": "stage05.json",
+      "sha256": "5dce9db5d9a602b9f22ad6c5b230d3384dda63cba63892c56bda733e7d0382b5",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 6,
+      "points": 950,
+      "bullseyes": 6,
+      "result": "Skive-06.png",
+      "recording": "stage06.json",
+      "sha256": "a25f47af01c0995a0f9470d18b616b5696c9b08c5b1a67cf80041c6ca90429be",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 7,
+      "points": 1150,
+      "bullseyes": 7,
+      "result": "Skive-07.png",
+      "recording": "stage07.json",
+      "sha256": "516f20816b4173ba18a71dad6c833a4c6fed5702a17cd9910f306379a411ad0e",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 8,
+      "points": 1200,
+      "bullseyes": 7,
+      "result": "Skive-08.png",
+      "recording": "stage08.json",
+      "sha256": "7d34430911d19ec6f493adac7d96a515c2a07d0638fcf5656c8957240268a6c7",
+      "verified_bullseye": false
+    },
+    {
+      "stage": 9,
+      "points": 1500,
+      "bullseyes": 8,
+      "result": "Skive-09.png",
+      "recording": "stage09.json",
+      "sha256": "5080a7ff557719bb4ddd2c1098d831238c8995d5f2074645b844cdd8a6ab9dc9",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 10,
+      "points": 1800,
+      "bullseyes": 9,
+      "result": "Skive-10.png",
+      "recording": "stage10.json",
+      "sha256": "bd86bd8fdcf6ca90615eeb532805558fde0746b4a977fd2fb993c2b439ccbf2f",
+      "verified_bullseye": true
+    },
+    {
+      "stage": 11,
+      "points": 2100,
+      "bullseyes": 10,
+      "result": "Skive-11.png",
+      "recording": "stage11.json",
+      "sha256": "cfdc18789de8584093b3f077d0fd2fe2584663f3c6e1bc94e9f86ee050f1f951",
+      "verified_bullseye": true
+    }
+  ]
+}

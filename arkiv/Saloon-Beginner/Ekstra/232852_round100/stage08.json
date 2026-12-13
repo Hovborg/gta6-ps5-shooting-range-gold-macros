@@ -1,0 +1,45 @@
+{
+  "stage": 8,
+  "phase": "tom visning",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.225
+  ],
+  "elapsed": 1172.849,
+  "start_ms": 36690.6,
+  "events": [
+    {
+      "stage": 8,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 36853.774,
+      "confirmed_ms": 36853.997
+    },
+    {
+      "stage": 8,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        -1
+      ],
+      "at_ms": 37362.109,
+      "confirmed_ms": 37362.284
+    },
+    {
+      "stage": 8,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        0
+      ],
+      "at_ms": 37587.881,
+      "confirmed_ms": 37588.044
+    }
+  ]
+}

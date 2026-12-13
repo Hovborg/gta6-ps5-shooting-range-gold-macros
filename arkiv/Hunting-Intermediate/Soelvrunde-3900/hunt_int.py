@@ -1,0 +1,347 @@
+"""GTA VI Story Mode. Cartoon groups on the Hunting Intermediate board."""
+from hunt import *
+from market_advanced_score import _upper_right
+
+artwork=[
+ ('h7',678,346,26,23,48,10),
+ ('h39',757,319,21,19,32,8),
+ ('h39',805,347,22,50,12,6),
+ ('h71',639,365,45,103,23,13),
+ ('h91',646,424,35,75,12,8),
+ ('h91',808,374,30,23,45,10),
+ ('h7',648,346,20,48,5,6),
+ ('h75',746,349,45,103,23,13),
+ ('052025_huntIntPlay/h21',626,329,25,22,32,8),
+ ('052025_huntIntPlay/h46',644,360,22,51,10,5),
+ ('052025_huntIntPlay/h0',825,388,31,76,15,8),
+ ('052025_huntIntPlay/h95',736,322,22,18,29,7),
+ ('052025_huntIntPlay/h82',649,358,22,51,9,5),
+ ('052155_huntIntPlay/h11',690,368,16,46,6,5),
+ ('052155_huntIntPlay/h110',759,404,26,56,11,7),
+ ('052155_huntIntPlay/h19',692,368,18,43,9,5),
+ ('052155_huntIntPlay/h106',844,419,25,57,9,8),
+ ('052415_huntIntPlay/h0',523,348,27,24,44,9),
+ ('052510_huntIntPlay/h12',592,354,26,47,10,7),
+ ('053000_huntIntPlay/focus',827,332,30,34,48,11),
+ ('053000_huntIntPlay/focus',657,362,36,77,18,9),
+ ('053000_huntIntPlay/focus',727,307,23,52,16,6),
+ ('053000_huntIntPlay/f3',889,337,29,39,46,11),
+ ('052926_huntIntPlay/focus2',641,350,28,34,41,11),
+ ('053242_huntIntPlay/h31',834,363,44,114,20,13),
+ ('053133_huntIntPlay/h67',823,315,26,25,48,11),
+ ('053133_huntIntPlay/h71',552,339,26,25,45,11),
+ ('053133_huntIntPlay/h110',652,363,27,19,43,11),
+ ('054030_huntIntPlay/h243',781,320,19,17,28,8),
+ ('054030_huntIntPlay/h243',686,348,16,42,7,6),
+ ('054030_huntIntPlay/h167',609,360,27,25,48,11),
+ ('054030_huntIntPlay/h167',687,366,24,52,12,7),
+ ('054030_huntIntPlay/h167',799,413,31,72,17,10),
+ ('054030_huntIntPlay/h94',853,394,26,70,14,9),
+ ('054030_huntIntPlay/h208',886,396,28,70,14,9),
+ ('054030_huntIntPlay/h105',674,371,17,47,5,6),
+ ('054753_huntIntPlay/h87',694,331,41,108,21,14),
+ ('054753_huntIntPlay/h51',644,334,17,15,23,8),
+ ('054753_huntIntPlay/h51',688,360,16,45,7,6),
+ ('054753_huntIntPlay/h163',658,342,22,22,42,10),
+ ('054753_huntIntPlay/h303',671,391,23,64,10,9),
+ ('054753_huntIntPlay/h219',491,318,15,15,23,7),
+ ('054753_huntIntPlay/h139',814,322,24,22,42,10),
+ ('054753_huntIntPlay/h0',635,297,22,22,42,10),
+ ('054753_huntIntPlay/h139',675,380,25,68,12,10),
+ ('054753_huntIntPlay/h11',698,375,18,46,8,7),
+ ('055023_huntIntPlay/h7',677,367,24,21,48,11),
+ ('055023_huntIntPlay/h147',648,351,18,14,33,8),
+ ('055023_huntIntPlay/h147',875,354,18,16,30,8),
+ ('055023_huntIntPlay/h215',694,405,23,49,12,10),
+ ('055023_huntIntPlay/h227',620,354,26,22,44,11),
+ ('055023_huntIntPlay/h287',759,366,17,45,7,7),
+ ('055023_huntIntPlay/h323',824,338,38,100,23,14),
+ ('055023_huntIntPlay/h255',674,379,17,42,7,7),
+ ('055344_huntIntPlay/h64',656,351,36,101,17,14),
+ ('055344_huntIntPlay/h67',817,330,37,97,16,14),
+ ('055344_huntIntPlay/h143',540,302,17,16,36,8),
+ ('055344_huntIntPlay/h199',714,374,19,53,11,10),
+ ('055624_huntIntPlay/h119',628,351,18,16,30,8),
+ ('055624_huntIntPlay/h167',685,385,20,45,11,10),
+ ('055624_huntIntPlay/h77',543,398,21,65,13,9),
+ ('055624_huntIntPlay/h215',581,362,14,39,4,6),
+ ('055624_huntIntPlay/h219',658,361,15,39,4,6),
+ ('055624_huntIntPlay/h219',752,335,15,14,26,7),
+ ('055624_huntIntPlay/h203',650,345,18,16,31,9),
+ ('055624_huntIntPlay/h77',686,346,26,22,44,10),
+ ('055840_huntIntPlay/h119',642,346,19,17,30,9),
+ ('055840_huntIntPlay/h103',676,314,19,16,30,9),
+ ('055840_huntIntPlay/h83',642,356,23,22,39,11),
+ ('055840_huntIntPlay/h156',690,376,25,20,47,11),
+ ('055840_huntIntPlay/h68',524,402,17,61,8,10)]
+
+@lru_cache(maxsize=1)
+def daytime():
+    a=art(pic('054753_huntIntPlay/h87'))
+    b=art(pic('054753_huntIntPlay/h163'))
+    c=art(pic('055344_huntIntPlay/h131'))
+    d=art(pic('055840_huntIntPlay/h159'))
+    return [(d[160:228,263:320],547,173),(d[217:278,481:575],765,230),(c[184:259,222:291],446,199),
+            (a[183:246,576:646],423,173),(a[197:257,721:778],568,187),
+            (b[186:256,305:366],576,186),(b[205:256,373:439],644,205)]
+
+def board(g):
+    r=stand(g)
+    if max(r)[0]>.823:return r
+    for template,l,t in daytime():
+        _,v,_,(x,y)=cv.minMaxLoc(cv.matchTemplate(g[55:455,62:1155],template,cv.TM_CCOEFF_NORMED))
+        r.append((round(v,3),x+62-l,y+55-t))
+    return r if max(r)[0]>.822 and abs(max(r)[1])<431 and abs(max(r)[2])<158 else [(0.,0,0)]
+
+def arcade(a):
+    return read_hud(a).time_ms and max(board(art(a)))[0]>.81
+
+def tinted(a):
+    b,g,r=np.median(a[145:260:6,250:970:6],axis=(0,1))
+    return b>g+9 and r>=g+3
+
+def slow_game(p,c):
+    c.guard()
+    try:
+        p.press('l3')
+        p.tap('r3',.08)
+    finally:p.release('l3')
+
+def zoom_tick(p,c,dx,dy):
+    a,b=abs(dx),abs(dy)
+    if b<8:dy=0
+    if a<9:dx=0
+    sx=np.sign(dx)
+    sy=np.sign(dy)
+    if b>a*.93 and b>=9:
+        mag=.934
+        x=float(np.clip(dx*.81/b,-.76,.76))
+        y=sy*mag
+        dt=min(.338,.144+.00254*b+(abs(x)*.027))
+    elif a>70:
+        x=.971*sx
+        y=float(np.clip(dy*1.78/a,-.79,.79))
+        dt=.123+.00114*a if a<147 else .186+.000699*a
+    elif a>=26:
+        x=.91*sx
+        y=float(np.clip(.038*dy,-.83,.83))
+        dt=.11+.00138*a
+    else:
+        if a<9 and b<9:return shift(p,c,int(sx*a) if a>4 else 0,int(sy*b) if b>4 else 0)
+        x=.78*np.sign(dx)
+        y=.62*np.sign(dy)
+        if x and y:x*=.90
+        dt=.108+.00135*max(a,b)
+    c.guard()
+    try:
+        p.stick('right',float(x),float(y))
+        sleep(dt)
+    finally:p.stick('right',0,0)
+    sleep(.153 if a<90 else .17)
+
+@lru_cache(maxsize=112)
+def icon(i):
+    key,x,y,w,u,v,r=artwork[i]
+    return art(pic(('051759_huntIntPlay/' if '/' not in key else '')+key))[y-u:y+v,x-w:x+w].copy()
+
+def icons_in(g,slow=False):
+    region=g[144:507,260:1060]
+    results=[]
+    for i,(_,_,_,w,u,v,_) in enumerate(artwork):
+        if not slow and (19<=i<=23 or 30<=i<=32):continue
+        if slow and i<19 and i not in (1,2,3,7,9,16):continue
+        heat=cv.matchTemplate(region,icon(i),cv.TM_CCOEFF_NORMED)
+        _,score,_,(x,y)=cv.minMaxLoc(heat)
+        results.append((round(score,3),260+x+w,144+y+u,i))
+        if score>.80:
+            for _ in range(2):
+                heat[max(0,y-18):y+19,max(0,x-23):x+24]=0
+                _,score,_,(x,y)=cv.minMaxLoc(heat)
+                if score<.797:break
+                results.append((round(score,3),260+x+w,144+y+u,i))
+    return results
+
+@lru_cache(maxsize=108)
+def coarse(i):
+    a=icon(i)
+    return cv.resize(a[:a.shape[0]//2*2,:a.shape[1]//2*2],None,fx=.5,fy=.5,interpolation=cv.INTER_AREA)
+
+def edges(a):
+    x=a.astype(np.float32)
+    return cv.subtract(x,cv.GaussianBlur(x,(11,11),2.7))
+
+@lru_cache(maxsize=108)
+def half(i):return edges(coarse(i))[1:-1,1:-1]
+
+def quick(g,slow=False):
+    region=g[144:508,260:1060]
+    rough=cv.resize(region,None,fx=.5,fy=.5,interpolation=cv.INTER_AREA)
+    hits=[(0.,0,0,0)]
+    contrast_g=edges(rough)
+    for i,(_,_,_,w,u,v,_) in enumerate(artwork):
+        if not slow and (19<=i<=23 or 30<=i<=32):continue
+        if slow and i<19 and i not in (1,2,3,7,9,16):continue
+        if i==41:continue
+        heat=cv.matchTemplate(contrast_g,half(i),cv.TM_CCOEFF_NORMED)
+        for _ in range(4):
+            _,score,_,(x,y)=cv.minMaxLoc(heat)
+            if score<.535:break
+            heat[max(0,y-9):y+10,max(0,x-12):x+13]=0
+            x-=1
+            y-=1
+            l=max(0,x*2-4)
+            t=max(0,y*2-4)
+            part=region[t:y*2+u+v+5,l:x*2+w*2+5]
+            _,q,_,(dx,dy)=cv.minMaxLoc(cv.matchTemplate(part,icon(i),cv.TM_CCOEFF_NORMED))
+            if q>=.674 and score>=.678:
+                q=max(q,min(.918,score*.57+q*.43+.09))
+            hits.append((round(q,3),260+l+dx+w,144+t+dy+u,i))
+    return hits
+
+def series(c,p,snap,seconds=60,win=5000):
+    start=ms()
+    count=0
+    seen=0
+    pending=0
+    noscore=0
+    in_group=0
+    active_until=0
+    last_refresh=-1
+    last_change=0
+    press_at=0
+    refreshing=False
+    previous=None
+    last_win=start-600
+    last_home=0
+    last_seen=0
+    absent=0
+    for i in range(len(artwork)):icon(i)
+    while ms()<start+seconds*1000:
+        c.guard()
+        f=capture(p)
+        a=f.bgr
+        h=read_hud(a)
+        if h.score is None or h.time_ms is None or not c.s.hud(f):
+            if not c.s.hud(f) or pending>=5:return
+            sleep(.095)
+            pending+=1
+            continue
+        if h.time_ms<470:return
+        if 470<=h.time_ms<1230 and h.score<3200:return
+        if h.score>=win:
+            sleep(h.time_ms/1000+.1)
+            return
+        pending=0
+        q,z,w=max(board(f.gray))
+        if q<.823 and count==0:
+            print('Different start angle',q,z,w)
+            return
+        absent=absent+1 if q<.787 else 0
+        if absent>7:return
+        slow=tinted(a)
+        if slow and 0<active_until<ms():
+            active_until=0
+            slow_game(p,c)
+            sleep(.47)
+            continue
+        number=_upper_right(a)
+        if number==0:
+            refreshing=True
+        if number==5 and refreshing:
+            refreshing=False
+            press_at=ms()+430
+        if count==0 and h.time_ms>57000 and (abs(z-104)>42 or abs(w-13)>36):
+            shift(p,c,max(-295,min(295,z-104)),max(-80,min(80,w-13)))
+            count+=1
+            continue
+        options=quick(f.gray,slow)
+        def rank(t):
+            v,x,y,j=t
+            kind=1 if j in (0,1,5,8,11,17,19,22,23,25,26,27,28,30,37,39,41,42,43,46,47,48,50,56,58,63,64,65,66,67,68,69) else 2 if j in (3,7,24,36,52,54,55) else 3
+            keep=.345 if kind==previous else 0
+            if j in (0,5,17,19,22,23,25,26,27,30):keep+=.08
+            accepted=(v>=.81 or (v>=.747 and kind==previous and abs(x-640)<48 and abs(y-360)<45 and ms()-last_seen<910))
+            return (accepted,v+keep-.0034*(abs(x-640)+abs(y-360)))
+        options.sort(key=rank)
+        value,x,y,idx=options[-1]
+        tag='h'+str(count)
+        c.events.append((tag,h.score,h.multiplier,h.time_ms,q,z,w,value,x,y,idx))
+        count+=1
+        if not rank(options[-1])[0] or abs(x-640)>381 or abs(y-360)>139 or q<.787:
+            if count%4==0:c.pics[tag]=f
+            if (not slow and q>.86 and ms()-last_win>415 and ms()-last_win<1440 and
+                last_change and last_change!=last_refresh and number in (1,2,3) and not refreshing and (h.time_ms>51500 or 42500<h.time_ms<48700 or 34900<h.time_ms<38400 or 23200<h.time_ms<28900 or 15200<h.time_ms<19000 or 8200<h.time_ms<12000) and
+                h.time_ms>3600 and arcade(a)):
+                c.guard()
+                last_refresh=last_change
+                print('gap',tag,number,h.time_ms)
+                c.pics['gap'+str(seen)]=f
+                p.tap('square',.094)
+            if slow and ms()+480<active_until:active_until=ms()+480
+            home=120 if h.time_ms>52000 else 61 if h.time_ms>42900 else 162 if h.time_ms>34000 else 127 if h.time_ms>26600 else 126 if h.time_ms>11500 else 52
+            if q>=.823 and ms()-last_seen>355 and ms()-last_home>1490 and ms()-last_win>519 and (abs(z-home)>67 or abs(w-15)>39):
+                last_home=ms()
+                c.pics[tag]=f
+                shift(p,c,max(-298,min(298,z-home)),max(-74,min(74,w-15)))
+            else:sleep(.058)
+            continue
+        c.pics[tag]=f
+        last_seen=ms()
+        previous=1 if idx in (0,1,5,8,11,17,19,22,23,25,26,27,28,30,37,39,41,42,43,46,47,48,50,56,58,63,64,65,66,67,68,69) else 2 if idx in (3,7,24,36,52,54,55) else 3
+        if 19000<h.time_ms<26900 and not refreshing and _upper_right(a) in (1,2,3,4,5) and not in_group and not slow and idx not in (3,7,24,36,52,54,55):
+            in_group=1
+            active_until=ms()+5400
+            slow_game(p,c)
+            sleep(.395)
+            continue
+        dx,dy=x-640,y-360
+        tol=artwork[idx][-1]
+        if idx in (2,6,9,12,13,15,18,21,29,31,35,38,45,51,53,61,62):
+            dx-=18 if idx in (29,61,62) else 21
+            dy-=11
+            tol=8 if idx not in (29,61,62) else 7
+        if idx in (4,10,14,16,20,32,33,34,40,44,49,57,59,60,70):
+            dx-=32
+            dy-=17
+            tol=11
+        print(tag,idx,value,dx,dy,h.score,h.time_ms)
+        if max(abs(dx),abs(dy))>tol and not (abs(dx)<=tol+1 and abs(dy)<=tol+1 and idx in (0,1,3,5,7,8,11,17,24,25,26,27,28,30,37,39,41,42,43,46,47,48,50,56,58,63,64,65,66,67,68,69)):
+            zoom_tick(p,c,int(dx*1.35) if slow else dx,int(dy*1.32) if slow else dy)
+            continue
+        if ms()-f.received>154 or q<.823:continue
+        if refreshing or ms()<press_at:
+            sleep(.075)
+            continue
+        c.guard()
+        p.tap('r2',.08)
+        if slow:
+            sleep(.115)
+            slow_game(p,c)
+            active_until=0
+        sleep(.395)
+        after,hh=snap('win'+str(seen))
+        previous=None
+        seen+=1
+        if hh.score is None:
+            sleep(.147)
+            after,hh=snap("extra"+str(seen))
+            if hh.score is None:return
+        if hh.score<=h.score:
+            if hh.multiplier and h.multiplier and hh.multiplier<h.multiplier:return
+            sleep(.126)
+            again,k=snap('delay'+str(seen))
+            if k.score is None:return
+            noscore=(noscore+1) if k.score<=h.score else 0
+            if noscore>=2:return
+        else:noscore=0
+        last_win=ms()
+        if not noscore:last_change=last_win
+        if _upper_right(after.bgr)==0:refreshing=True
+        if idx in (3,7,24,36,52,54,55) and not noscore and h.time_ms>34000 and hh.time_ms and arcade(after.bgr) and _upper_right(after.bgr) in (1,2,3,4):
+            c.guard()
+            last_refresh=last_change
+            p.tap('square',.094)
+            for tick in range(2):
+                sleep(.326)
+                probe,r=snap('interval'+str(tick))
+                if r.time_ms is None and not c.s.hud(probe):return

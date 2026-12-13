@@ -1,0 +1,13 @@
+{
+  "stage": 5,
+  "phase": "scene",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.2
+  ],
+  "elapsed": 66.834,
+  "start_ms": 19450.39,
+  "events": []
+}

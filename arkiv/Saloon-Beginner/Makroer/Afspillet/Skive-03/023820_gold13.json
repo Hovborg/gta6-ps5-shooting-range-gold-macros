@@ -1,0 +1,42 @@
+{
+  "stage": 3,
+  "phase": "Bullseye",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.4
+  ],
+  "elapsed": 1320.63,
+  "start_ms": 12060.32,
+  "events": [
+    {
+      "stage": 3,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 12180.659,
+      "confirmed_ms": 12180.91
+    },
+    {
+      "stage": 3,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 12790.71,
+      "confirmed_ms": 12872.119
+    },
+    {
+      "stage": 3,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 12998.733,
+      "confirmed_ms": 12998.899
+    }
+  ]
+}

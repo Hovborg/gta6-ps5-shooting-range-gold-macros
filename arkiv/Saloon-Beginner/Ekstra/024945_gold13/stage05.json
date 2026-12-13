@@ -1,0 +1,32 @@
+{
+  "stage": 5,
+  "phase": "bonus ukendt",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.2
+  ],
+  "elapsed": 662.265,
+  "start_ms": 20820.12,
+  "events": [
+    {
+      "stage": 5,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 20940.666,
+      "confirmed_ms": 20940.815
+    },
+    {
+      "stage": 5,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 21482.236,
+      "confirmed_ms": 21482.38
+    }
+  ]
+}

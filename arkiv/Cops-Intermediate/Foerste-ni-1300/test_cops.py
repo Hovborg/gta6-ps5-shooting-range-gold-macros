@@ -1,0 +1,22 @@
+import unittest
+from cops import *
+
+class Board(unittest.TestCase):
+ def test_hud(self):
+  self.assertEqual(chud(pic('100617_copsPlay/m25')).time_ms,55436)
+  self.assertEqual(chud(pic('100617_copsPlay/end')).time_ms,54519)
+  for n in ('copsFirstMenu','copsPause','copsRetry','roadCR18','huntMasterLeave1','100617_copsPlay/end'):
+   self.assertFalse(allowed(pic(n)),n)
+ def test_placements(self):
+  for key,i,x,y in [('101018_copsPlay/a4',0,568,289),('101056_copsPlay/b',0,715,346),('100921_copsPlay/a30',1,997,280),('100921_copsPlay/a66',2,870,264)]:
+   a=pic(key)
+   self.assertTrue(allowed(a),key)
+   q,xx,yy=piece(art(a),i)
+   self.assertGreater(q,.60,key)
+   self.assertLessEqual(abs(xx-x)+abs(yy-y),5,key)
+ def test_absence(self):
+  for key in ('100617_copsPlay/m25','100921_copsPlay/a9','100749_copsPlay/a0'):
+   for i in range(3):
+    self.assertLess(piece(art(pic(key)),i)[0],.57,key)
+
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,135 @@
+{
+  "Cops-Beginner": {
+    "resultat": 1300,
+    "enhed": "point",
+    "guld": 1200,
+    "kode": "arkiv/Cops-Beginner/Guldrunde-1300/cops_beginner_gold.py",
+    "log": [
+      "arkiv/Cops-Beginner/Guldrunde-1300/102438_copsPlay/status.json"
+    ],
+    "billede_sha256": "985dc3d7368612e646fa42a8adbbcebdb3be55e368ce55d59e6fc855f63fd8ae",
+    "note": "De første fem Bullseyes gav 100 point hver, de næste fire gav 200 hver."
+  },
+  "Cops-Intermediate": {
+    "resultat": 1800,
+    "enhed": "point",
+    "guld": 1750,
+    "kode": "arkiv/Cops-Intermediate/Guldrunde-1800/copsInt_gold.py",
+    "log": [
+      "arkiv/Cops-Intermediate/Guldrunde-1800/110320_copsIntPlay/status.json"
+    ],
+    "billede_sha256": "7146f3bdb46c9509fc7f720085a26046c9a775aaa7a51bf41375b6b95b739cef",
+    "note": "Ved skiftet fra 9 til 10 flyttede tællerens tekst sig ti pixels. Koden håndterer begge placeringer."
+  },
+  "Cops-Advanced": {
+    "resultat": 3000,
+    "enhed": "point",
+    "guld": 3000,
+    "kode": "arkiv/Cops-Advanced/Guldrunde-3000/copsAdv_gold.py",
+    "log": [
+      "arkiv/Cops-Advanced/Guldrunde-3000/112522_copsAdvPlay/status.json"
+    ],
+    "billede_sha256": "b14a888f7ddecd44d2ec7d100a2146e64b4ac3e7c337732e2268946acc2829de",
+    "note": "Højre figur før venstre i åbningen. 15 Bullseyes, ingen strafpoint og 13,697 s tilbage."
+  },
+  "Cops-Master": {
+    "resultat": 5000,
+    "enhed": "point",
+    "guld": 5000,
+    "kode": "arkiv/Cops-Master/Guldrunde-5000/copsMaster_gold.py",
+    "log": [
+      "arkiv/Cops-Master/Guldrunde-5000/123752_copsMasterPlay/status.json"
+    ],
+    "billede_sha256": "fbdcdb123be150fcec5780134a19caafd88c5ea3e7db54545d9e24ac5f2332d4",
+    "note": "COMPLETE viste guld. Der var 20 Bullseyes, ingen strafpoint og 2,853 s tilbage på den sidste pointmåling."
+  },
+  "Market-Intermediate": {
+    "resultat": 7450,
+    "enhed": "ms",
+    "guld": 8000,
+    "kode": "arkiv/Market-Intermediate/Kildekopi/fruitplay.py",
+    "log": [
+      "arkiv/Market-Intermediate/Guldrunde-7-450/status.json"
+    ],
+    "billede_sha256": "703fa0510f1cee4e8b379986a5203fee3f9401fac4ef987d6cb6f037c3c219dc",
+    "note": "Senere kildekopi. Den nøjagtige version ved guldrunden er uafklaret. Fem figurer efterfulgt af seks."
+  },
+  "Market-Advanced": {
+    "resultat": 10916,
+    "enhed": "ms",
+    "guld": 12000,
+    "kode": "arkiv/Market-Advanced/Guldrunde-10-916/advanced.py",
+    "log": [
+      "arkiv/Market-Advanced/Guldrunde-10-916/041606_adv/status.json"
+    ],
+    "billede_sha256": "c7ddd3489b40c33bba49858a888298e492db840faa39aba32d0a2e0c162fd8d7",
+    "note": "15 figurer i én runde. Sidste urprøve i loggen er 11,081 s. Spillet registrerede 10,916 s."
+  },
+  "Market-Master": {
+    "resultat": 13660,
+    "enhed": "ms",
+    "guld": 15000,
+    "kode": "arkiv/Market-Master/Guldrunde-13-660/master.py",
+    "log": [
+      "arkiv/Market-Master/Guldrunde-13-660/044744_master/status.json"
+    ],
+    "billede_sha256": "ce711027bbced7f89c3b2109a923efe75b593e9d9430d8d7d5fb643975109ed9",
+    "note": "18 figurer i én runde. Sluttiden var 1,340 s under grænsen."
+  },
+  "Hunting-Beginner": {
+    "resultat": 2550,
+    "enhed": "point",
+    "guld": 2500,
+    "kode": "arkiv/Hunting-Beginner/Guldrunde-2550/hunt.py",
+    "log": [
+      "arkiv/Hunting-Beginner/Guldrunde-2550/051527_huntPlay/status.json",
+      "arkiv/Hunting-Beginner/Guldrunde-2550/051636_huntPlay/status.json"
+    ],
+    "billede_sha256": "debe9367da22eb51159a14fc9b77d74b8b145fe22714a2c76c9af5a257f978ba",
+    "note": "Log 1 går til pause ved 2.550 point. Log 2 dækker genoptagelsen og afslutningen."
+  },
+  "Hunting-Intermediate": {
+    "resultat": 5000,
+    "enhed": "point",
+    "guld": 5000,
+    "kode": "arkiv/Hunting-Intermediate/Guldrunde-5000/hunt_int.py",
+    "log": [
+      "arkiv/Hunting-Intermediate/Guldrunde-5000/060943_huntIntPlay/status.json"
+    ],
+    "billede_sha256": "d50cedd021b3334452482ea495eb51414ed9bb17318ae7f037b05432303ca4ae",
+    "note": "Den sidste pointændring kom med 0,090 s tilbage. Dette er niveauets egen version af hunt_int.py."
+  },
+  "Hunting-Advanced": {
+    "resultat": 8150,
+    "enhed": "point",
+    "guld": 8000,
+    "kode": "arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py",
+    "log": [
+      "arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json"
+    ],
+    "billede_sha256": "bcc46e8784d0dd0233588cf2c4bb3b7f179875dafb4bad2bb89876ec40a24a75",
+    "note": "24 Bullseyes, ×5 og 3,499 s tilbage ved 8.150 point. Denne version bruger parallel billedsøgning."
+  },
+  "Zombie-Beginner": {
+    "resultat": 6175,
+    "enhed": "point",
+    "guld": 6000,
+    "kode": "arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py",
+    "log": [
+      "arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json"
+    ],
+    "billede_sha256": "c0b8944938380a1dd40d1b4c2b785af275dc703fc3ff00d216a23cf1622002a1",
+    "note": "15 Bullseyes og 5,917 s tilbage ved pause. Tiden løb ud efter genoptagelse."
+  },
+  "Zombie-Intermediate": {
+    "resultat": 6200,
+    "enhed": "point",
+    "guld": 6000,
+    "kode": "arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py",
+    "log": [
+      "arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json"
+    ],
+    "billede_sha256": "60c4cdd923510e36d84b4da23a8062f99ffd1ea57f244c22dc2ba84bcb511857",
+    "note": "22 Bullseyes, 0 strafpoint og 2,874 s tilbage ved pause. Resultatet holdt, da tiden løb ud."
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "position": 1,
+    "file": "Skive-01-233052_round100.json",
+    "sha256": "4490f8f63b255878a6614f8f9eb16c2344ea5205d5e045a60090c3330b5cbc37",
+    "score": [
+      0,
+      125
+    ],
+    "counter": [
+      0,
+      1
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 2,
+    "file": "Skive-02-233052_round100.json",
+    "sha256": "9a4771d2503d66d9b56653753bc1d4063dd462e16407e238eb907be90baa9b13",
+    "score": [
+      125,
+      250
+    ],
+    "counter": [
+      1,
+      2
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 3,
+    "file": "Skive-03-233052_round100.json",
+    "sha256": "8c09f2ace8fd2f55701f572dbc98110001fe52e3724b5f42424fa18ce5a5a5bc",
+    "score": [
+      250,
+      350
+    ],
+    "counter": [
+      2,
+      3
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 4,
+    "file": "Skive-04-233052_round100.json",
+    "sha256": "0a2286a3a20365d984e6d6581674830db004d9171bf36a95a00a1d16177cc4d8",
+    "score": [
+      350,
+      550
+    ],
+    "counter": [
+      3,
+      4
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 5,
+    "file": "Skive-05-233052_round100.json",
+    "sha256": "c959e93023d0bfb36e299d3918f34da8e127d799cd5a7a8fee807386c28055ef",
+    "score": [
+      550,
+      750
+    ],
+    "counter": [
+      4,
+      5
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 6,
+    "file": "Skive-06-233052_round100.json",
+    "sha256": "0b2428f1b83b5cc90a40ca08a14db5e1150fcb7f9e857288a501283d22a69aa3",
+    "score": [
+      750,
+      950
+    ],
+    "counter": [
+      5,
+      6
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 7,
+    "file": "Skive-07-233052_round100.json",
+    "sha256": "00097e297343cfcf4867c0e23f77a58fd68c57bbf17c299a9b5efd9b8890c158",
+    "score": [
+      950,
+      1150
+    ],
+    "counter": [
+      6,
+      7
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 10,
+    "file": "Skive-10-233052_round100.json",
+    "sha256": "35b91d54c960ab46b252836e9236e856deffa180148d39d580874b63cc5f5762",
+    "score": [
+      1275,
+      1575
+    ],
+    "counter": [
+      7,
+      8
+    ],
+    "original": "Bullseye"
+  }
+]

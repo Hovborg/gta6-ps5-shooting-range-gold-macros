@@ -1,0 +1,128 @@
+[
+  {
+    "position": 1,
+    "file": "Skive-01-232852_round100.json",
+    "sha256": "1203ae51990f4875fe83220edb4881ae306b9106c810a8789310694bfe74c15d",
+    "score": [
+      0,
+      125
+    ],
+    "counter": [
+      0,
+      1
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 2,
+    "file": "Skive-02-232852_round100.json",
+    "sha256": "a807a3a9d1b7db087f2af79d757b5e11b77e07785feabd98b3d082315501ae21",
+    "score": [
+      125,
+      250
+    ],
+    "counter": [
+      1,
+      2
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 3,
+    "file": "Skive-03-232852_round100.json",
+    "sha256": "2dca2fd0b087fa37e761dc9695396b287232810bfdde32eef69f2ceb68801c9c",
+    "score": [
+      250,
+      350
+    ],
+    "counter": [
+      2,
+      3
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 4,
+    "file": "Skive-04-232852_round100.json",
+    "sha256": "c9130cd0115788aa2c823ecaee2d1c2f0028f870aad0feba9e3f16a7653d792b",
+    "score": [
+      350,
+      550
+    ],
+    "counter": [
+      3,
+      4
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 5,
+    "file": "Skive-05-232852_round100.json",
+    "sha256": "8add61c24b44b6bfa718da41822debcf7a816780ccd6acfb49b2ee3b78759275",
+    "score": [
+      550,
+      750
+    ],
+    "counter": [
+      4,
+      5
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 6,
+    "file": "Skive-06-232852_round100.json",
+    "sha256": "87d581778c4452cffb0620e88b4013b7d2acfeaaba2cb19c5b2aece15c08395d",
+    "score": [
+      750,
+      950
+    ],
+    "counter": [
+      5,
+      6
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 7,
+    "file": "Skive-07-232852_round100.json",
+    "sha256": "b339d4e5c1c849686df121af967d2f436c9f87e69799c5b2edd2b2df1ef1e78e",
+    "score": [
+      950,
+      1150
+    ],
+    "counter": [
+      6,
+      7
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 9,
+    "file": "Skive-09-232852_round100.json",
+    "sha256": "83baafe44eb967d1291c8ce8e2aff3ce427a414250400facdc75cc09626c8925",
+    "score": [
+      1150,
+      1350
+    ],
+    "counter": [
+      7,
+      8
+    ],
+    "original": "Bullseye"
+  },
+  {
+    "position": 10,
+    "file": "Skive-10-232852_round100.json",
+    "sha256": "3dd705a02bdae02451d5f3edc3393273114fa7ff735eff803236ff260113e3f8",
+    "score": [
+      1350,
+      1650
+    ],
+    "counter": [
+      8,
+      9
+    ],
+    "original": "Bullseye"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "position": 1,
+    "file": "Skive-01-230859_locked100.json",
+    "sha256": "e4513d6c644d35d4c09a744c17e01ff075f71c90c55d2e70f279d9bb1229e1d4",
+    "score": [
+      0,
+      125
+    ]
+  },
+  {
+    "position": 2,
+    "file": "Skive-02-230859_locked100.json",
+    "sha256": "2489153ff802e95f5e61d91af352e8dc7bd81a95306ceb45d8ebfd9c20fb24db",
+    "score": [
+      125,
+      250
+    ]
+  },
+  {
+    "position": 3,
+    "file": "Skive-03-230859_locked100.json",
+    "sha256": "f2ef3e8da293a6f1048436d1ecb5d4832fb5e6deaf3c5f0165fbe410b2c29189",
+    "score": [
+      250,
+      350
+    ]
+  },
+  {
+    "position": 4,
+    "file": "Skive-04-230859_locked100.json",
+    "sha256": "85df0b1cdc6d3c883768bb9c4fe55f7a0db7f59a2af7ccf93d9bba8bc091c5a4",
+    "score": [
+      350,
+      550
+    ]
+  },
+  {
+    "position": 5,
+    "file": "Skive-05-230859_locked100.json",
+    "sha256": "1827dcfb6852b8870aee8f3ec03de263bce23db457b731347e201ee8a484dad3",
+    "score": [
+      550,
+      750
+    ]
+  },
+  {
+    "position": 6,
+    "file": "Skive-06-230715_locked100.json",
+    "sha256": "f688fd0ae1d8e0b04f91200e9b09333786b21ed7975dc4d7bdc82ca8019a69d2",
+    "score": [
+      350,
+      450
+    ]
+  }
+]

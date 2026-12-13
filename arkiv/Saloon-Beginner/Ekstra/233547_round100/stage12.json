@@ -1,0 +1,43 @@
+{
+  "stage": 12,
+  "phase": "uændret",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.234
+  ],
+  "elapsed": 2032.266,
+  "start_ms": 53800.18,
+  "events": [
+    {
+      "stage": 12,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 53962.546,
+      "confirmed_ms": 53962.712
+    },
+    {
+      "stage": 12,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 54472.368,
+      "confirmed_ms": 54554.622
+    },
+    {
+      "stage": 12,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 55300.466,
+      "confirmed_ms": 55382.441
+    }
+  ]
+}

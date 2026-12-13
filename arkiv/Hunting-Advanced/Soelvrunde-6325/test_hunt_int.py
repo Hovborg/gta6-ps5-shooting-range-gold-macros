@@ -1,0 +1,111 @@
+import unittest
+from hunt_int import *
+
+class Proof(unittest.TestCase):
+    def test_quick(self):
+        for key in ['053133_huntIntPlay/h110','052025_huntIntPlay/h46','053242_huntIntPlay/h31','053336_huntIntPlay/h58','052025_huntIntPlay/h0','052415_huntIntPlay/h0']:
+            g=art(pic(key))
+            found=quick(g)
+            for v,x,y,i in icons_in(g):
+                if v<.851:continue
+                self.assertTrue(any(w>=.81 and max(abs(x-l),abs(y-t))<=4 for w,l,t,j in found),(key,i,x,y))
+    def test_small(self):
+        for key,x,y in [('h243',781,320),('h247',686,348),('h167',609,360)]:
+            a=pic('054030_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 and abs(t-y)<9 for v,l,t,i in quick(art(a),tinted(a))),key)
+    def test_day(self):
+        for key,x,y in [('h87',694,331),('h51',644,334),('h51',688,360),('h163',658,342),('h303',671,391)]:
+            a=pic('054753_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 and abs(t-y)<9 for v,l,t,i in quick(art(a))),key)
+            self.assertGreater(max(board(art(a)))[0],.815,key)
+        for key in ['054724_huntIntPlay/view','054427_huntIntPlay/view','054403_huntIntPlay/view']:
+            self.assertLess(max(board(art(pic(key))))[0],.787,key)
+    def test_sunrise(self):
+        for key,x in [('h7',677),('h147',650),('h171',875),('h215',694),('h227',620),('h287',759),('h323',824)]:
+            a=pic('055023_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 for v,l,t,i in quick(art(a))),key)
+        for key in ['h39','h63']:
+            self.assertLess(max(quick(art(pic('055023_huntIntPlay/'+key))))[0],.81,key)
+    def test_long_view(self):
+        for key in ['h131','h143','h199','h295']:
+            self.assertGreater(max(board(art(pic('055344_huntIntPlay/'+key))))[0],.82,key)
+        for key in ['h64','h67']:
+            a=pic('055344_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and i in (3,7,24,36,52,54,55) for v,l,t,i in quick(art(a))),key)
+        self.assertLess(max(board(art(pic('055311_huntIntPlay/view'))))[0],.787)
+    def test_distant(self):
+        for key,x in [('h119',628),('h167',685),('h77',543),('h215',581),('h219',658),('h219',752)]:
+            a=pic('055624_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 for v,l,t,i in quick(art(a))),key)
+    def test_center(self):
+        for key,x in [('h119',642),('h159',659),('h103',676),('h83',642)]:
+            a=pic('055840_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 for v,l,t,i in quick(art(a))),key)
+            self.assertGreater(max(board(art(a)))[0],.82,key)
+    def test_wide(self):
+        for key,x in [('h84',775),('h94',721),('h143',694)]:
+            a=pic('060524_huntIntPlay/'+key)
+            self.assertTrue(any(v>.815 and abs(l-x)<8 for v,l,t,i in quick(art(a))),key)
+    def test_advanced(self):
+        for key in ['061218_huntAdvPlay/view']:
+            g=board_frame(art(pic(key)),.78)
+            self.assertGreater(max(board(g))[0],.85)
+            self.assertTrue(any(v>.815 and abs(l-665)<7 for v,l,t,i in quick(g)))
+        for key,x in [('h64',822),('h68',806)]:
+            g=board_frame(art(pic('061319_huntAdvPlay/'+key)),.78)
+            self.assertTrue(any(v>.815 and abs(l-x)<5 for v,l,t,i in quick(g)),key)
+        self.assertLess(max(board(board_frame(art(pic('055311_huntIntPlay/view')),.78)))[0],.8)
+    def test_frozen_clock(self):
+        live=BoardClock()
+        self.assertTrue(live.fresh(41629,0))
+        self.assertFalse(live.fresh(41629,130))
+        self.assertTrue(live.fresh(41608,220))
+        self.assertFalse(live.fresh(41608,530))
+        with self.assertRaises(FrozenBoard):live.fresh(41608,920)
+        with self.assertRaises(FrozenBoard):live.fresh(41500,1010)
+        live=BoardClock()
+        self.assertTrue(live.fresh(53250,0))
+        self.assertFalse(live.fresh(53250,101))
+        self.assertTrue(live.fresh(53217,110))
+    def test_small_input(self):
+        from unittest.mock import patch,Mock
+        for delta in [(8,0),(-7,1),(3,-7),(0,8)]:
+            p,c=Mock(),Mock()
+            with patch('hunt_int.sleep'),patch('hunt.sleep'):
+                zoom_tick(p,c,*delta)
+            sent=p.stick.call_args_list[0].args[1:]
+            self.assertGreater(np.dot(sent,delta),0,delta)
+    def test_moving_cartoon(self):
+        self.assertAlmostEqual(cartoon_drift((38,672,52000),38,684,51600),30)
+        self.assertAlmostEqual(cartoon_drift((38,672,52000),38,660,51600),-30)
+        self.assertEqual(cartoon_drift((38,672,52000),38,674,51600),0)
+        self.assertEqual(cartoon_drift((38,672,52000),37,684,51600),0)
+        self.assertEqual(cartoon_drift((38,672,52000),38,723,51600),0)
+        self.assertEqual(cartoon_drift(None,38,684,51600),0)
+    def test_advanced_groups(self):
+        for key,x in [('h43',649),('h106',623),('h111',639),('h115',630),('h169',647),('h177',645)]:
+            a=pic('062550_huntAdvPlay/'+key)
+            g=board_frame(art(a),.78)
+            self.assertTrue(any(v>.815 and abs(l-x)<5 for v,l,t,i in quick(g)),key)
+    def test_slow(self):
+        for key,x in [('053000_huntIntPlay/focus',827),('052926_huntIntPlay/focus5',641)]:
+            a=pic(key)
+            self.assertTrue(tinted(a))
+            c=[(v,l,t) for v,l,t,i in icons_in(art(a),True) if i in (19,22,23)]
+            self.assertTrue(any(v>.82 and abs(l-x)<9 for v,l,t in c))
+        self.assertFalse(tinted(pic('053000_huntIntPlay/view')))
+    def test_two_same_icons(self):
+        for key,x in [('h21',626),('h46',644),('h95',736)]:
+            a=pic('052025_huntIntPlay/'+key)
+            opts=icons_in(art(a))
+            self.assertTrue(any(v>.815 and abs(l-x)<8 for v,l,t,i in opts),key)
+    def test_clusters(self):
+        for key,x,y in [('h3',678,346),('h43',757,319),('h75',745,348),('h91',808,374)]:
+            a=pic('051759_huntIntPlay/'+key)
+            opts=icons_in(art(a))
+            self.assertTrue(any(v>.815 and abs(l-x)<8 and abs(t-y)<9 for v,l,t,i in opts),key)
+    def test_no_icons(self):
+        for key in ['huntIntPause','huntIntRetry','051759_huntIntPlay/h31','051759_huntIntPlay/h83','044744_master/slot0_0']:
+            self.assertLess(max(icons_in(art(pic(key))))[0],.805,key)
+
+if __name__=='__main__':unittest.main()

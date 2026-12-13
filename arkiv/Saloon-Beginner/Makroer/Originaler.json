@@ -1,0 +1,26 @@
+[
+  {
+    "file": "Skive-01.json",
+    "sha256": "b4b9a3f216fad8000345ed894dc4758c61d8d75fa267ecd53092c423531746c5"
+  },
+  {
+    "file": "Skive-02.json",
+    "sha256": "bcb1b8dbe9e1d76a82a688675f21ff8622ccdd5449e1481a78354c9857bb4a84"
+  },
+  {
+    "file": "Skive-03.json",
+    "sha256": "fec79ef575cfc16c178c9096bfa604213e4b45f29aab0e63fca131316223dd4c"
+  },
+  {
+    "file": "Skive-04.json",
+    "sha256": "dafd453e8f7e60f9bbf647eade07abf01d8ff4913a2e1d6fff31248ea9f2313a"
+  },
+  {
+    "file": "Skive-05.json",
+    "sha256": "8c73da01c72f365701391e99ab598b486491a4fd12ac179dd7dd89d0fe25303d"
+  },
+  {
+    "file": "Skive-06.json",
+    "sha256": "6457a95a783ad60c5730e9c1735f0eb228fa5d18e7422e4a31c07ff249d394c8"
+  }
+]

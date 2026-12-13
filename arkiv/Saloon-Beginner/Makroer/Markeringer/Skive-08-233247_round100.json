@@ -1,0 +1,51 @@
+{
+  "program": "GTA VI · Saloon Beginner · PS5",
+  "position": 8,
+  "recording": "233247_round100",
+  "milliseconds": "relative_to_step",
+  "source_sha256": "db67a87ebe0d4c71f64202082b3ab09c34047512f4a04ff262450f8243ac93b5",
+  "points_before": 1000,
+  "points_after": 1200,
+  "events": [
+    {
+      "t_ms": 162.817,
+      "controller": "press",
+      "values": [
+        "l2"
+      ]
+    },
+    {
+      "t_ms": 672.036,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        -1
+      ]
+    },
+    {
+      "t_ms": 872.582,
+      "controller": "stick",
+      "values": [
+        "right",
+        0,
+        0
+      ]
+    },
+    {
+      "t_ms": 1201.501,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ]
+    },
+    {
+      "t_ms": 1419.935,
+      "controller": "release",
+      "values": [
+        "l2"
+      ]
+    }
+  ]
+}

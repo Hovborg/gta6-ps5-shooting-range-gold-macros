@@ -1,0 +1,24 @@
+{
+  "stage": 2,
+  "phase": "afvigelse",
+  "settings": [
+    0.35,
+    0.46,
+    1,
+    0.24,
+    1
+  ],
+  "elapsed": 578.541,
+  "start_ms": 5110.72,
+  "events": [
+    {
+      "stage": 2,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 5211.307,
+      "confirmed_ms": 5211.552
+    }
+  ]
+}

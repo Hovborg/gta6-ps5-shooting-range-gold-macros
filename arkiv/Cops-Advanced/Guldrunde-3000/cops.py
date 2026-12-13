@@ -1,0 +1,158 @@
+"""Game-specific artwork on the GTA VI Story Mode Cops & Robbers score screen."""
+from advanced import pic,art
+from ui import *
+from functools import lru_cache
+sys.path.insert(0,str(ROOT/'work/arcade_score'))
+from arcade_score import read_hud,Hud
+sys.path.insert(0,str(ROOT/'work/arcade_ur'))
+from arkade_ur import extra_ms
+def chud(a):
+ h=read_hud(a)
+ if h.time_ms is not None:return h
+ b=a.copy();b[40:,1110:]=a[:-40,1110:]
+ j=read_hud(b)
+ if j.time_ms is not None:return j
+ for panel,gap in [(h,0),(j,40)]:
+  if panel.score is not None and panel.multiplier:
+   t=extra_ms(a,gap)
+   if t is not None and 0<=t<=75000:return Hud(panel.score,panel.multiplier,t)
+ return j
+def allowed(a):
+ g=art(a)
+ ref=art(pic('100617_copsPlay/m25'))
+ label = similar(g,(1116,477,1209,502),ref)>.69
+ if not label:
+  label = similar(g,(1107,477,1201,502),art(pic('105534_copsIntPlay/win58')))>.76
+ if not label:
+  # On Advanced the game inserts a "Penalties" row below "Bullseyes".
+  new=art(pic('110551_copsAdvPlay/a10'))
+  label=(similar(g,(1116,477,1209,502),new)>.74 and
+          (similar(g,(1116,439,1209,464),new)>.72 or 
+           similar(g,(1106,439,1199,464),np.roll(new,-10,axis=1))>.72))
+ return (label and
+         similar(g,(1180,679,1261,704),ref)>.69 and
+         chud(a).time_ms is not None)
+stickers=[
+ ('101056_copsPlay/b',715,346,52,29,77),
+ ('100921_copsPlay/a30',997,280,26,15,53),
+ ('100921_copsPlay/a66',870,264,24,14,55),
+ ('101256_copsPlay/u1_1',605,353,32,14,54),
+ ("101340_copsPlay/u2_1",602,355,25,14,54),
+ ("101340_copsPlay/n10",405,365,31,17,60),
+ ("101340_copsPlay/n22",400,337,20,11,45),
+ ("101502_copsPlay/u5_3",641,361,34,16,63),
+ ("101557_copsPlay/n0",686,325,20,10,49),
+ ("101557_copsPlay/n13",679,327,19,11,45),
+ ("101557_copsPlay/n32",727,325,18,11,46),
+ ("101557_copsPlay/n51",975,207,14,9,36),
+ ("101557_copsPlay/n66",973,279,24,16,56),
+ ("101704_copsPlay/waitSlot7_2",650,342,17,10,39),
+ ("101704_copsPlay/waitSlot7_10",645,420,28,15,51),
+ ("101018_copsPlay/a4",568,289,51,27,64),
+ ("102300_copsPlay/u12_0",646,356,28,15,51),
+ ("102128_copsPlay/last11",514,430,23,14,54),
+ ("102714_copsIntPlay/a14",314,437,26,15,51),
+ ("102714_copsIntPlay/a14",519,438,27,15,50),
+ ("102714_copsIntPlay/a40",468,408,17,10,42),
+ ("102714_copsIntPlay/a47",353,412,16,10,39),
+ ("102749_copsIntPlay/a25",648,387,23,13,44),
+ ("102749_copsIntPlay/a25",356,356,18,11,45),
+ ("102749_copsIntPlay/a51",240,389,28,15,48),
+ ("102749_copsIntPlay/a60",516,385,29,14,46),
+ ("102749_copsIntPlay/a14",693,380,23,13,44),
+ ("103057_copsIntPlay/second18",641,359,30,15,54),
+ ("103057_copsIntPlay/second19",645,359,25,14,54),
+ ("103057_copsIntPlay/check20",636,362,17,10,42),
+ ("103057_copsIntPlay/waitSlot2_3",509,363,17,10,41),
+ ("103240_copsIntPlay/u22_3",638,359,23,14,52),
+ ("103240_copsIntPlay/waitSlot4_6",622,357,23,13,51),
+ ("103240_copsIntPlay/waitSlot4_6",320,333,17,11,26),
+ ("103340_copsIntPlay/waitSlot5_5",599,396,31,16,34),
+ ("103340_copsIntPlay/waitSlot5_5",915,388,26,13,54),
+ ("103142_copsIntPlay/a93",605,222,25,14,55),
+ ("103142_copsIntPlay/a93",759,150,25,13,53),
+ ("103457_copsIntPlay/waitSlot2_0",629,355,18,10,47),
+ ("103457_copsIntPlay/waitSlot2_3",502,357,16,5,50),
+ ("103431_copsIntPlay/s8",670,392,25,12,43),
+ ("103545_copsIntPlay/s6",575,358,20,11,45),
+ ("103545_copsIntPlay/waitSlot5_6",438,395,29,17,51),
+ ("103545_copsIntPlay/waitSlot5_6",742,391,28,15,51),
+ ("103910_copsIntPlay/second22",633,361,23,14,54),
+ ("103910_copsIntPlay/second23",636,359,20,10,47),
+ ("103910_copsIntPlay/second24",640,356,30,17,50),
+ ("103910_copsIntPlay/waitSlot7_2",617,350,29,17,51),
+ ("104020_copsIntPlay/second36",638,362,26,15,54),
+ ("104020_copsIntPlay/u36_1",796,285,26,14,52),
+ ("104114_copsIntPlay/waitSlot0_1",674,362,31,16,63),
+ ("104114_copsIntPlay/waitSlot0_2",893,362,26,13,48),
+ ("104209_copsIntPlay/u21_1",634,359,20,11,45),
+ ("104209_copsIntPlay/s4",648,361,20,11,44),
+ ("104309_copsIntPlay/u36_1",650,363,26,15,54),
+ ("104309_copsIntPlay/u36_1",805,285,26,15,51),
+ ("104309_copsIntPlay/second23",639,361,18,11,45),
+ ("104309_copsIntPlay/s5",626,361,22,12,44),
+ ("104439_copsIntPlay/waitSlot8_4",533,356,22,6,40),
+ ("103836_copsIntPlay/a45",476,337,20,10,42),
+ ("103836_copsIntPlay/a45",515,337,18,10,42),
+ ("104658_copsIntPlay/u59_4",603,363,20,11,45),
+ ("104658_copsIntPlay/u59_4",640,359,18,11,41),
+ ("104658_copsIntPlay/u59_0",641,364,18,10,40),
+ ("104530_copsIntPlay/u37_0",665,339,26,13,51),
+ ("105827_copsIntPlay/waitSlot2_1",630,355,17,11,45),
+ ("105708_copsIntPlay/second58",649,360,22,12,48),
+ ("105708_copsIntPlay/second59",646,362,19,10,42),
+ ("105708_copsIntPlay/second59",686,358,16,11,42),
+ ("105916_copsIntPlay/s6",635,361,18,11,45),
+ ("105916_copsIntPlay/waitSlot5_1",633,357,18,10,46),
+ ("110134_copsIntPlay/s5",637,360,21,12,52),
+ ("110134_copsIntPlay/waitSlot4_0",621,361,22,12,51),
+ ("110134_copsIntPlay/second22",636,360,22,13,51),
+ ("110715_copsAdvPlay/a3",602,405,52,30,82),
+ ("110715_copsAdvPlay/a20",814,401,50,29,79),
+ ("110715_copsAdvPlay/a45",534,384,31,16,56),
+ ("110715_copsAdvPlay/a45",658,334,25,14,55),
+ ("110715_copsAdvPlay/a10",706,409,50,30,78),
+ ("110715_copsAdvPlay/a10",817,402,46,26,78),
+ ("110821_copsAdvPlay/a22",515,344,33,18,57),
+ ("110821_copsAdvPlay/a30",516,346,35,19,60),
+ ("110821_copsAdvPlay/a68",341,353,17,10,42),
+ ("110925_copsAdvPlay/a3",706,358,17,10,42),
+ ("110925_copsAdvPlay/a34",750,345,15,10,36),
+ ("110925_copsAdvPlay/a68",743,349,26,16,56),
+ ("110925_copsAdvPlay/a91",708,360,18,11,45),
+ ("110925_copsAdvPlay/a91",805,363,18,11,45),
+ ("111142_copsAdvPlay/check75",635,360,50,27,76),
+ ("111117_copsAdvPlay/s2",630,366,51,27,77),
+ ("111006_copsAdvPlay/a22",824,389,27,15,51),
+ ("111006_copsAdvPlay/a61",901,357,16,10,40),
+ ("111006_copsAdvPlay/a61",986,361,16,10,40),
+ ("111347_copsAdvPlay/s8",458,360,17,11,45),
+ ("111347_copsAdvPlay/second83",639,361,18,11,46),
+ ("111444_copsAdvPlay/a2",608,359,15,7,37),
+ ("111444_copsAdvPlay/a16",608,360,15,7,36),
+ ("111444_copsAdvPlay/a34",603,355,25,15,54),
+ ("111854_copsAdvPlay/a22",657,367,21,12,48),
+ ("111854_copsAdvPlay/a30",710,366,21,12,43),
+ ("111854_copsAdvPlay/a40",633,361,28,15,51),
+ ("111854_copsAdvPlay/a55",284,352,24,14,54),
+ ("111854_copsAdvPlay/a72",387,338,16,10,37),
+ ("111854_copsAdvPlay/a94",320,350,18,11,39),
+ ("112330_copsAdvPlay/s15",521,323,32,17,60),
+ ("112330_copsAdvPlay/s15",640,309,18,11,45),
+ ("112330_copsAdvPlay/waitSlot15_4",595,315,18,10,46),
+ ("112223_copsAdvPlay/u98_0",635,363,29,16,57),
+]
+def decorate(g):
+ return cv.subtract(g,cv.GaussianBlur(g,(0,0),3.1),dtype=cv.CV_32F)
+@lru_cache(maxsize=32)
+def cut(i):
+ tag,x,y,w,t,b=stickers[i]
+ return decorate(art(pic(tag))[y-t-9:y+b+9,x-w-9:x+w+9])[9:-9,9:-9]
+def piece(g,i):
+ return max(one(g,j) for j in {98:(98,99),100:(100,90,107),101:(104,101),102:(105,106,102,103),87:(87,93,61),85:(85,97),95:(95,96),83:(83,86,67,94),80:(80,81),74:(74,78),75:(75,79,88,89),18:(18,25,27,50),19:(2,4,17,19,28,51),20:(20,6,9,29,38,65),21:(21,6,9,30,39,38,52,53),22:(22,26,31,32,44,57,71,72,73),58:(22,32,44,57,58,66),59:(61,59,67),60:(62,63,60,68),23:(33,20,21,41,45,56,69,70),24:(18,25,27,34,42,46),25:(18,25,27,35,40,43,47),36:(36,48,17,54),37:(12,16,37,49,55,64),0:(0,15),1:(1,3),2:(2,4,17),5:(5,7),6:(6,8,9,10),11:(11,13),12:(12,14,16)}.get(i,(i,)))
+def one(g,i):
+ _,_,_,w,t,b=stickers[i]
+ l,u,r,d=(510,262,770,496) if i in (36,48,17,54,37,49,55,59,60,61,62,63,64,67,68) else (159,90,1121,585)
+ area=decorate(g[u:d,l:r])
+ _,q,_,(x,y)=cv.minMaxLoc(cv.matchTemplate(area,cut(i),cv.TM_CCOEFF_NORMED))
+ return round(q,3),x+l+w,y+u+t

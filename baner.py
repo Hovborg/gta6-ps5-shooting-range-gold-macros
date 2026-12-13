@@ -1,0 +1,169 @@
+"""Læs og kontrollér arkivet uden at importere spilmakroer eller tilgå en PS5."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parent
+ARCHIVE = ROOT / "arkiv"
+SAL = ARCHIVE / "Saloon-Beginner" / "Makroer"
+INDEX = json.loads((ROOT / "baner.json").read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def fmt(row, key="resultat"):
+    n = row[key]
+    if row["enhed"] in ("ms", "ms_tilbage"):
+        return f"{n // 1000},{n % 1000:03d} s"
+    return f"{n:,} point".replace(",", ".")
+
+
+def archived(name, rel, suffix):
+    file = (ROOT / rel).resolve()
+    require(file.is_relative_to(ARCHIVE / name) and file.suffix == suffix and file.is_file(),
+            f"Ugyldig fil for {name} • {rel}")
+    return file
+
+
+def events_for(name, row):
+    for log in row["log"]:
+        data = json.loads(archived(name, log, ".json").read_bytes())
+        require(isinstance(data.get("events"), list) and data["events"], f"Tom log • {log}")
+        yield from data["events"]
+
+
+def check_row(name, row):
+    require(re.fullmatch(r"[A-Za-z0-9-]+-(Beginner|Intermediate|Advanced|Master)", name), name)
+    require(row["enhed"] in ("ms", "point", "ms_tilbage"), name)
+    require(row["resultat"] > 0 and row["guld"] > 0, name)
+    require(re.fullmatch(r"[a-f0-9]{64}", row["billede_sha256"]), name)
+    archived(name, row["kode"], ".py")
+    events = list(events_for(name, row))
+    require(events, f"Manglende log for {name}")
+    if row["enhed"] == "ms":
+        require(row["resultat"] <= row["guld"], f"For langsom • {name}")
+    else:
+        require(row["resultat"] >= row["guld"], f"Under guld • {name}")
+        if row["enhed"] == "point":
+            require(any(e[1] == row["resultat"] for e in events), f"Point mangler • {name}")
+    return len(events)
+
+
+def saloon_steps():
+    record = json.loads((SAL / "Tolv-trin.json").read_bytes())
+    require(record["same_round"] is False and len(record["steps"]) == 12, "Saloon • forkert serie")
+    for n, step in enumerate(record["steps"], 1):
+        path = archived("Saloon-Beginner", (SAL / step["file"]).relative_to(ROOT), ".json")
+        require(digest(path) == step["sha256"], step["file"])
+        segment = json.loads(path.read_bytes())
+        require(step["position"] == segment["position"] == n, "Forkert trin")
+        require(step["points"] == [segment["points_before"], segment["points_after"]], "Forkert pointtal")
+        yield step, segment
+
+
+def checksums():
+    files = sorted((p for p in ARCHIVE.rglob("*") if p.is_file() and "__pycache__" not in p.parts),
+                   key=lambda p: p.as_posix())
+    lines = []
+    for path in files:
+        require(path.resolve().is_relative_to(ARCHIVE) and not path.is_symlink(), str(path))
+        require(path.suffix in (".json", ".py"), f"Uventet fil • {path}")
+        if path.suffix == ".py":
+            compile(path.read_bytes(), str(path), "exec")
+        else:
+            json.loads(path.read_bytes())
+        lines.append(f"{digest(path)}  {path.relative_to(ROOT).as_posix()}\n")
+    return "".join(lines)
+
+
+def check():
+    references = json.loads((ROOT / "referencer.json").read_bytes())
+    require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
+    for paths in references.values():
+        require(paths and all(re.fullmatch(r"(?:timing_live|ranch|fruitclock)/(?:[\w-]+/)?[\w-]+\.(?:png|npz)", p)
+                              for p in paths), "Ugyldig referencesti")
+    actual = checksums()
+    require(actual == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"), "Arkivet afviger fra SHA256SUMS")
+    for name, row in INDEX.items():
+        check_row(name, row)
+    for file in ("Originaler.json", "Foerste-seks.json", "Seks-i-traek.json"):
+        for step in json.loads((SAL / file).read_bytes()):
+            target = SAL / step["file"] if file == "Originaler.json" else SAL / "Markeringer" / step["file"]
+            require(digest(target) == step["sha256"], f"Forkert SHA-256 • {target.name}")
+    print(f"OK • {len(actual.splitlines())} arkivfiler • {len(INDEX)} guldbaner med kode • "
+          f"{sum(len(r['log']) for r in INDEX.values())} guldlogge • {len(list(saloon_steps()))} Saloon-trin")
+
+
+def new_rounds(source):
+    require((source / "Makrooversigt.md").is_file(), "Uventet kildemappe")
+    known = {(ROOT / log).relative_to(ARCHIVE).parts[:2]
+             for row in INDEX.values() for log in row["log"]}
+    for folder in sorted(source.glob("*/Guldrunde-*")):
+        if folder.is_dir() and folder.relative_to(source).parts not in known:
+            print("Kontrollér", folder.relative_to(source).as_posix())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    cmd = parser.add_subparsers(dest="action")
+    cmd.add_parser("tjek", help="Kontrollér kode, JSON, kontrolsummer og guldkatalog")
+    image = cmd.add_parser("aflaes", help="Læs pointpanelet i dit eget spilbillede offline")
+    image.add_argument("fil", type=Path)
+    show = cmd.add_parser("vis", help="Se resultat og log uden PS5")
+    show.add_argument("bane", choices=list(INDEX))
+    show.add_argument("--alle", action="store_true", help="Udskriv alle observationer")
+    steps = cmd.add_parser("trin", help="Vis controllerdata for et Saloon-trin fra samlingen")
+    steps.add_argument("nummer", type=int, choices=range(1, 13))
+    diff = cmd.add_parser("nye", help="Find nye guldrundemapper uden at ændre noget")
+    diff.add_argument("mappe", type=Path)
+    args = parser.parse_args()
+    if args.action == "tjek":
+        check()
+    elif args.action == "aflaes":
+        import cv2
+        from motor.arcade_score import read_hud
+        picture = cv2.imread(str(args.fil))
+        require(picture is not None and picture.shape == (720, 1280, 3), "Brug 1280 × 720.")
+        hud = read_hud(picture)
+        if hud.score is None:
+            shifted = picture.copy()
+            shifted[40:, 1110:] = picture[:-40, 1110:]
+            hud = read_hud(shifted)
+        require(hud.score is not None, "Ingen entydig pointaflæsning")
+        print(f"Point {hud.score} • multiplikator {hud.multiplier or '?'} • "
+              f"resterende ms {hud.time_ms if hud.time_ms is not None else '?'}")
+    elif args.action == "vis":
+        row = INDEX[args.bane]
+        size = check_row(args.bane, row)
+        print(f"{args.bane} • {fmt(row)} • guldgrænse {fmt(row,'guld')} • {size} observationer")
+        print(row["note"], row["kode"], *row["log"], sep="\n")
+        if args.alle:
+            for event in events_for(args.bane, row):
+                print(json.dumps(event, ensure_ascii=False))
+    elif args.action == "trin":
+        step, segment = list(saloon_steps())[args.nummer - 1]
+        print(f"Saloon • trin {args.nummer} • {step['session']} • point {step['points']}")
+        for event in segment["events"]:
+            print(f"{event['t_ms']:9.3f} ms  {event['controller']:<8}", *event["values"])
+    elif args.action == "nye":
+        new_rounds(args.mappe)
+    else:
+        for name, row in INDEX.items():
+            print(f"{name:22} {fmt(row):>15}    {row['kode']}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ModuleNotFoundError, OSError, ValueError, KeyError) as error:
+        sys.exit(f"Fejl • {error}")

@@ -1,0 +1,56 @@
+[
+  {
+    "position": 1,
+    "file": "Skive-01-231858_round100.json",
+    "sha256": "82f1af47306f6b5f5a29dfb5943f07653f27fe8581df86c87cdb987d562109ab",
+    "score": [
+      0,
+      125
+    ]
+  },
+  {
+    "position": 2,
+    "file": "Skive-02-231858_round100.json",
+    "sha256": "ea6e4e2a926f964063511eee3ed80ced750694801b626dfcc86ab34bc0697aa5",
+    "score": [
+      125,
+      250
+    ]
+  },
+  {
+    "position": 3,
+    "file": "Skive-03-231858_round100.json",
+    "sha256": "c9f25bff73b991d3425950d8d1b8995bd5d8980e39f0a4c0d43844a9996e3c68",
+    "score": [
+      250,
+      350
+    ]
+  },
+  {
+    "position": 4,
+    "file": "Skive-04-231858_round100.json",
+    "sha256": "7229403957cc20ae891de62883bc0e59564b40e1fefd34f66add321e23ab4abf",
+    "score": [
+      350,
+      550
+    ]
+  },
+  {
+    "position": 5,
+    "file": "Skive-05-231858_round100.json",
+    "sha256": "d4f1c3efe6da57fd6ccab1b63ad4612ebffac56e3cfd8d1c3a96c459c1ef18f5",
+    "score": [
+      550,
+      750
+    ]
+  },
+  {
+    "position": 6,
+    "file": "Skive-06-231858_round100.json",
+    "sha256": "4d274dea35fc5d52f304fc18381a7f1d99cce4a28d4968618898ea8d590eca03",
+    "score": [
+      750,
+      950
+    ]
+  }
+]

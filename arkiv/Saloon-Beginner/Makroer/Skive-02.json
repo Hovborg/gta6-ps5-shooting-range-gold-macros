@@ -1,0 +1,23 @@
+{
+  "game": "GTA VI · Saloon Beginner · PS5",
+  "stage": 2,
+  "format": "saloon-playback/1",
+  "source": "224522_saved100",
+  "reference": "Saloon 4",
+  "settings": [
+    0.35,
+    0.46,
+    1,
+    0.24,
+    1
+  ],
+  "after_go_ms": 5110,
+  "screen_slot_ms": 100,
+  "mode": "WN",
+  "timeline_origin": "reconstructed",
+  "evidence": {
+    "2a.png": "0e8450023170c6b911117d818eba8d575d0873b8feaa70b008b10f0f135219b7",
+    "2p.png": "c92b71afd256a4d23a463002db617d0d7a7816341380812c73a38c28d9e1ae15",
+    "2c.png": "3ffa7de9824f1b3ee6431e2999c69fdd9282c1bc53ee6b846ab3a579a7b8e7e6"
+  }
+}

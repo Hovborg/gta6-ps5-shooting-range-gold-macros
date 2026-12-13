@@ -1,0 +1,42 @@
+{
+  "stage": 3,
+  "phase": "mangler bonus",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.4
+  ],
+  "elapsed": 1331.833,
+  "start_ms": 11590.09,
+  "events": [
+    {
+      "stage": 3,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 11710.14,
+      "confirmed_ms": 11710.291
+    },
+    {
+      "stage": 3,
+      "controller": "tap",
+      "values": [
+        "r2",
+        0.081
+      ],
+      "at_ms": 12320.25,
+      "confirmed_ms": 12402.231
+    },
+    {
+      "stage": 3,
+      "controller": "release",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 12528.453,
+      "confirmed_ms": 12528.632
+    }
+  ]
+}

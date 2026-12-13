@@ -1,0 +1,23 @@
+{
+  "stage": 12,
+  "phase": "scene",
+  "settings": [
+    0.345,
+    0.41,
+    1,
+    0.22
+  ],
+  "elapsed": 541.264,
+  "start_ms": 55000.53,
+  "events": [
+    {
+      "stage": 12,
+      "controller": "press",
+      "values": [
+        "l2"
+      ],
+      "at_ms": 55162.946,
+      "confirmed_ms": 55163.122
+    }
+  ]
+}
