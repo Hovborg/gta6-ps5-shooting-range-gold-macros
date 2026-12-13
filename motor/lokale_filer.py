@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "lokalt" / "runder"
 REFS = ROOT / "lokalt" / "work"
 BASE = REFS / "timing_live"
+MENU_KEYS = ("up", "down", "left", "right", "cross", "circle", "l1", "r1", "options")
 CLIENT_SHA256 = "5b9176034dc903f2f557807f7330749c7e777feb73d9ae7e1470dbef983301f1"
 _client = None
 _probe = None
@@ -102,6 +103,12 @@ class Guarded:
             self.send(self.ps.tap, *args)
             if args[0] in ("cross", "l1"):
                 self.started = True
+
+    def menu(self, key):
+        """One explicit agent menu action. Macro cleanup still goes through tap()."""
+        if key not in MENU_KEYS:
+            raise ValueError("Unknown menu key.")
+        self.send(self.ps.tap, key, .08)
 
     def stick(self, *args):
         return self.send(self.ps.stick, *args)

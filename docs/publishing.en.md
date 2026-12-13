@@ -6,9 +6,10 @@
 2. Save the source used and the relevant JSON logs under `arkiv/<range>-<difficulty>/Guldrunde-<result>`. Preserve earlier versions. Keep images, profiles, chat transcripts and personal details out of Git.
 3. Update [baner.json](../baner.json) with the source, logs, result, gold target and SHA-256 of the result image. Use integer points and milliseconds. Identify any source copied after the run.
 4. Update [referencer.json](../referencer.json) and test the start menu offline. Add the same source links, targets and logs in [English](../README.md) and [Danish](../README.da.md).
-5. Review the files, update the checksums and run the tests. Make one commit per new gold challenge.
+5. Regenerate [AI.json](../AI.json), check the new entry and test the [agent](agent.en.md) offline. Review the files, update the checksums and run the tests. Make one commit per new gold challenge.
 
 ```powershell
+python ai.py export | Set-Content -Encoding ascii AI.json
 python -c "import baner; (baner.ROOT/'SHA256SUMS').write_text(baner.checksums(),encoding='utf-8',newline=chr(10))"
 python baner.py tjek
 python -m unittest discover -s tests

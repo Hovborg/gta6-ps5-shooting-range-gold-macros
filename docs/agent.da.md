@@ -1,0 +1,52 @@
+# Spil banerne med en AI-agent
+
+[English](agent.en.md) · **Dansk** · [Makroer](../README.da.md) · [Installation](opsaetning.md)
+
+Brug en agent, der kan køre lokale kommandoer og se billeder. Hent [projektet som ZIP](https://github.com/Hovborg/gta6-ps5-shooting-range-gold-macros/archive/refs/heads/main.zip), pak det ud og følg [installationsvejledningen](opsaetning.md). Åbn mappen med `ai.py` i agenten. Giv den [AI.json](../AI.json) og beskeden herunder.
+
+> Gennemfør alle understøttede baner i GTA VI Story Mode fra AI.json. Følg docs/agent.da.md. Start med offlinekontrollen. Når jeg har godkendt styring af PS5, skal du bruge de synlige menuer og køre én passende makro ad gangen. Kontrollér rundens medalje og resultat, før du går videre. Prøv hver klar bane én gang, og giv derefter baner uden guld ét ekstra forsøg. Stop ved en ukendt skærm. Fortæl, hvilke filer og baner der mangler.
+
+Agenten læser menuerne og vælger næste bane. Python sørger for timingen af knaptrykkene. En chat, der kun kan læse JSON-filen, kan analysere målingerne. Afspilning kræver lokal Python, PsConnector, spillet og dine egne referencebilleder.
+
+## Kontrollér filerne offline
+
+Kør kommandoerne fra projektmappen. Erstat `Zombie-Beginner` med et af banenavnene fra `plan`.
+
+```powershell
+.\.venv\Scripts\python.exe ai.py plan
+.\.venv\Scripts\python.exe ai.py data Zombie-Beginner
+.\.venv\Scripts\python.exe ai.py probe Zombie-Beginner .\lokalt\pause.png
+```
+
+- `plan` viser antal manglende filer, forsøg og registrerede guldmedaljer. `next` prioriterer uprøvede baner med alle filer på plads. Først når `complete` er `true`, er der registreret guld på alle baner.
+- `data` viser filnavne og målinger fra de gemte runder. Stierne i `missing` starter i `lokalt/work`. Følg [kalibreringen](opsaetning.md#kalibrering), hvis du mangler billeder. Loggen indeholder ikke alle knaptryk.
+- `probe` afprøver dit eget billede af pausemenuen på 1280 × 720. Den stopper før første knaptryk. Kontrollér, at den foreslåede knap passer til billedet.
+
+Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
+
+## Spil ét trin ad gangen
+
+Forbind PsConnector, og åbn skydebanen i Story Mode. Angiv den faktiske sti til klienten `python/psconnector.py`. Disse PowerShell-kommandoer henter det aktuelle spilbillede.
+
+```powershell
+$clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
+.\.venv\Scripts\python.exe ai.py screen --live "$clientPath"
+```
+
+Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger dets `token`. Det udløber efter to minutter. Erstat ordene med store bogstaver i tabellen med de aflæste værdier. Kør én kommando ad gangen, og læs svaret.
+
+| Opgave | Argumenter efter `.\.venv\Scripts\python.exe ai.py` |
+|---|---|
+| Hent nyt billede | `screen --live "$clientPath"` |
+| Vælg ét menupunkt | `menu KEY --seen TOKEN --live "$clientPath"` |
+| Start ét forsøg | `run ID --seen TOKEN --live "$clientPath"` |
+| Registrér resultatet | `record ID MEDAL VALUE --seen TOKEN` |
+| Find næste bane | `plan` |
+
+1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
+2. Kontrollér bane og sværhedsgrad. Åbn pausemenuen, og markér genstart. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
+3. Hvis runden går på pause, så genoptag den, og lad tiden løbe ud. Aflæs rundens resultat på skærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
+4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
+5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.
+
+**Stop** med F9, Ctrl+C eller en fil med navnet `STOP` i projektmappen. Agenten skal stoppe med at sende kommandoer. Kontrollér spillet, før du fortsætter. Samlet liveafspilning af alle baner på en anden PS5 er ikke verificeret.

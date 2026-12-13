@@ -22,7 +22,7 @@ def references(name, refs):
     return sorted(set(files))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("bane", choices=list(INDEX))
     parser.add_argument("--data", type=Path, default=ROOT / "lokalt" / "work",
@@ -32,7 +32,7 @@ def main():
     mode.add_argument("--billede", type=Path, help="Prøv åbningen på ét billede uden controller")
     mode.add_argument("--live", type=Path, metavar="PSCONNECTOR.PY",
                       help="Send input til det aktive lokale PS5-vindue. Kontrollér bane og niveau først.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if (ROOT / "work").exists() or (ROOT / "work").is_symlink():
         raise ValueError("Flyt mappen work ud af projektroden. Brug lokalt/work som datamappe.")
     row = INDEX[args.bane]
@@ -56,6 +56,7 @@ def main():
     paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
     sys.path[1:1] = [str(path) for path in dict.fromkeys(paths)]
     import session
+    session.Session.saw_start = False
     import fruit
     import check_market_frames
     # Hold data ude af Pythons importsti, også når billeder og kildetekst ligger sammen.
@@ -71,6 +72,7 @@ def main():
         runpy.run_path(str(script), run_name="__main__")
     if args.live is None:
         raise ValueError("Ingen startkommando foreslået. Kontrollér menu og niveau.")
+    return session.Session.saw_start
 
 
 if __name__ == "__main__":

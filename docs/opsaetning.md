@@ -15,6 +15,12 @@ python -m venv .venv
 
 Du kan også vælge **Code → Download ZIP** på GitHub. Pak filen ud og kør de sidste to kommandoer fra projektmappen.
 
+Kør resten af kommandoerne i PowerShell fra mappen med `spil.py`. Opret først mappen til dine lokale filer.
+
+```powershell
+New-Item -ItemType Directory -Force .\lokalt\work | Out-Null
+```
+
 ## Prøv uden PS5
 
 ```powershell
@@ -26,17 +32,17 @@ python spil.py Zombie-Beginner --filer
 
 `tjek` kontrollerer arkivet. `vis` finder kode og log. `trin` viser et Saloon-trin. `--filer` viser de lokale billeder, der skal bruges til den valgte bane.
 
-Du kan aflæse point fra et billede af en igangværende pointrunde uden at have en samling af referencebilleder. Sørg for, at hele pointpanelet er synligt.
+Gem et skærmbillede på 1280 × 720 fra en pointrunde som `lokalt/point.png`. Sørg for, at hele pointpanelet er synligt. Du kan aflæse point, før du har samlet referencebillederne.
 
 ```powershell
-.\.venv\Scripts\python.exe baner.py aflaes "D:\GTA\point.png"
+.\.venv\Scripts\python.exe baner.py aflaes .\lokalt\point.png
 ```
 
 Et spørgsmålstegn betyder, at feltet ikke kunne aflæses sikkert. Medaljemenuer og Markets sluttider har en anden opbygning.
 
 ## Kalibrering
 
-Gem dine egne PNG-billeder i `lokalt/work` eller angiv en anden mappe med `--data`. Hold billeder, profiler og registreringsoplysninger uden for Git. Opret ikke `work` direkte i projektroden.
+Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebilleder et andet sted, kan du angive mappen med `--data` i `spil.py`. Hold billeder, profiler og registreringsoplysninger uden for Git. Opret ikke `work` direkte i projektroden.
 
 | Undermappe | Indhold |
 |---|---|
@@ -49,11 +55,11 @@ Gem dine egne PNG-billeder i `lokalt/work` eller angiv en anden mappe med `--dat
 1. Kør `python spil.py Zombie-Beginner --filer`. Find menuudsnittene i `start()` og `scoretitle()` i [banekoden](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).
 2. Gem dine egne billeder af pause, genstart og resultat under de tilsvarende navne. En sti som `191439_zombiePlay/a3.png` betegner et bestemt billede i en runde.
 3. Sammenlign hver post i `tiles` med dit billede. Tallene angiver centrum, halv bredde og afstand op og ned. Den sidste værdi angiver figurgruppen. Tilpas koordinaterne i en arbejdskopi, hvis motivet ligger et andet sted.
-4. Afprøv din pausemenu. `--billede` stopper før første foreslåede knaptryk og opretter ingen forbindelse til PS5.
+4. Gem det billede af pausemenuen, du vil teste, som `lokalt/pause.png`. `--billede` stopper før første foreslåede knaptryk og opretter ingen forbindelse til PS5.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --filer
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --billede D:\GTA\pause.png
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --filer
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --billede .\lokalt\pause.png
 ```
 
 ### Hunting og Cops & Robbers
@@ -77,10 +83,11 @@ Advanced og Master bruger desuden `timing_live/033816_advanced/g5.png` og `timin
 2. Hent og udpak [PsConnector v0.0.1-dev.2 til Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Forbind konsollen i `psconnector-view` efter [klientens vejledning](https://github.com/loykin/psconnector).
 3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Åbn øvelsens pausemenu og markér genstart. Kontrollér, at ingen andre programmer styrer konsollen.
 4. Test menuen med `--billede`. Kontrollér, at det foreslåede knaptryk passer til den valgte menu.
-5. Angiv stien til PsConnectors medfølgende Python-klient med `--live`. Eksemplet gælder Zombie Beginner.
+5. Kør kommandoerne herunder for Zombie Beginner. Indsæt den fulde sti til `python/psconnector.py` fra din udpakkede PsConnector-mappe, når PowerShell spørger.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --live D:\PsConnector\python\psconnector.py
+$clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --live "$clientPath"
 ```
 
 Programmet kontrollerer klientfilens SHA-256 og bruger `127.0.0.1` på port `8650`. Kun `--live` aktiverer controllerinput. Brug kun makroen inde i den valgte Story Mode-øvelse.

@@ -3,6 +3,8 @@ import json
 from lokale_filer import guard
 from time import strftime
 class Session:
+    saw_start = False
+
     def __init__(self,mode):
         self.dir=RUNS/(strftime('%Y%m%d-%H%M%S')+'_'+mode)
         t=ms()
@@ -92,6 +94,7 @@ class Session:
                 f,_=self.snap('restart',True)
             print('restart selected',self.s.paused_restart(f),flush=True)
     def save(self):
+        Session.saw_start = 'go' in self.pics
         self.dir.mkdir(parents=True, exist_ok=False)
         d=dict(events=self.events,cache_ms=self.cache_ms,go_at=self.go_at,started=self.start)
         (self.dir/'status.json').write_text(json.dumps(d,indent=1))

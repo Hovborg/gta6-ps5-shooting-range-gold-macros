@@ -15,6 +15,12 @@ python -m venv .venv
 
 You can also select **Code → Download ZIP** on GitHub. Extract the archive and run the last two commands from the project directory.
 
+Run the remaining commands in PowerShell from the folder containing `spil.py`. Create the local data folder once.
+
+```powershell
+New-Item -ItemType Directory -Force .\lokalt\work | Out-Null
+```
+
 ## Try it without a PS5
 
 ```powershell
@@ -26,17 +32,17 @@ python spil.py Zombie-Beginner --filer
 
 The commands use Danish names. `tjek` checks the archive. `vis` locates the source and log. `trin` shows one Saloon step. `--filer` lists local references for a challenge. The word `mangler` means a file is missing.
 
-To read a score from your own screenshot, capture the entire score panel during a points challenge. This command works without a reference library.
+Save a 1280 × 720 screenshot of a points challenge as `lokalt/point.png`. Keep the entire score panel visible. You can read the score before building the reference library.
 
 ```powershell
-.\.venv\Scripts\python.exe baner.py aflaes "D:\GTA\point.png"
+.\.venv\Scripts\python.exe baner.py aflaes .\lokalt\point.png
 ```
 
 A question mark indicates an uncertain reading. Medal menus and Market finish times use different layouts.
 
 ## Calibration
 
-Store your PNG captures under `lokalt/work` or supply another directory with `--data`. Keep images, profiles and registration details out of Git. Do not create a folder named `work` directly in the repository root.
+The paths printed by `--filer` are relative to `lokalt/work`. If you already keep your references elsewhere, pass that folder to `spil.py` with `--data`. Keep images, profiles and registration details out of Git. Do not create a folder named `work` directly in the repository root.
 
 | Subdirectory | Contents |
 |---|---|
@@ -49,11 +55,11 @@ Store your PNG captures under `lokalt/work` or supply another directory with `--
 1. Run `python spil.py Zombie-Beginner --filer`. Find the menu regions in `start()` and `scoretitle()` in the [challenge script](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).
 2. Save your own pause, retry and result screens under the corresponding names. A path such as `191439_zombiePlay/a3.png` represents a particular frame from a run.
 3. Compare each entry in `tiles` with your image. The numbers specify the centre, half-width and distances above and below the centre. The final value identifies the target group. Adjust coordinates in a working copy if the target appears elsewhere.
-4. Test the pause screen. `--billede` stops before the first proposed button press and never connects to the PS5.
+4. Save the pause screen you want to test as `lokalt/pause.png`. `--billede` stops before the first proposed button press and never connects to the PS5.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --filer
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --billede D:\GTA\pause.png
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --filer
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --billede .\lokalt\pause.png
 ```
 
 ### Hunting and Cops & Robbers
@@ -77,10 +83,11 @@ Advanced and Master also use `timing_live/033816_advanced/g5.png` and `timing_li
 2. Download and extract [PsConnector v0.0.1-dev.2 for Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Connect your console in `psconnector-view` using the [client instructions](https://github.com/loykin/psconnector).
 3. Select the range and difficulty in GTA VI Story Mode. Open the challenge pause menu and highlight retry. Make sure no other program is sending input.
 4. Test the menu with `--billede`. Check that the proposed button press makes sense for the screen you selected.
-5. Pass the path to the Python client bundled with PsConnector using `--live`. This example runs Zombie Beginner.
+5. Run the following commands for Zombie Beginner. At the prompt, paste the full path to `python/psconnector.py` from your extracted PsConnector folder.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Zombie-Beginner --data D:\GTA\work --live D:\PsConnector\python\psconnector.py
+$clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
+.\.venv\Scripts\python.exe spil.py Zombie-Beginner --live "$clientPath"
 ```
 
 The launcher verifies the client's SHA-256 and uses `127.0.0.1` on port `8650`. Only `--live` enables controller input. Run the macro only inside the selected Story Mode challenge.

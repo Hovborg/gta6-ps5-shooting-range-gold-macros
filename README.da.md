@@ -1,10 +1,18 @@
 # GTA 6 · Makroer til skydebanerne på PS5
 
-[English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [Baner og rundelogge](docs/baner.md)
+[English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [AI-agent](docs/agent.da.md) · [Baner og rundelogge](docs/baner.md)
 
 Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De aflæser spillets ur, point og figurer i et billede på 1280 × 720.
 
+![Skydebanen Saloon på Rodgers Ranch i GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
+
+*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
+
 **Du skal bruge egne referencebilleder til afspilning.** Se [opsætning og kalibrering](docs/opsaetning.md), før du starter en makro.
+
+## Spil med en AI-agent
+
+Giv [AI.json](AI.json) til en agent, der kan køre Python på din pc og se spilbilleder. Filen indeholder guldkrav, stier til koden og målinger fra hver understøttet bane. I [vejledningen til AI-agenten](docs/agent.da.md) finder du en besked, du kan kopiere, og en kommando, der viser, hvilke filer du mangler.
 
 ## Makroer til Rodgers Ranch
 
@@ -36,10 +44,10 @@ python baner.py vis Cops-Master --alle
 python spil.py Cops-Master --filer
 ```
 
-Med [pakkerne installeret](docs/opsaetning.md) og dine referencer i `lokalt/work` kan du teste, om makroen genkender din pausemenu. Prøven stopper før første knaptryk.
+Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `lokalt/work`. Gem et billede af pausemenuen i Cops Master på 1280 × 720 som `lokalt/pause.png`. Prøven stopper før første knaptryk.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Cops-Master --billede pause.png
+.\.venv\Scripts\python.exe spil.py Cops-Master --billede .\lokalt\pause.png
 ```
 
 ## Programmer

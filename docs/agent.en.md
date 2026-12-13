@@ -1,0 +1,52 @@
+# Play the ranges with an AI agent
+
+**English** · [Dansk](agent.da.md) · [Macros](../README.md) · [Setup](setup.en.md)
+
+Use an agent that can run local commands and inspect images. Download the [project ZIP](https://github.com/Hovborg/gta6-ps5-shooting-range-gold-macros/archive/refs/heads/main.zip), extract it and complete [setup](setup.en.md). Open the folder containing `ai.py` in your agent. Give it [AI.json](../AI.json) and the message below.
+
+> Work through every supported GTA VI Story Mode challenge in AI.json. Follow docs/agent.en.md. Start with the offline checks. Once I authorise PS5 control, use the visible menus and run one matching macro at a time. Check the current medal and result before moving on. Try each ready challenge once, then retry missed targets once. Stop on an unfamiliar screen. Report missing files and unresolved challenges.
+
+The agent reads the menus and chooses the next challenge. Python handles the timed input. A chat that can only read the JSON can analyse the observations. Playing requires local Python, PsConnector, the game and your own reference images.
+
+## Check the files offline
+
+Run these commands from the project folder. Replace `Zombie-Beginner` with any ID from `plan`.
+
+```powershell
+.\.venv\Scripts\python.exe ai.py plan
+.\.venv\Scripts\python.exe ai.py data Zombie-Beginner
+.\.venv\Scripts\python.exe ai.py probe Zombie-Beginner .\lokalt\pause.png
+```
+
+- `plan` lists missing file counts, attempts and reported gold medals. `next` favours untried challenges with all files present. Only `complete: true` means every challenge has a reported gold.
+- `data` lists exact filenames and archived observations. The paths in `missing` start in `lokalt/work`. Follow [calibration](setup.en.md#calibration) for missing images. The log lacks a complete sequence of controller inputs.
+- `probe` checks your own 1280 × 720 pause screenshot. It stops before the first button press. Check the proposed button against the picture.
+
+Use one project copy per player. If your references are elsewhere, append `--data` and the same quoted folder path to every `plan`, `data`, `probe`, `screen`, `menu` and `run` command.
+
+## Play one turn at a time
+
+Connect PsConnector and open the shooting range in Story Mode. Supply the actual path to its `python/psconnector.py` client. The following PowerShell commands read the current screen.
+
+```powershell
+$clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
+.\.venv\Scripts\python.exe ai.py screen --live "$clientPath"
+```
+
+Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image before using its `token`. The token expires after two minutes. Replace the capitalised arguments below with the values you observed. Run one command, then read its response.
+
+| Task | Arguments after `.\.venv\Scripts\python.exe ai.py` |
+|---|---|
+| Read a fresh screen | `screen --live "$clientPath"` |
+| Choose one menu item | `menu KEY --seen TOKEN --live "$clientPath"` |
+| Start one attempt | `run ID --seen TOKEN --live "$clientPath"` |
+| Record a result | `record ID MEDAL VALUE --seen TOKEN` |
+| Get the next challenge | `plan` |
+
+1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
+2. Confirm the range and difficulty. Open the pause menu and highlight retry. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
+3. If the round pauses, resume it and let the timer expire. Read the current result on screen. Check the range and difficulty again. The last clock sample can differ from the final time.
+4. For `MEDAL` use `gold`, `silver`, `bronze`, `none` or `unknown`. For `VALUE` use integer points or milliseconds, e.g. 7.5 seconds is `7500`. If the attempt failed to start, use `unknown 0`. The agent reads the medal. The tool checks the reported gold against the target and requires a detected start.
+5. Check `plan` again. Resolve `pending` before starting another run. If a command failed, get a fresh screen before deciding whether to continue. Progress stays in `lokalt/ai/progress.json`.
+
+**Stop** with F9, Ctrl+C or a file named `STOP` in the project folder. The agent should stop issuing commands. Resume only after inspecting the game. Live navigation through all challenges on a second PS5 has not been verified.

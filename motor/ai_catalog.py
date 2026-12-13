@@ -1,0 +1,84 @@
+"""Portable challenge data. Keep local observations and user paths out of the export."""
+import json
+from pathlib import Path
+
+import baner
+import spil
+
+REPO = "https://github.com/Hovborg/gta6-ps5-shooting-range-gold-macros"
+UNITS = {"point": ("points", ">="), "ms": ("elapsed_ms", "<="),
+         "ms_tilbage": ("remaining_ms", ">=")}
+
+
+def challenge(name):
+    row = baner.INDEX[name]
+    count = baner.check_row(name, row)
+    unit, comparison = UNITS[row["enhed"]]
+    entry = {
+        "range": name.rsplit("-", 1)[0].replace("Cops", "Cops & Robbers"),
+        "difficulty": name.rsplit("-", 1)[1],
+        "target": {"unit": unit, "operator": comparison, "value": row["guld"]},
+        "source": row["kode"], "logs": row["log"], "observations": count,
+        "details": f"python ai.py data {name}",
+    }
+    if "Kildekopi" in Path(row["kode"]).parts:
+        entry["caution"] = "Later source copy. Exact code used for this run is unknown."
+    entry["runs"] = [json.loads((baner.ROOT / path).read_bytes())["events"] for path in row["log"]]
+    return entry
+
+
+def export():
+    return {
+        "schema": 1,
+        "game": "GTA VI Story Mode / PS5 / shooting ranges",
+        "project": REPO, "download": REPO + "/archive/refs/heads/main.zip",
+        "setup": "docs/setup.en.md", "guide": "docs/agent.en.md",
+        "log_format": [
+            "Each runs array follows the corresponding logs path. Times are integer milliseconds. Null means unreadable.",
+            "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
+            "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
+            "The result screen is authoritative. The last clock sample can differ from the finish time."
+        ],
+        "requires": ["Local Windows shell and image viewing", "Python 3.14 and requirements.txt",
+                     "PS5 Remote Play via PsConnector v0.0.1-dev.2",
+                     "Player's own 1280x720 reference files in lokalt/work or --data DIR"],
+        "workflow": [
+            "Use the project folder and its virtual environment. Check python baner.py tjek and python ai.py plan.",
+            "For missing files see python ai.py data ID. Runs contain observations, not replayable button sequences.",
+            "Only with the player's permission in Story Mode, use python ai.py screen --live CLIENT. Inspect the returned local image.",
+            "Use python ai.py menu KEY --seen TOKEN --live CLIENT for one visible menu choice. Inspect each new screen.",
+            "Check range and difficulty. From the matching retry menu use python ai.py run ID --seen TOKEN --live CLIENT once.",
+            "Inspect the new screen. Resume a paused round to let the clock expire. Never count an exit code, log or past record as a medal.",
+            "Read the current result. Use python ai.py record ID MEDAL VALUE --seen TOKEN with points or integer milliseconds.",
+            "Refresh the plan. Continue with the next unresolved challenge. Stop on unknown screens, STOP or a player interruption."
+        ],
+        "challenges": {name: challenge(name) for name in baner.INDEX},
+    }
+
+
+def missing(name, refs):
+    return [rel for rel in spil.references(name, refs) if not (refs / rel).is_file()]
+
+
+def data(name, refs):
+    entry = challenge(name)
+    return dict(entry, id=name, files=spil.references(name, refs), missing=missing(name, refs))
+
+
+def plan(refs, progress):
+    rows = {}
+    ready = []
+    for name in baner.INDEX:
+        count = len(missing(name, refs))
+        done = name in progress.get("gold", {})
+        attempts = progress.get("attempts", {}).get(name, {})
+        rows[name] = {"missing": count, "gold_reported": done,
+                      "attempts": attempts.get("count", 0), "last_medal": attempts.get("medal")}
+        if not done and not count:
+            ready.append(name)
+    ready.sort(key=lambda name: rows[name]["attempts"])
+    pending = progress.get("pending")
+    stopped = (baner.ROOT / "STOP").exists() or (refs / "timing_live" / "STOP").exists()
+    return {"next": ready[0] if ready and not pending and not stopped else None,
+            "pending": pending, "stopped": stopped, "challenges": rows,
+            "complete": all(row["gold_reported"] for row in rows.values())}

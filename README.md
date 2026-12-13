@@ -1,10 +1,18 @@
 # GTA 6 · PS5 Shooting Range Gold Macros
 
-**English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [Ranges and run logs](docs/ranges.en.md)
+**English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They read the game clock, score and targets from a 1280 × 720 video feed.
 
+![The Saloon shooting range at Rodgers Ranch in GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
+
+*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
+
 **Playback requires your own reference images.** Follow the [setup and calibration guide](docs/setup.en.md) before running a macro.
+
+## Play with an AI agent
+
+Give [AI.json](AI.json) to an agent that can run Python on your PC and read game screenshots. It contains the gold targets, source paths and recorded observations for every supported challenge. The [agent guide](docs/agent.en.md) includes a prompt you can copy and a check for missing files.
 
 ## Rodgers Ranch macros
 
@@ -36,10 +44,10 @@ python baner.py vis Cops-Master --alle
 python spil.py Cops-Master --filer
 ```
 
-Once you have [installed the packages](docs/setup.en.md) and placed your references in `lokalt/work`, test whether the macro recognises your pause menu. The test stops before the first button press.
+Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt/work`. Save a 1280 × 720 screenshot of the Cops Master pause menu as `lokalt/pause.png`. This test stops before the first button press.
 
 ```powershell
-.\.venv\Scripts\python.exe spil.py Cops-Master --billede pause.png
+.\.venv\Scripts\python.exe spil.py Cops-Master --billede .\lokalt\pause.png
 ```
 
 ## Software
