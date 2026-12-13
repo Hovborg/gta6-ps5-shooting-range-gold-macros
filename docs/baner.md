@@ -1,6 +1,6 @@
 # Baner og rundelogge
 
-**Dansk** · [English](ranges.en.md) · [Makroer](../README.md) · [Installation](opsaetning.md)
+[English](ranges.en.md) · **Dansk** · [Makroer](../README.da.md) · [Installation](opsaetning.md)
 
 | Kode | Rundelog |
 |---|---|

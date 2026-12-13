@@ -1,6 +1,6 @@
 # Ranges and run logs
 
-[Dansk](baner.md) · **English** · [Macros](../README.en.md) · [Installation](setup.en.md)
+**English** · [Dansk](baner.md) · [Macros](../README.md) · [Installation](setup.en.md)
 
 | Source code | Run log |
 |---|---|

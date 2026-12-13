@@ -1,6 +1,6 @@
 # Windows setup
 
-[Dansk](opsaetning.md) · **English** · [Macros](../README.en.md) · [Ranges](ranges.en.md)
+**English** · [Dansk](opsaetning.md) · [Macros](../README.md) · [Ranges](ranges.en.md)
 
 Install Python 3.14. Live playback also requires a PS5 running GTA VI, PsConnector and your own reference images. The macros expect uncropped 1280 × 720 frames.
 

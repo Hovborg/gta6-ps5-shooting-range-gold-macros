@@ -1,6 +1,6 @@
 # Installation på Windows
 
-**Dansk** · [English](setup.en.md) · [Makroer](../README.md) · [Baner](baner.md)
+[English](setup.en.md) · **Dansk** · [Makroer](../README.da.md) · [Baner](baner.md)
 
 Du skal bruge Python 3.14. Til liveafspilning skal du også bruge en PS5 med GTA VI, PsConnector og egne referencebilleder. Makroerne forventer et fuldt billede på 1280 × 720 uden beskæring.
 

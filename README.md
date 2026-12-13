@@ -1,16 +1,16 @@
-# GTA 6 · Makroer til skydebanerne på PS5
+# GTA 6 · PS5 Shooting Range Gold Macros
 
-**Dansk** · [English](README.en.md) · [Installation](docs/opsaetning.md) · [Baner og rundelogge](docs/baner.md)
+**English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De aflæser spillets ur, point og figurer i et billede på 1280 × 720.
+These Windows macros control GTA VI Story Mode over PS5 Remote Play. They read the game clock, score and targets from a 1280 × 720 video feed.
 
-**Du skal bruge egne referencebilleder til afspilning.** Se [opsætning og kalibrering](docs/opsaetning.md), før du starter en makro.
+**Playback requires your own reference images.** Follow the [setup and calibration guide](docs/setup.en.md) before running a macro.
 
-## Makroer til Rodgers Ranch
+## Rodgers Ranch macros
 
-Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i kommandoerne nedenfor.
+Click a difficulty to open its source code. Use the ID in the third column in the commands below.
 
-| Bane | Kode | Banenavn | Guldkrav |
+| Range | Code | Challenge ID | Gold target |
 |---|---|---|---:|
 | Cops & Robbers | [Beginner](arkiv/Cops-Beginner/Guldrunde-1300/cops_beginner_gold.py) | `Cops-Beginner` | 1200 |
 | Cops & Robbers | [Intermediate](arkiv/Cops-Intermediate/Guldrunde-1800/copsInt_gold.py) | `Cops-Intermediate` | 1750 |
@@ -25,29 +25,29 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 
-Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
+Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
 
-## Prøv en makro uden PS5
+## Try a macro without a PS5
 
-Kør fra projektmappen med Python 3.14. Første kommando viser rundeloggen. Den næste viser, hvilke billedfiler banen bruger.
+Run these commands from the project folder with Python 3.14. The first prints the run log. The second lists the images the macro uses.
 
 ```powershell
 python baner.py vis Cops-Master --alle
 python spil.py Cops-Master --filer
 ```
 
-Med [pakkerne installeret](docs/opsaetning.md) og dine referencer i `lokalt/work` kan du teste, om makroen genkender din pausemenu. Prøven stopper før første knaptryk.
+Once you have [installed the packages](docs/setup.en.md) and placed your references in `lokalt/work`, test whether the macro recognises your pause menu. The test stops before the first button press.
 
 ```powershell
 .\.venv\Scripts\python.exe spil.py Cops-Master --billede pause.png
 ```
 
-## Programmer
+## Software
 
-| Program | Funktion |
+| Program | Role |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python, OpenCV og NumPy | Kører makroerne, sammenligner billedudsnit og aflæser point og tid. |
-| OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
+| Python, OpenCV and NumPy | Run the macros, compare image regions and read scores and times. |
+| OpenAI Codex | Used for development and testing. Playback requires no AI account. |
 
-[Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)
+[All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)
