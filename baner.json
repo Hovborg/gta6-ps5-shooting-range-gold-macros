@@ -154,6 +154,17 @@
     "billede_sha256": "603c7640d9b74da5e57ed8145fdf02a1f2f0ad89ccf858b54a4eaa5fa120fc58",
     "note": "Plads 4. Sidste måling viser 12 Bullseyes, ×5 og 5,946 s tilbage."
   },
+  "Saloon-Intermediate": {
+    "resultat": 7675,
+    "enhed": "point",
+    "guld": 7500,
+    "kode": "arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py",
+    "log": [
+      "arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json"
+    ],
+    "billede_sha256": "10cffe7689e040a30ea085554b5e4f391d338394f0795d78f7c636af7621a9af",
+    "note": "Plads 4. Sidste måling viser 15 Bullseyes, ×5 og 16,992 s tilbage. Inputloggen begynder i pausemenuen."
+  },
   "Griffin-3-Point-Beginner": {
     "resultat": 29715,
     "enhed": "ms",

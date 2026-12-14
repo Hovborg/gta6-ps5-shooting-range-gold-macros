@@ -34,6 +34,7 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
+| Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
 
@@ -71,7 +72,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | Program | Funktion |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python 3.14, OpenCV og NumPy | Kører makroerne, aflæser point, tid, stationsmarkeringer og Focus-måleren og søger parallelt i referencebillederne til Hunting Master. |
+| Python 3.14, OpenCV og NumPy | Kører makroerne, kontrollerer det valgte niveau i Saloon og aflæser point, tid, stationsmarkeringer og Focus-måleren. Hunting Master søger parallelt i referencebillederne. |
 | OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

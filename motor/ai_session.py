@@ -43,7 +43,16 @@ def save(folder, state):
     folder.mkdir(parents=True, exist_ok=True)
     temp = folder / (uuid4().hex + ".tmp")
     temp.write_text(json.dumps(state, indent=2), encoding="utf-8")
-    temp.replace(folder / "progress.json")
+    # Windows can briefly lock progress.json between two agent turns.
+    # Retry only the atomic rename, never the action that produced the state.
+    for attempt in range(4):
+        try:
+            temp.replace(folder / "progress.json")
+            return
+        except PermissionError as exc:
+            if attempt == 3 or getattr(exc, "winerror", None) not in (5, 32):
+                raise
+            time.sleep(.025 * (attempt + 1))
 
 
 def probe(name, refs, image):

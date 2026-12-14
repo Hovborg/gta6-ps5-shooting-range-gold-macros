@@ -60,15 +60,25 @@ def challenge(name):
             "event", "points", "multiplier", "remaining_ms", "board_match", "board_dx", "board_dy",
             "match_score", "x", "y", "template_id", "group", "upper_right_count",
         ]
+    if name == "Saloon-Intermediate":
+        entry["caution"] = ("Use booth 4. Highlight Restart Challenge in the challenge pause menu. "
+                            "Skip the recorded menu movement. Close any pause overlay to read the medal.")
+        common = ["event", "points", "multiplier", "remaining_ms", "bullseyes"]
+        entry["columns"] = common + ["slot"]
+        entry["tracking_columns"] = common + [
+            "board_dx", "board_dy", "board_match", "slot", "x", "y", "match_score",
+        ]
+    from_log_start = name in ("Hunting-Master", "Saloon-Intermediate")
+    if from_log_start:
         entry["start_ms"] = [log["start_ms"] for log in logs]
-    if name in ("Griffin-3-Point-Advanced", "Hunting-Master"):
-        clock = "log_elapsed_ms" if name == "Hunting-Master" else "host_elapsed_ms"
+    if name == "Griffin-3-Point-Advanced" or from_log_start:
+        clock = "log_elapsed_ms" if from_log_start else "host_elapsed_ms"
         entry["input_columns"] = {
             "press": [clock, "action", "button"],
             "release": [clock, "action", "button"],
             "stick": [clock, "action", "stick", "x", "y"],
         }
-        if name == "Hunting-Master":
+        if from_log_start:
             entry["input_columns"]["release_all"] = [clock, "action"]
         entry["inputs"] = [log["inputs"] for log in logs]
     return entry
@@ -82,8 +92,9 @@ def export():
         "setup": "docs/setup.en.md", "guide": "docs/agent.en.md",
         "log_format": [
             "Each runs array follows the corresponding logs path. Times are in milliseconds. Null means unreadable.",
-            "Use event_columns for named events, tracking_columns for 13-field Hunting Master rows and columns for other rows where provided.",
+            "Use event_columns for named events and tracking_columns for h rows in Hunting Master and Saloon Intermediate. Use columns for other rows where provided.",
             "Inputs follow log order. Griffin 3-Point Advanced starts at first movement. Hunting Master includes menu input. Subtract start_ms[i] from inputs[i] timestamps to measure time since restart. The before and resumed events use the original host clock.",
+            "Saloon Intermediate inputs include the menu. Here start_ms[i] marks the first clock check, about 2950 ms after releasing Cross. The pt rows record score checks, including attempts with no change in score.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
             "The result screen is authoritative. The last clock sample can differ from the finish time."

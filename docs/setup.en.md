@@ -95,6 +95,21 @@ Use booth 4 at Rodgers Ranch. Run `python spil.py Saloon-Beginner --filer` for t
 
 For the remaining images, match the storefronts in `saloon()` and the target positions in `figures()` in the [macro](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py). Adjust the crop coordinates in your own copy if the framing differs. The offline test checks the retry menu. The player or agent must confirm the range, level and booth.
 
+### Saloon Intermediate
+
+Use booth 4 at Rodgers Ranch. Open the challenge pause menu and highlight **Restart Challenge**. Run `python spil.py Saloon-Intermediate --filer` and save your own full 1280 × 720 frames using the listed paths.
+
+| File under `timing_live/` | What to capture |
+|---|---|
+| `182059_salStick/before.png` | Regular challenge pause menu. |
+| `182059_salStick/selected.png` | Pause menu with **Restart Challenge** highlighted. |
+| `182059_salStick/final.png` | Completed challenge. |
+| `naarHunting/052526_sIntRestart.png` | **FAILED** screen after the timer expires. |
+
+Reuse the counter images, the two `023820_gold13/` icons and `zaPauseEnd1.png` from Saloon Beginner. Use the JPG filenames from `CARDS` and the lighting variants in [saloon_board.py](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py). If the pause menu covers the results, close it and read the medal on the results screen.
+
+Test the menu with `python spil.py Saloon-Intermediate --billede lokalt/pause.png`. Saloon Intermediate shares the controller code with Hunting Master. The file `timing_live/STOP-HUNTING` stops both macros.
+
 ### Zombie Beginner
 
 1. Run `python spil.py Zombie-Beginner --filer`. Find the menu regions in `start()` and `scoretitle()` in the [challenge script](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).

@@ -34,6 +34,7 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
+| Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
 
@@ -71,7 +72,7 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | Program | Role |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
-| Python 3.14, OpenCV and NumPy | Run the macros, recognise scores, timers, station markers and the Focus meter, and search Hunting Master reference images in parallel. |
+| Python 3.14, OpenCV and NumPy | Run the macros, check the selected level in Saloon and read scores, timers, station markers and the Focus meter. Hunting Master searches reference images in parallel. |
 | OpenAI Codex | Used for development and testing. Playback requires no AI account. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)

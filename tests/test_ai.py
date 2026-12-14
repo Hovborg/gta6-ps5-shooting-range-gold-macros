@@ -134,6 +134,39 @@ class AgentCLI(unittest.TestCase):
                 self.assertEqual(columns[0], "log_elapsed_ms")
                 self.assertEqual(len(command), len(columns))
 
+    def test_saloon_intermediate_preserves_tracking_and_score_checks(self):
+        name = "Saloon-Intermediate"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual(row["target"], {"unit": "points", "operator": ">=", "value": 7500})
+            self.assertIn("timing_live/182059_salStick/selected.png", row["missing"])
+            self.assertIn("timing_live/175538_salStick/h91.jpg", row["missing"])
+            self.assertNotIn("ranch/taoptR.png", row["files"])
+            self.assertNotIn(tmp, str(row))
+            log = json.loads((baner.ROOT / baner.INDEX[name]["log"][0]).read_bytes())
+            self.assertEqual(row["runs"], [log["events"]])
+            self.assertEqual(row["inputs"], [log["inputs"]])
+            self.assertEqual(row["start_ms"], [log["start_ms"]])
+            self.assertEqual(row["observations"], 293)
+            self.assertEqual(len(row["inputs"][0]), 201)
+            self.assertAlmostEqual(row["start_ms"][0] - row["inputs"][0][3][0], 2950, delta=2)
+            for command in row["inputs"][0]:
+                self.assertEqual(len(command), len(row["input_columns"][command[1]]))
+            scores = []
+            for event in row["runs"][0]:
+                if event[0].startswith("pt"):
+                    scores.append(event)
+                    self.assertEqual(len(event), len(row["columns"]))
+                else:
+                    self.assertEqual(len(event), len(row["tracking_columns"]))
+            self.assertEqual(len(scores), 38)
+            self.assertIsNone(scores[16][3])
+            self.assertIsNone(scores[36][2])
+            self.assertEqual(scores[31][1], scores[30][1])
+            self.assertEqual(scores[-1], ["pt38", 7675, 5, 16992, 15, 17])
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -159,7 +192,8 @@ class AgentCLI(unittest.TestCase):
             image[112:132, 1100:1200] = 255
             image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
-            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate",
+            for name in ("Saloon-Beginner", "Saloon-Intermediate",
+                         "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate",
                          "Griffin-3-Point-Advanced", "Hunting-Master"):
                 with self.subTest(name=name):
                     for rel in spil.references(name, root):
@@ -177,6 +211,14 @@ class AgentCLI(unittest.TestCase):
                     wrong = self.call(*args)
                     self.assertNotEqual(wrong.returncode, 0)
                     self.assertIn("genstart", json.loads(wrong.stdout)["error"])
+                    if name.startswith("Saloon-"):
+                        wrong_title = image.copy()
+                        wrong_title[112:132, 1100:1200] = 0
+                        wrong_title[112:132, 1055:1090] = 255
+                        picture.write_bytes(cv2.imencode(".png", wrong_title)[1].tobytes())
+                        wrong = self.call(*args)
+                        self.assertNotEqual(wrong.returncode, 0)
+                        self.assertIn("genstart", json.loads(wrong.stdout)["error"])
 
     def test_live_requires_explicit_client(self):
         result = self.call("run", "Zombie-Beginner", "--seen", "stale")
@@ -330,6 +372,36 @@ class AgentTurns(unittest.TestCase):
         target.tap.assert_called_once_with("options", .08)
         with self.assertRaises(ValueError):
             pad.tap("options", .08)
+
+    def test_progress_retries_only_the_same_rename_on_a_short_windows_lock(self):
+        from motor.ai_session import load, save
+        error = PermissionError("locked")
+        error.winerror = 5
+        state = {"pending": "Saloon-Intermediate", "started": True}
+        replace = Path.replace
+        paths = []
+
+        def delayed(source, target):
+            paths.append((source, target))
+            if len(paths) == 1:
+                raise error
+            return replace(source, target)
+
+        with patch.object(Path, "replace", delayed), patch("motor.ai_session.time.sleep") as wait:
+            save(self.home, state)
+            wait.assert_called_once_with(.025)
+        self.assertEqual(len(paths), 2)
+        self.assertEqual(paths[0], paths[1])
+        self.assertEqual(load(self.home), state)
+        with patch.object(Path, "replace", side_effect=error) as locked, \
+                patch("motor.ai_session.time.sleep"), self.assertRaises(PermissionError):
+            save(self.home, {})
+        self.assertEqual(locked.call_count, 4)
+        self.assertEqual(load(self.home), state)
+        with patch.object(Path, "replace", side_effect=PermissionError()) as other, \
+                self.assertRaises(PermissionError):
+            save(self.home, {})
+        other.assert_called_once()
 
     def test_plan_reaches_completion_only_after_every_active_challenge(self):
         from motor.ai_catalog import plan

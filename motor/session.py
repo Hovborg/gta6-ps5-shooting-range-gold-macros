@@ -12,6 +12,8 @@ class Session:
             self.s = Arcade()
         elif mode == "saloonLive":
             self.s = SaloonBeginner()
+        elif mode == "saloonIntermediate":
+            self.s = SaloonIntermediate()
         elif mode in ("fruit", "adv", "master", "zombiePlay", "gPointPlay"):
             self.s = None
         else:

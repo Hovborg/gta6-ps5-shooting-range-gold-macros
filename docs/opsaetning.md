@@ -95,6 +95,21 @@ Brug plads 4 på Rodgers Ranch. Kør `python spil.py Saloon-Beginner --filer` fo
 
 Til resten af billederne skal du sammenligne facaderne i `saloon()` og figurernes placering i `figures()` i [makroen](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py). Tilpas koordinaterne for billedudsnittene i din egen kopi, hvis kameraet står anderledes. Offlineprøven kontrollerer genstartsmenuen. Spilleren eller agenten skal selv bekræfte bane, niveau og plads.
 
+### Saloon Intermediate
+
+Brug plads 4 på Rodgers Ranch. Åbn banens pausemenu, og markér **Restart Challenge**. Kør `python spil.py Saloon-Intermediate --filer`, og gem dine egne fulde billeder på 1280 × 720 under de viste stier.
+
+| Fil under `timing_live/` | Hvad du skal gemme |
+|---|---|
+| `182059_salStick/before.png` | Banens almindelige pausemenu. |
+| `182059_salStick/selected.png` | Pausemenu med **Restart Challenge** markeret. |
+| `182059_salStick/final.png` | Gennemført bane. |
+| `naarHunting/052526_sIntRestart.png` | Skærmen med **FAILED**, når tiden er udløbet. |
+
+Genbrug tællerbillederne, de to ikoner i `023820_gold13/` og `zaPauseEnd1.png` fra Saloon Beginner. Brug JPG-filnavnene i `CARDS` og lysvarianterne i [saloon_board.py](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py). Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse medaljen på resultatskærmen.
+
+Test menuen med `python spil.py Saloon-Intermediate --billede lokalt/pause.png`. Saloon Intermediate og Hunting Master deler controllerkode. Filen `timing_live/STOP-HUNTING` stopper begge makroer.
+
 ### Zombie Beginner
 
 1. Kør `python spil.py Zombie-Beginner --filer`. Find menuudsnittene i `start()` og `scoretitle()` i [banekoden](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).

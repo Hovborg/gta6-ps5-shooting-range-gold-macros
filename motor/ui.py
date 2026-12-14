@@ -172,8 +172,8 @@ class Saloon:
                     count=self.number(f) if panel else None,bar=self.bar(f) if panel else None,analysis_ms=round(ms()-t,4))
 
 
-class SaloonBeginner(Saloon):
-    """The booth 4 macro matches its own scenery. It only needs the menu and HUD templates."""
+class _SaloonBooth4(Saloon):
+    """Share the counter templates while keeping menus specific to each difficulty."""
 
     def __init__(self):
         ranch = REFS / "ranch"
@@ -181,11 +181,11 @@ class SaloonBeginner(Saloon):
         counters = [game_image(ranch / (name + ".png")) for name in digits]
         counters.extend(game_image(BASE / "232213_round100" / name) for name in ("16c.png", "18c.png"))
         self.numbers = [g[518:541, 1234:1250].copy() for g in counters]
-        restart = game_image(BASE / "restartbase.png")
-        self.finish = game_image(BASE / "231503_round100/result.png")
+        restart = game_image(BASE / self.timeout_image)
+        self.finish = game_image(BASE / self.complete_image)
         self.r = {
-            "pause_default": game_image(ranch / "taopt.png"),
-            "pause_restart": game_image(ranch / "taoptR.png"),
+            "pause_default": game_image(REFS / self.pause_image),
+            "pause_restart": game_image(REFS / self.retry_image),
             "restart_screen": restart,
             "header": restart[72:100, 556:723],
             "retry": restart[646:668, 1167:1257],
@@ -193,6 +193,47 @@ class SaloonBeginner(Saloon):
             "double": label(game_image(BASE / "000905_round100/20c.png")),
         }
 
+    def paused_restart(self, frame):
+        # Both menus have an identical restart row. Check the title separately.
+        gray = frame.gray
+        ref = self.r["pause_restart"]
+        title = gray[110:141, 1050:1259]
+        reference_title = ref[110:141, 1050:1259]
+        return (min(title.std(), reference_title.std(), gray[157:239, 945:1260].std(),
+                    ref[157:239, 945:1260].std()) > 1
+                and normscore(contrast(title), contrast(reference_title)) > .88
+                and similar(gray, (945, 157, 1260, 239), ref) > .90
+                and gray[170:190, 1070:1090].mean() > 130)
+
     def require_retry(self, frame):
         if not self.paused_restart(frame):
-            raise ValueError("Saloon Beginner • markér genstart i pausemenuen.")
+            raise ValueError(f"Saloon {self.difficulty} • markér genstart i pausemenuen.")
+
+
+class SaloonBeginner(_SaloonBooth4):
+    difficulty = "Beginner"
+    timeout_image = "restartbase.png"
+    complete_image = "231503_round100/result.png"
+    pause_image = "ranch/taopt.png"
+    retry_image = "ranch/taoptR.png"
+
+    def paused_restart(self, frame):
+        return super().paused_restart(frame) and Saloon.paused_restart(self, frame)
+
+
+class SaloonIntermediate(_SaloonBooth4):
+    difficulty = "Intermediate"
+    timeout_image = "naarHunting/052526_sIntRestart.png"
+    complete_image = "182059_salStick/final.png"
+    pause_image = "timing_live/182059_salStick/before.png"
+    retry_image = "timing_live/182059_salStick/selected.png"
+
+    def end_screen(self, frame):
+        gray = frame.gray
+        failed = self.r["restart_screen"]
+        return (similar(gray, (544, 72, 737, 100), failed) > .87 and
+                (similar(gray, (529, 107, 756, 151), failed) > .84 or
+                 similar(gray, (534, 108, 746, 151), self.finish) > .84))
+
+    def bottom(self, frame):
+        return similar(frame.gray, (1166, 641, 1259, 669), self.r["restart_screen"]) > .72
