@@ -22,7 +22,14 @@ class AgentCLI(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         packet = json.loads(result.stdout)
         self.assertEqual(set(packet["challenges"]), set(baner.INDEX))
-        self.assertNotIn("Saloon-Beginner", packet["challenges"])
+        saloon = packet["challenges"]["Saloon-Beginner"]
+        self.assertEqual(saloon["target"], {"unit": "points", "value": 4000, "operator": ">="})
+        self.assertIn("booth 4", saloon["caution"])
+        self.assertEqual(len(saloon["runs"]), 1)
+        self.assertEqual(len(saloon["runs"][0]), 58)
+        self.assertTrue(all(len(event) == len(saloon["columns"]) for event in saloon["runs"][0]))
+        self.assertEqual(saloon["runs"][0][-1][:5], ["12c", 4125, 5, 5946, 12])
+        self.assertIn("Guldrunde-4125/051900_saloonLive/", saloon["logs"][0])
         self.assertNotIn(str(baner.ROOT), str(packet))
         self.assertEqual(len(packet["challenges"]["Hunting-Beginner"]["logs"]), 2)
         for key, entry in packet["challenges"].items():
@@ -57,6 +64,33 @@ class AgentCLI(unittest.TestCase):
                 plan = ai.execute(["plan", "--data", str(root)])
             self.assertEqual(plan["next"], "Zombie-Beginner")
             self.assertGreater(plan["challenges"]["Cops-Master"]["missing"], 0)
+
+    def test_saloon_offline_probe_requires_retry(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("Install requirements.txt for the offline image check")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            image = np.zeros((720, 1280), dtype=np.uint8)
+            image[112:156, 1000:1200] = 255
+            retry = cv2.imencode(".png", image)[1].tobytes()
+            for rel in spil.references("Saloon-Beginner", root):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(retry)
+            picture = root / "menu.png"
+            args = ("probe", "Saloon-Beginner", str(picture), "--data", tmp)
+            picture.write_bytes(retry)
+            result = self.call(*args)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(json.loads(result.stdout),
+                             {"id": "Saloon-Beginner", "offline": True, "first_button": "cross"})
+            picture.write_bytes(cv2.imencode(".png", 255 - image)[1].tobytes())
+            wrong = self.call(*args)
+            self.assertNotEqual(wrong.returncode, 0)
+            self.assertIn("genstart", json.loads(wrong.stdout)["error"])
 
     def test_live_requires_explicit_client(self):
         result = self.call("run", "Zombie-Beginner", "--seen", "stale")

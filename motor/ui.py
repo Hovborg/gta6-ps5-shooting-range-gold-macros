@@ -1,6 +1,11 @@
 """Fast checks for an archived 1280x720 GTA VI Saloon Beginner layout."""
 from frames import *
-from score_guard import gain
+
+def gain(a, b):
+    # Only the older step recordings need the extra score templates.
+    from score_guard import gain as compare
+    return compare(a, b)
+
 def points_differ(a,b):
     delta=gain(a,b)
     return delta is not None and 0<delta<=750 and delta%25==0
@@ -133,3 +138,29 @@ class Saloon:
         confidence=score(f.gray,self.r)[0] if panel else None
         return dict(panel=panel,scene=confidence is not None and confidence>=0,margin=None if confidence is None else round(confidence,4),
                     count=self.number(f) if panel else None,bar=self.bar(f) if panel else None,analysis_ms=round(ms()-t,4))
+
+
+class SaloonBeginner(Saloon):
+    """The booth 4 macro matches its own scenery. It only needs the menu and HUD templates."""
+
+    def __init__(self):
+        ranch = REFS / "ranch"
+        digits = ("sz0p", "sz0c", "sz2c", "snend", "tr6c", "tv8c", "ty10c", "ub16c")
+        counters = [game_image(ranch / (name + ".png")) for name in digits]
+        counters.extend(game_image(BASE / "232213_round100" / name) for name in ("16c.png", "18c.png"))
+        self.numbers = [g[518:541, 1234:1250].copy() for g in counters]
+        restart = game_image(BASE / "restartbase.png")
+        self.finish = game_image(BASE / "231503_round100/result.png")
+        self.r = {
+            "pause_default": game_image(ranch / "taopt.png"),
+            "pause_restart": game_image(ranch / "taoptR.png"),
+            "restart_screen": restart,
+            "header": restart[72:100, 556:723],
+            "retry": restart[646:668, 1167:1257],
+            "hud": [label(g) for g in counters],
+            "double": label(game_image(BASE / "000905_round100/20c.png")),
+        }
+
+    def require_retry(self, frame):
+        if not self.paused_restart(frame):
+            raise ValueError("Saloon Beginner • markér genstart i pausemenuen.")

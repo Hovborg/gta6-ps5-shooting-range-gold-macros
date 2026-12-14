@@ -47,8 +47,22 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | Undermappe | Indhold |
 |---|---|
 | `timing_live/` | Menuer, pointpaneler, figurer og banebilleder. Brug stierne fra `--filer`. |
-| `ranch/` | Market-billeder af skilt, figurer og ur. |
+| `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
+
+### Saloon Beginner
+
+Brug plads 4 på Rodgers Ranch. Kør `python spil.py Saloon-Beginner --filer` for at få billedlisten. Gem hele billeder på 1280 × 720. Filnavnene herunder ender på `.png`.
+
+| Mappe | Hvad du skal gemme |
+|---|---|
+| `ranch/` | Gem den almindelige pausemenu som `taopt` og samme menu med genstart markeret som `taoptR`. |
+| `ranch/` | Gem Bullseyes-tallene 0–7 i rækkefølge som `sz0p`, `sz0c`, `sz2c`, `snend`, `tr6c`, `tv8c`, `ty10c`, `ub16c`. |
+| `timing_live/` | Brug `232213_round100/16c`, `232213_round100/18c` og `000905_round100/20c` til tallene 8, 9 og 10. |
+| `timing_live/` | Brug `restartbase`, når tiden er udløbet, `231503_round100/result` ved gennemført bane og `zaPauseEnd1` til pausemenuen over resultatet. |
+| `timing_live/` | Gem det tomme og det fyldte ikon øverst til højre som `023820_gold13/6bonusPts` og `023820_gold13/6c`. |
+
+Til resten af billederne skal du sammenligne facaderne i `saloon()` og figurernes placering i `figures()` i [makroen](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py). Tilpas koordinaterne for billedudsnittene i din egen kopi, hvis kameraet står anderledes. Offlineprøven kontrollerer genstartsmenuen. Spilleren eller agenten skal selv bekræfte bane, niveau og plads.
 
 ### Zombie Beginner
 
@@ -94,4 +108,4 @@ Programmet kontrollerer klientfilens SHA-256 og bruger `127.0.0.1` på port `865
 
 **Stop** ved at holde F9 nede, trykke Ctrl+C eller oprette filen `STOP` i projektroden. Makroen reagerer ved næste kontrol. Se efter, om øvelsen stadig kører. Ved planlagt pause kan du genoptage øvelsen og lade tiden løbe ud. Kontrollér medaljen på resultatskærmen.
 
-Billeder og `status.json` fra nye forsøg gemmes lokalt i `lokalt/runder`. En fuld filliste garanterer ikke korrekt billedgenkendelse. Startforløbene er testet offline med de oprindelige billeder frem til første foreslåede input. Fuld liveafspilning efter installation på en anden pc er ikke verificeret.
+Billeder og `status.json` fra nye forsøg gemmes lokalt i `lokalt/runder`. En fuld filliste garanterer ikke korrekt billedgenkendelse. Et stillbillede kan teste det første foreslåede knaptryk. Under afspilning kontrollerer Saloon også, at videobilledet ændrer sig. Fuld liveafspilning efter installation på en anden pc er ikke verificeret.

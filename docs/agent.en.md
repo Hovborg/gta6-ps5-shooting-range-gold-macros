@@ -43,6 +43,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 | Record a result | `record ID MEDAL VALUE --seen TOKEN` |
 | Get the next challenge | `plan` |
 
+**Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
+
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
 2. Confirm the range and difficulty. Open the pause menu and highlight retry. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
 3. If the round pauses, resume it and let the timer expire. Read the current result on screen. Check the range and difficulty again. The last clock sample can differ from the final time.

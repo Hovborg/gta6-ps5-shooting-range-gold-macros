@@ -23,6 +23,11 @@ def challenge(name):
     }
     if "Kildekopi" in Path(row["kode"]).parts:
         entry["caution"] = "Later source copy. Exact code used for this run is unknown."
+    if name == "Saloon-Beginner":
+        entry["caution"] = ("Use booth 4. Highlight retry in the challenge pause menu. "
+                            "If paused over the results, close the overlay to read the medal.")
+        entry["columns"] = ["event", "points", "multiplier", "remaining_ms", "bullseyes",
+                            "match_score", "x", "y", "template_group", "host_elapsed_ms"]
     entry["runs"] = [json.loads((baner.ROOT / path).read_bytes())["events"] for path in row["log"]]
     return entry
 

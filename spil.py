@@ -49,6 +49,14 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
+    if args.bane == "Saloon-Beginner" and args.billede is not None:
+        # A still image cannot pass the live macro's two-frame freshness check.
+        # Check the same retry region without loading any archived scripts.
+        from frames import capture
+        from ui import SaloonBeginner
+        picture = local.Still(args.billede)
+        SaloonBeginner().require_retry(capture(picture))
+        return picture.tap("cross", .085)
     # De fælles moduler ligger i tidligere runders mapper. Niveauets udgave har førsteprioritet.
     script = ROOT / row["kode"]
     shared = ["Market-Intermediate", "Market-Advanced", "Hunting-Beginner",

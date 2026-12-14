@@ -43,6 +43,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 | Registrér resultatet | `record ID MEDAL VALUE --seen TOKEN` |
 | Find næste bane | `plan` |
 
+**Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
+
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
 2. Kontrollér bane og sværhedsgrad. Åbn pausemenuen, og markér genstart. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
 3. Hvis runden går på pause, så genoptag den, og lad tiden løbe ud. Aflæs rundens resultat på skærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.

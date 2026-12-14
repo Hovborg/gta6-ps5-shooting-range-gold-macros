@@ -16,6 +16,7 @@
 | [Hunting-Advanced](../arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | [082237_huntAdvPlay](../arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json) |
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
+| [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 
 ## Cops & Robbers
 
@@ -35,6 +36,12 @@ The [launcher](../motor/hunting.py) selects the correct version of `hunt_int.py`
 
 The macro checks the camera angle at the start. Intermediate uses a separate reader for the red timer in the final seconds. If the macro pauses the game, resume the challenge and let time expire to see the result.
 
-## Experiments without gold
+## Saloon
 
-[Hunting Master](../arkiv/Hunting-Master) and [Saloon Beginner](../arkiv/Saloon-Beginner) are in the archive. Use `python baner.py trin 1` through `trin 12` to inspect Saloon. Each timestamp is relative to the start of the selected step. The [12 steps](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) were recorded in different rounds and cannot be replayed as a single recording.
+Use [booth 4](setup.en.md#saloon-beginner). The macro compares the storefronts with your reference images before it starts. At the end, close the pause overlay to read the medal on the results screen.
+
+The log records the score, multiplier, remaining time, Bullseyes count and image matches. See `columns` in [AI.json](../AI.json) for the field order.
+
+## Other recordings
+
+[Hunting Master](../arkiv/Hunting-Master) is experimental. The [12 Saloon steps](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) come from separate attempts. Use `python baner.py trin 1` through `trin 12` to inspect them individually. Each step has its own clock.

@@ -16,6 +16,7 @@
 | [Hunting-Advanced](../arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | [082237_huntAdvPlay](../arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json) |
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
+| [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 
 ## Cops & Robbers
 
@@ -35,6 +36,12 @@ Koden kontrollerer både timeren og skiltet på frugtboden. Tælleren alene kan 
 
 Makroen kontrollerer kameravinklen ved start. Intermediate har en særskilt aflæsning af det røde ur i de sidste sekunder. Hvis makroen sætter spillet på pause, skal du genoptage øvelsen og lade tiden løbe ud for at få resultatet.
 
-## Forsøg uden guld
+## Saloon
 
-[Hunting Master](../arkiv/Hunting-Master) og [Saloon Beginner](../arkiv/Saloon-Beginner) ligger i arkivet. Saloon kan undersøges med `python baner.py trin 1` til `trin 12`. Hvert tidspunkt er målt fra starten af det valgte trin. [De tolv trin](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) er optaget i forskellige runder og kan derfor ikke afspilles som én sammenhængende optagelse.
+Brug [plads 4](opsaetning.md#saloon-beginner). Makroen sammenligner facaderne med dine referencebilleder, før den starter. Luk pausemenuen til sidst for at aflæse medaljen på resultatskærmen.
+
+Loggen indeholder point, multiplikator, resterende tid, antal Bullseyes og billedmålinger. Se felternes rækkefølge i `columns` i [AI.json](../AI.json).
+
+## Andre optagelser
+
+[Hunting Master](../arkiv/Hunting-Master) er en forsøgsudgave. [De 12 Saloon-trin](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) kommer fra forskellige forsøg. Brug `python baner.py trin 1` til `trin 12` for at se dem enkeltvis. Hvert trin har sit eget ur.

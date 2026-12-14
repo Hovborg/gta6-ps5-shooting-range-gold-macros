@@ -10,6 +10,8 @@ class Session:
         t=ms()
         if mode.startswith(("cops", "hunt")):
             self.s = Arcade()
+        elif mode == "saloonLive":
+            self.s = SaloonBeginner()
         elif mode in ("fruit", "adv", "master", "zombiePlay"):
             self.s = None
         else:

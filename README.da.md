@@ -32,6 +32,7 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Hunting | [Advanced](arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | `Hunting-Advanced` | 8000 |
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
+| Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
 
@@ -55,7 +56,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | Program | Funktion |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python, OpenCV og NumPy | Kører makroerne, sammenligner billedudsnit og aflæser point og tid. |
+| Python, OpenCV og NumPy | Kører makroerne, aflæser point og tid og genkender udsigten fra plads 4 i Saloon. |
 | OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

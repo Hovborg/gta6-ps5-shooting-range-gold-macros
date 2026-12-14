@@ -131,5 +131,16 @@
     ],
     "billede_sha256": "60c4cdd923510e36d84b4da23a8062f99ffd1ea57f244c22dc2ba84bcb511857",
     "note": "22 Bullseyes, 0 strafpoint og 2,874 s tilbage ved pause. Resultatet holdt, da tiden løb ud."
+  },
+  "Saloon-Beginner": {
+    "resultat": 4125,
+    "enhed": "point",
+    "guld": 4000,
+    "kode": "arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py",
+    "log": [
+      "arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json"
+    ],
+    "billede_sha256": "603c7640d9b74da5e57ed8145fdf02a1f2f0ad89ccf858b54a4eaa5fa120fc58",
+    "note": "Plads 4. Sidste måling viser 12 Bullseyes, ×5 og 5,946 s tilbage."
   }
 }

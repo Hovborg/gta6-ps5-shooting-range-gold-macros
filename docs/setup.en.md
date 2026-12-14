@@ -47,8 +47,22 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | Subdirectory | Contents |
 |---|---|
 | `timing_live/` | Menus, score panels, targets and range scenes. Follow the paths listed by `--filer`. |
-| `ranch/` | Market sign, target and timer images. |
+| `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
+
+### Saloon Beginner
+
+Use booth 4 at Rodgers Ranch. Run `python spil.py Saloon-Beginner --filer` for the image list. Save full 1280 × 720 frames. The filenames below end in `.png`.
+
+| Folder | What to capture |
+|---|---|
+| `ranch/` | Save the normal pause menu as `taopt` and the same menu with retry selected as `taoptR`. |
+| `ranch/` | Capture Bullseyes counts 0–7 in order as `sz0p`, `sz0c`, `sz2c`, `snend`, `tr6c`, `tv8c`, `ty10c`, `ub16c`. |
+| `timing_live/` | For counts 8, 9 and 10 use `232213_round100/16c`, `232213_round100/18c` and `000905_round100/20c`. |
+| `timing_live/` | Use `restartbase` for timeout, `231503_round100/result` for completion and `zaPauseEnd1` for the pause overlay on the results screen. |
+| `timing_live/` | Save the empty and filled top-right icons as `023820_gold13/6bonusPts` and `023820_gold13/6c`. |
+
+For the remaining images, match the storefronts in `saloon()` and the target positions in `figures()` in the [macro](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py). Adjust the crop coordinates in your own copy if the framing differs. The offline test checks the retry menu. The player or agent must confirm the range, level and booth.
 
 ### Zombie Beginner
 
@@ -94,4 +108,4 @@ The launcher verifies the client's SHA-256 and uses `127.0.0.1` on port `8650`. 
 
 **To stop**, hold F9, press Ctrl+C or create a file named `STOP` in the project root. The macro responds at the next check. Check whether the challenge is still running. If the routine pauses as planned, resume and let the timer expire. Confirm the medal on the results screen.
 
-New captures and `status.json` stay in `lokalt/runder`. Having every file does not guarantee image recognition. The start routines were tested offline with the original references up to the first proposed input. Full live playback after installation on another PC remains unverified.
+New captures and `status.json` stay in `lokalt/runder`. Having every file does not guarantee image recognition. A still image can test the first proposed button. Saloon also checks for a changing video feed during playback. Full live playback after installation on another PC remains unverified.
