@@ -110,6 +110,23 @@ Genbrug tællerbillederne, de to ikoner i `023820_gold13/` og `zaPauseEnd1.png` 
 
 Test menuen med `python spil.py Saloon-Intermediate --billede lokalt/pause.png`. Saloon Intermediate og Hunting Master deler controllerkode. Filen `timing_live/STOP-HUNTING` stopper begge makroer.
 
+### Saloon Master
+
+Brug plads 4 på Rodgers Ranch. Åbn banens pausemenu, og markér **Restart Challenge**, før du starter makroen. Kør `python spil.py Saloon-Master --filer`, og gem dine egne fulde billeder på 1280 × 720 under de viste stier.
+
+| Fil under `timing_live/` | Hvad du skal gemme |
+|---|---|
+| `siCar288139879.png` | Banens almindelige pausemenu. |
+| `siCar288149581.png` | Pausemenu med **Restart Challenge** markeret. |
+| `185902_salStick/start.png` | Statuspanelet ved start med både Bullseyes og Penalties synlige. |
+| `185902_salStick/final.png` | Skærmen med **COMPLETE**. |
+| `184606_salStick/final.png` | Skærmen med **TIMEOUT**. |
+| `naarHunting/052526_sIntRestart.png` | Skærmen med **FAILED**. |
+
+Genbrug tællerbillederne for 0–10 og `zaPauseEnd1.png` fra Saloon Beginner. Til JPG-filerne skal du bruge de tre vinkler i `CAMS` i [saloon_master.py](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_master.py). Figurernes placeringer står i `CARDS`, `CLOSE` og `gallery` i [saloon_final.py](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py).
+
+Saloon Master deler stopfilen `timing_live/STOP-HUNTING` med Saloon Intermediate og Hunting Master. Hvis pausemenuen dækker resultatet, skal du lukke den for at aflæse medaljen.
+
 ### Zombie Beginner
 
 1. Kør `python spil.py Zombie-Beginner --filer`. Find menuudsnittene i `start()` og `scoretitle()` i [banekoden](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).

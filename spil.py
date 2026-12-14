@@ -51,15 +51,19 @@ def main(argv=None):
     local.guard()
     griffin = args.bane.startswith("Griffin-3-Point-")
     master = args.bane == "Hunting-Master"
-    intermediate = args.bane == "Saloon-Intermediate"
-    if (args.bane == "Saloon-Beginner" or intermediate or griffin or master) and args.billede is not None:
+    saloon = args.bane in ("Saloon-Intermediate", "Saloon-Master")
+    if (args.bane == "Saloon-Beginner" or saloon or griffin or master) and args.billede is not None:
         # A still image cannot pass the live macro's two-frame freshness check.
         # Check the same retry region without loading any archived scripts.
         from frames import capture
-        from ui import SaloonBeginner, SaloonIntermediate, require_griffin_retry, require_hunting_master_retry
+        from ui import (SaloonBeginner, SaloonIntermediate, SaloonMaster,
+                        require_griffin_retry, require_hunting_master_retry)
         picture = local.Still(args.billede)
         frame = capture(picture)
-        if intermediate:
+        if args.bane == "Saloon-Master":
+            SaloonMaster().require_retry(frame)
+            return picture.tap("cross", .084)
+        if saloon:
             SaloonIntermediate().require_retry(frame)
             return picture.tap("cross", .083)
         if master:
@@ -77,8 +81,10 @@ def main(argv=None):
     if args.bane == "Griffin-3-Point-Advanced":
         # This version has its own helpers. Market also uses the module name advanced.
         shared = []
-    elif intermediate:
+    elif saloon:
         shared.extend(["Saloon-Beginner", "Hunting-Master"])
+        if args.bane == "Saloon-Master":
+            shared.append("Saloon-Intermediate")
     elif griffin or master:
         shared.append("Saloon-Beginner")
     paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
@@ -97,7 +103,7 @@ def main(argv=None):
         from hunting import play
         play(args.bane)
     else:
-        sys.argv = [str(script), "retry"] if griffin or master or intermediate else [str(script), "0", "retry"]
+        sys.argv = [str(script), "retry"] if griffin or master or saloon else [str(script), "0", "retry"]
         runpy.run_path(str(script), run_name="__main__")
     if args.live is None:
         raise ValueError("Ingen startkommando foreslået. Kontrollér menu og niveau.")

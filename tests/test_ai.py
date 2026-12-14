@@ -167,6 +167,34 @@ class AgentCLI(unittest.TestCase):
             self.assertEqual(scores[31][1], scores[30][1])
             self.assertEqual(scores[-1], ["pt38", 7675, 5, 16992, 15, 17])
 
+    def test_saloon_master_reports_penalties_separately(self):
+        name = "Saloon-Master"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual(row["target"], {"unit": "points", "operator": ">=", "value": 8000})
+            self.assertIn("timing_live/siCar288149581.png", row["missing"])
+            self.assertIn("timing_live/184943_salStick/h32.jpg", row["missing"])
+            self.assertNotIn("timing_live/182059_salStick/selected.png", row["files"])
+            self.assertNotIn(tmp, str(row))
+            log = json.loads((baner.ROOT / baner.INDEX[name]["log"][0]).read_bytes())
+            self.assertEqual(row["runs"], [log["events"]])
+            self.assertEqual(row["inputs"], [log["inputs"]])
+            self.assertEqual(row["start_ms"], [log["start_ms"]])
+            self.assertEqual(row["observations"], 312)
+            self.assertEqual(len(row["inputs"][0]), 213)
+            self.assertEqual(row["inputs"][0][4][1:], ["press", "l2"])
+            self.assertAlmostEqual(row["inputs"][0][4][0], row["start_ms"][0], delta=1)
+            for command in row["inputs"][0]:
+                self.assertEqual(len(command), len(row["input_columns"][command[1]]))
+            for event in row["runs"][0]:
+                columns = row["columns"] if event[0].startswith("pt") else row["tracking_columns"]
+                self.assertEqual((columns[4], columns[-1]), ("bullseyes", "penalties"))
+                self.assertEqual(len(event), len(columns))
+                self.assertEqual(event[-1], 0)
+            self.assertEqual(row["runs"][0][-1], ["pt44", 8350, 5, 6456, 16, 21, 0])
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -192,7 +220,7 @@ class AgentCLI(unittest.TestCase):
             image[112:132, 1100:1200] = 255
             image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
-            for name in ("Saloon-Beginner", "Saloon-Intermediate",
+            for name in ("Saloon-Beginner", "Saloon-Intermediate", "Saloon-Master",
                          "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate",
                          "Griffin-3-Point-Advanced", "Hunting-Master"):
                 with self.subTest(name=name):

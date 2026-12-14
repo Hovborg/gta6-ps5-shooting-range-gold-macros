@@ -28,6 +28,8 @@ For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, st
 
 For Saloon Intermediate, use `tracking_columns` for `h` rows and `columns` for `pt` rows in `AI.json` or `python ai.py data Saloon-Intermediate`. The timestamps in `inputs[i]` are milliseconds from the start of the log, including the first menu input. The first input is `right` in the regular pause menu. `start_ms[i]` marks when game clock readings begin, about 2.95 seconds after restart. For playback, start the macro with **Restart Challenge** already highlighted.
 
+For Saloon Master, `AI.json` and `python ai.py data Saloon-Master` use `tracking_columns` for `h` rows and `columns` for `pt` rows. The last field in both is `penalties`. The timestamps in `inputs[i]` are milliseconds from the start of the log, including menu input. The first input is `options` from the pause overlay on the results screen. `start_ms[i]` marks the reading of 0 points and 60 seconds remaining just before `L2`.
+
 Use one project copy per player. If your references are elsewhere, append `--data` and the same quoted folder path to every `plan`, `data`, `probe`, `screen`, `menu` and `run` command.
 
 ## Play one turn at a time
@@ -56,6 +58,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 **Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
 
 **Saloon Intermediate** uses [booth 4 at Rodgers Ranch](setup.en.md#saloon-intermediate). Verify **Restart Challenge** is highlighted before starting. If the pause menu covers the results, close it and read the visible medal before recording it.
+
+**Saloon Master** uses [booth 4 at Rodgers Ranch](setup.en.md#saloon-master). Start with **Restart Challenge** highlighted in the challenge pause menu. Close the pause overlay if it covers the results screen, then read the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
 2. Confirm the range and difficulty. Open the pause menu and highlight retry. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.

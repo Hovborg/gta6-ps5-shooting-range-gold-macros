@@ -28,6 +28,8 @@ For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevæ
 
 For Saloon Intermediate skal du bruge `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker i `AI.json` eller `python ai.py data Saloon-Intermediate`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter første menuvalg. Første input er `right` i den almindelige pausemenu. `start_ms[i]` angiver, hvornår aflæsningen af spiluret begynder, ca. 2,95 sekunder efter genstart. Start makroen med **Restart Challenge** allerede markeret.
 
+For Saloon Master bruger `AI.json` og `python ai.py data Saloon-Master` feltet `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker. Sidste felt i begge er `penalties`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter menuinput. Første input er `options` fra pausemenuen over resultatet. `start_ms[i]` markerer aflæsningen af 0 point og 60 sekunder tilbage lige før `L2`.
+
 Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
 
 ## Spil ét trin ad gangen
@@ -56,6 +58,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 **Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
 
 **Saloon Intermediate** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-intermediate). Kontrollér, at **Restart Challenge** er markeret før start. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den synlige medalje, før du registrerer den.
+
+**Saloon Master** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-master). Start med **Restart Challenge** markeret i banens pausemenu. Luk pausemenuen, hvis den dækker resultatskærmen, og aflæs medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
 2. Kontrollér bane og sværhedsgrad. Åbn pausemenuen, og markér genstart. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.

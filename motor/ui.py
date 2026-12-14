@@ -156,9 +156,11 @@ class Saloon:
     def go(self,f):
         return similar(f.gray,(565,188,708,272),self.r['go'])>.73
     def number(self,f):
-        q=f.gray[518:541,1234:1250]
+        return self._counter(f.gray)
+    def _counter(self,gray):
+        q=gray[518:541,1234:1250]
         values=[normscore(q,x) for x in self.numbers]
-        tens=10 if normscore(label(f.gray),self.r['double'])>.87 else 0
+        tens=10 if normscore(label(gray),self.r['double'])>.87 else 0
         return tens+int(np.argmax(values)) if max(values)>.87 else -1
     def bar(self,f):
         ar=f.rgb[577:585,1118:1258].astype(np.int16)
@@ -194,7 +196,7 @@ class _SaloonBooth4(Saloon):
         }
 
     def paused_restart(self, frame):
-        # Both menus have an identical restart row. Check the title separately.
+        # All three menus have the same restart row. Check the title separately.
         gray = frame.gray
         ref = self.r["pause_restart"]
         title = gray[110:141, 1050:1259]
@@ -234,6 +236,41 @@ class SaloonIntermediate(_SaloonBooth4):
         return (similar(gray, (544, 72, 737, 100), failed) > .87 and
                 (similar(gray, (529, 107, 756, 151), failed) > .84 or
                  similar(gray, (534, 108, 746, 151), self.finish) > .84))
+
+    def bottom(self, frame):
+        return similar(frame.gray, (1166, 641, 1259, 669), self.r["restart_screen"]) > .72
+
+
+class SaloonMaster(_SaloonBooth4):
+    difficulty = "Master"
+    timeout_image = "184606_salStick/final.png"
+    complete_image = "185902_salStick/final.png"
+    pause_image = "timing_live/siCar288139879.png"
+    retry_image = "timing_live/siCar288149581.png"
+
+    def __init__(self):
+        super().__init__()
+        self.active_board = game_image(BASE / "185902_salStick/start.png")
+        self.failed = game_image(BASE / "naarHunting/052526_sIntRestart.png")
+
+    def counts(self, frame):
+        # Penalties occupy the usual row. Bullseyes are 38 pixels higher.
+        return self._counter(np.roll(frame.gray, 38, axis=0)), self._counter(frame.gray)
+
+    def hud(self, frame):
+        gray = frame.gray
+        ref = self.active_board
+        if similar(gray, (1124, 518, 1215, 542), ref) < .69:
+            return False
+        # A two-digit count shifts the Bullseyes label about ten pixels left.
+        return normscore(gray[479:501, 1109:1206], ref[479:501, 1120:1206]) > .70
+
+    def end_screen(self, frame):
+        gray = frame.gray
+        timeout = self.r["restart_screen"]
+        return (similar(gray, (541, 70, 739, 104), timeout) > .838 and
+                max(similar(gray, (530, 107, 756, 151), ref)
+                    for ref in (timeout, self.finish, self.failed)) > .801)
 
     def bottom(self, frame):
         return similar(frame.gray, (1166, 641, 1259, 669), self.r["restart_screen"]) > .72

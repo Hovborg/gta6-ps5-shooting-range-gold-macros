@@ -19,6 +19,7 @@
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 | [Saloon-Intermediate](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | [182059_salStick](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json) |
+| [Saloon-Master](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | [185902_salStick](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/status.json) |
 | [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
@@ -51,6 +52,8 @@ The macro checks the camera angle at the start. Intermediate uses a separate rea
 The log records the score, multiplier, remaining time, Bullseyes count and image matches. See `columns` in [AI.json](../AI.json) for the field order.
 
 **Intermediate** · Use [booth 4 at Rodgers Ranch](setup.en.md#saloon-intermediate) with **Restart Challenge** highlighted in the challenge pause menu. The Python macro uses OpenCV and NumPy to recognise the storefront as lighting changes and sends right-stick input through PsConnector. If the pause menu covers the results, close it to read the medal.
+
+**Master** · The round lasts 60 seconds. Use [booth 4 at Rodgers Ranch](setup.en.md#saloon-master) with **Restart Challenge** highlighted in the challenge pause menu. The Python macro uses OpenCV and NumPy to recognise the storefront from three angles and read Bullseyes and Penalties separately. PsConnector sends controller input. If the pause menu covers the results, close it to read the medal.
 
 ## Griffin 3-Point
 
