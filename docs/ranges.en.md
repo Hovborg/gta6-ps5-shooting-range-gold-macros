@@ -14,6 +14,7 @@
 | [Hunting-Beginner](../arkiv/Hunting-Beginner/Guldrunde-2550/hunt.py) | [051527_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051527_huntPlay/status.json) · [051636_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051636_huntPlay/status.json) |
 | [Hunting-Intermediate](../arkiv/Hunting-Intermediate/Guldrunde-5000/hunt_int.py) | [060943_huntIntPlay](../arkiv/Hunting-Intermediate/Guldrunde-5000/060943_huntIntPlay/status.json) |
 | [Hunting-Advanced](../arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | [082237_huntAdvPlay](../arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json) |
+| [Hunting-Master](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py) | [170943_HMStick](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/status.json) |
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
@@ -35,6 +36,8 @@ The code checks the timer and the fruit stand sign. The counter can remain visib
 ## Hunting
 
 The [launcher](../motor/hunting.py) selects the correct version of `hunt_int.py` for Intermediate and Advanced. Advanced splits image matching across multiple threads. Beginner has two logs, one up to the pause and another after the challenge resumed.
+
+**Master** · Use [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) and highlight **Restart Challenge** in the challenge pause menu. The macro uses OpenCV and NumPy to match images in parallel and PsConnector for controller input. If the pause menu covers the results, close it and read the medal on the results screen.
 
 ## Zombie
 
@@ -60,4 +63,4 @@ Frame events record PC time in milliseconds, frame CRC32 and whether the HUD was
 
 ## Other recordings
 
-[Hunting Master](../arkiv/Hunting-Master) is experimental. The [12 Saloon steps](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) come from separate attempts. Use `python baner.py trin 1` through `trin 12` to inspect them individually. Each step has its own clock.
+The [12 Saloon steps](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) come from separate attempts. Use `python baner.py trin 1` through `trin 12` to inspect them individually. Each step has its own clock.

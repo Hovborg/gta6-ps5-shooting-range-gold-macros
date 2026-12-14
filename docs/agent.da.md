@@ -24,6 +24,8 @@ Kør kommandoerne fra projektmappen. Erstat `Zombie-Beginner` med et af banenavn
 
 I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra hændelsestyper. Hver `step` viser tiden ved stationen, afvigelser i pixels, antallet af markører og om afvigelserne er inden for grænsen. Hver `grid` viser markørernes placering ved station 03. Feltet `inputs` samler knaptryk og stickbevægelser pr. log med millisekunder fra første bevægelse. Brug inputloggen til analyse, og lad makroen styre efter spilbilledet.
 
+For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
+
 Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
 
 ## Spil ét trin ad gangen
@@ -46,6 +48,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 | Find næste bane | `plan` |
 
 **[Griffin 3-Point](baner.md#griffin-3-point)** slutter ved den lyserøde målmarkering. Ved pause midt på banen skal du kontrollere skærmen, før du fortsætter. Registrér tiden fra spillets resultatskærm. Pc-tiden nulstilles i Beginner-loggene. Focus gør spillets ur langsommere på Intermediate og Advanced. På Advanced skal du vente på fuld Focus ved startmarkeringen.
+
+**Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 
 **Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
 

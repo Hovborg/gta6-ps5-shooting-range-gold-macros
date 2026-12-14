@@ -111,6 +111,14 @@ For the remaining images, match the storefronts in `saloon()` and the target pos
 
 Save three images under `timing_live`. Use `enkelt.png` for a single-digit Bullseyes count, `dobbelt.png` for a two-digit count and `resultat.png` for the results heading and retry prompt. If you already have `saloon315.npz`, the program uses it with `000905_round100/20c.png`. Cops also loads Hunting templates at startup.
 
+### Hunting Master
+
+Use booth 6 at Rodgers Ranch. Open the challenge pause menu and highlight **Restart Challenge**. Run `python spil.py Hunting-Master --filer` for the names of the required reference images.
+
+Save your own uncropped 1280 × 720 images in `timing_live/` using the listed paths. Save the highlighted restart menu as `huntMasterRetry.png`. Capture scene transitions and changes in lighting using the listed `.png` and `.jpg` filenames.
+
+The macro was calibrated with adjusted stick settings and may need tuning for yours. Test the highlighted restart menu with `--billede` before playback. If the pause menu covers the results, close it and read the medal on the results screen.
+
 ### Market
 
 Follow the image names in `CHAR_SAMPLES` and `SCENE_SAMPLES` in the [builder](../motor/build_references.py). Put the images in `lokalt/work/ranch` and record their displayed times in `ground_truth.txt`. Write the filename without its extension, a space and five digits for milliseconds. [See the example format](../motor/ground_truth.example.txt).

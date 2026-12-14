@@ -111,6 +111,14 @@ Til resten af billederne skal du sammenligne facaderne i `saloon()` og figurerne
 
 Gem tre billeder i `timing_live`. Brug `enkelt.png` med et encifret Bullseyes-tal, `dobbelt.png` med et tocifret tal og `resultat.png` med afslutningsoverskrift og genstartsfelt. Har du allerede en `saloon315.npz`, bruger programmet den sammen med `000905_round100/20c.png`. Cops indlæser også Hunting-skabeloner ved opstart.
 
+### Hunting Master
+
+Brug plads 6 på Rodgers Ranch. Åbn banens pausemenu, og markér **Restart Challenge**. Kør `python spil.py Hunting-Master --filer` for at se navnene på de nødvendige referencebilleder.
+
+Gem dine egne ubeskårne billeder på 1280 × 720 i `timing_live/` under de viste stier. Gem menuen med markeret genstart som `huntMasterRetry.png`. Følg de angivne filendelser `.png` og `.jpg`, når du gemmer billeder af sceneskift og skiftende lys.
+
+Makroen er kalibreret med ændrede stickindstillinger og kan kræve tilpasning til dine. Test menuen med markeret genstart med `--billede` før afspilning. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse medaljen på resultatskærmen.
+
 ### Market
 
 Brug billednavnene i `CHAR_SAMPLES` og `SCENE_SAMPLES` i [byggeprogrammet](../motor/build_references.py). Læg billederne i `lokalt/work/ranch` og angiv de viste tider i `ground_truth.txt`. Skriv billednavn uden filtype, mellemrum og fem cifre for millisekunder. [Se formatet](../motor/ground_truth.example.txt).

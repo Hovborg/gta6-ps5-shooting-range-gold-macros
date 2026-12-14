@@ -110,6 +110,17 @@
     "billede_sha256": "bcc46e8784d0dd0233588cf2c4bb3b7f179875dafb4bad2bb89876ec40a24a75",
     "note": "24 Bullseyes, ×5 og 3,499 s tilbage ved 8.150 point. Denne version bruger parallel billedsøgning."
   },
+  "Hunting-Master": {
+    "resultat": 10200,
+    "enhed": "point",
+    "guld": 10000,
+    "kode": "arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py",
+    "log": [
+      "arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/status.json"
+    ],
+    "billede_sha256": "4106625da50a9695806fd71a06fbb5cde86dc08391a5f0b91f3a8a6337e11eff",
+    "note": "Plads 6. 24 Bullseyes, ×5 og 12,389 s tilbage ved sidste point. Loggen indeholder også menuknapper og frigivelse af controlleren."
+  },
   "Zombie-Beginner": {
     "resultat": 6175,
     "enhed": "point",

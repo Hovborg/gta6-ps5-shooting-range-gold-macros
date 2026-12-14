@@ -30,6 +30,7 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Hunting | [Beginner](arkiv/Hunting-Beginner/Guldrunde-2550/hunt.py) | `Hunting-Beginner` | 2500 |
 | Hunting | [Intermediate](arkiv/Hunting-Intermediate/Guldrunde-5000/hunt_int.py) | `Hunting-Intermediate` | 5000 |
 | Hunting | [Advanced](arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | `Hunting-Advanced` | 8000 |
+| Hunting | [Master](arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py) | `Hunting-Master` | 10000 |
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
@@ -70,7 +71,7 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | Program | Role |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
-| Python 3.14, OpenCV and NumPy | Run the macros and recognise scores, timers, station markers and the Focus meter. |
+| Python 3.14, OpenCV and NumPy | Run the macros, recognise scores, timers, station markers and the Focus meter, and search Hunting Master reference images in parallel. |
 | OpenAI Codex | Used for development and testing. Playback requires no AI account. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)

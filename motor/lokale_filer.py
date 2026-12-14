@@ -4,6 +4,7 @@ import ctypes
 import hashlib
 from pathlib import Path
 import sys
+import time
 import types
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,17 @@ def guard():
             (sys.platform == "win32" and ctypes.windll.user32.GetAsyncKeyState(0x78) & 0x8000)):
         _stopped = True
         raise KeyboardInterrupt
+
+
+def guarded_wait(seconds, check):
+    """Keep long pauses interruptible without adding check time to the delay."""
+    deadline = time.monotonic() + seconds
+    while True:
+        check()
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return
+        time.sleep(min(.025, remaining))
 
 
 class Still:

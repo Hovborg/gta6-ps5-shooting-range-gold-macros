@@ -90,6 +90,20 @@ def similar(g,rect,r):
     return normscore(g[y:b,x:a],r[y:b,x:a])
 
 
+def require_hunting_master_retry(frame):
+    """Check both the Hunting Master title and the highlighted restart row."""
+    ref = game_image(BASE / "huntMasterRetry.png")
+    gray = frame.gray
+    title = gray[110:142, 1010:1256]
+    choice = gray[155:221, 936:1260]
+    if not (title.std() > 1 and choice.std() > 1
+            and ref[110:142, 1010:1256].std() > 1 and ref[155:221, 936:1260].std() > 1
+            and similar(gray, (936, 155, 1260, 221), ref) > .88
+            and normscore(contrast(title), contrast(ref[110:142, 1010:1256])) > .88
+            and gray[170:190, 1070:1090].mean() > 130):
+        raise ValueError("Hunting Master • markér genstart i pausemenuen.")
+
+
 def require_griffin_retry(frame, level="Beginner"):
     """Verify the 3-Point difficulty and the highlighted Restart Challenge item."""
     menus = {"Beginner": "065534_GRestart.png", "Intermediate": "072231_GISelect.png",

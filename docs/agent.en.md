@@ -24,6 +24,8 @@ Run these commands from the project folder. Replace `Zombie-Beginner` with any I
 
 In `AI.json` and `python ai.py data Griffin-3-Point-Advanced`, the `runs` list includes two extra events. Each `step` gives the time at the station, pixel offsets, marker count and whether the offsets are within tolerance. Each `grid` gives marker positions at station 03. The `inputs` list groups button and stick changes by log, in milliseconds from the first movement. Use it for analysis. Let the macro respond to the current screen during play.
 
+For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
+
 Use one project copy per player. If your references are elsewhere, append `--data` and the same quoted folder path to every `plan`, `data`, `probe`, `screen`, `menu` and `run` command.
 
 ## Play one turn at a time
@@ -46,6 +48,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 | Get the next challenge | `plan` |
 
 **[Griffin 3-Point](ranges.en.md#griffin-3-point)** ends at the pink finish marker. If the run pauses mid-course, inspect the screen before continuing. Record the time from the game's results screen. The PC timer resets in the Beginner logs. Focus slows the game clock on Intermediate and Advanced. On Advanced, wait for full Focus at the start marker.
+
+**Hunting Master** requires [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) with **Restart Challenge** highlighted in the challenge pause menu. If the pause menu covers the results, close it and read the current medal before recording it.
 
 **Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
 

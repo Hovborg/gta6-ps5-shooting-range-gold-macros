@@ -48,11 +48,28 @@ def challenge(name):
             "step": ["event", "station", "station_elapsed_ms", "dx_px", "dy_px", "markers", "valid"],
             "grid": ["event", "iteration", "marker_id", "visible_ids", "x_px", "y_px"],
         }
-        entry["input_columns"] = {
-            "press": ["host_elapsed_ms", "action", "button"],
-            "release": ["host_elapsed_ms", "action", "button"],
-            "stick": ["host_elapsed_ms", "action", "stick", "x", "y"],
+    if name == "Hunting-Master":
+        entry["caution"] = ("Use booth 6. Highlight Restart Challenge in the challenge pause menu. "
+                            "Check stick settings. If paused over the results, close the overlay to read the medal.")
+        entry["columns"] = ["event", "points", "multiplier", "remaining_ms", "since_restart_ms"]
+        entry["event_columns"] = {
+            tag: ["event", "points", "multiplier", "remaining_ms", "before_restart_host_ms"]
+            for tag in ("before", "resumed")
         }
+        entry["tracking_columns"] = [
+            "event", "points", "multiplier", "remaining_ms", "board_match", "board_dx", "board_dy",
+            "match_score", "x", "y", "template_id", "group", "upper_right_count",
+        ]
+        entry["start_ms"] = [log["start_ms"] for log in logs]
+    if name in ("Griffin-3-Point-Advanced", "Hunting-Master"):
+        clock = "log_elapsed_ms" if name == "Hunting-Master" else "host_elapsed_ms"
+        entry["input_columns"] = {
+            "press": [clock, "action", "button"],
+            "release": [clock, "action", "button"],
+            "stick": [clock, "action", "stick", "x", "y"],
+        }
+        if name == "Hunting-Master":
+            entry["input_columns"]["release_all"] = [clock, "action"]
         entry["inputs"] = [log["inputs"] for log in logs]
     return entry
 
@@ -65,7 +82,8 @@ def export():
         "setup": "docs/setup.en.md", "guide": "docs/agent.en.md",
         "log_format": [
             "Each runs array follows the corresponding logs path. Times are in milliseconds. Null means unreadable.",
-            "Use event_columns for named events and columns for other rows where provided. Each inputs array starts at the first movement and follows the same log order.",
+            "Use event_columns for named events, tracking_columns for 13-field Hunting Master rows and columns for other rows where provided.",
+            "Inputs follow log order. Griffin 3-Point Advanced starts at first movement. Hunting Master includes menu input. Subtract start_ms[i] from inputs[i] timestamps to measure time since restart. The before and resumed events use the original host clock.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
             "The result screen is authoritative. The last clock sample can differ from the finish time."

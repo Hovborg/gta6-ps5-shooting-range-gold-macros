@@ -50,13 +50,17 @@ def main(argv=None):
     local.configure(args.data, args.live, args.billede)
     local.guard()
     griffin = args.bane.startswith("Griffin-3-Point-")
-    if (args.bane == "Saloon-Beginner" or griffin) and args.billede is not None:
+    master = args.bane == "Hunting-Master"
+    if (args.bane == "Saloon-Beginner" or griffin or master) and args.billede is not None:
         # A still image cannot pass the live macro's two-frame freshness check.
         # Check the same retry region without loading any archived scripts.
         from frames import capture
-        from ui import SaloonBeginner, require_griffin_retry
+        from ui import SaloonBeginner, require_griffin_retry, require_hunting_master_retry
         picture = local.Still(args.billede)
         frame = capture(picture)
+        if master:
+            require_hunting_master_retry(frame)
+            return picture.tap("cross", .08)
         if griffin:
             require_griffin_retry(frame, args.bane.rsplit("-", 1)[1])
         else:
@@ -69,7 +73,7 @@ def main(argv=None):
     if args.bane == "Griffin-3-Point-Advanced":
         # This version has its own helpers. Market also uses the module name advanced.
         shared = []
-    elif griffin:
+    elif griffin or master:
         shared.append("Saloon-Beginner")
     paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
     sys.path[1:1] = [str(path) for path in dict.fromkeys(paths)]
@@ -83,11 +87,11 @@ def main(argv=None):
     if args.live is None:
         session.Session.save = lambda self: None
         print("Offlineprøve • ingen forbindelse til PS5")
-    if args.bane.startswith("Hunting-"):
+    if args.bane.startswith("Hunting-") and not master:
         from hunting import play
         play(args.bane)
     else:
-        sys.argv = [str(script), "retry"] if griffin else [str(script), "0", "retry"]
+        sys.argv = [str(script), "retry"] if griffin or master else [str(script), "0", "retry"]
         runpy.run_path(str(script), run_name="__main__")
     if args.live is None:
         raise ValueError("Ingen startkommando foreslået. Kontrollér menu og niveau.")

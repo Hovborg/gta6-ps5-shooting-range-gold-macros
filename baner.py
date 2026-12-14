@@ -96,7 +96,7 @@ def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
     for paths in references.values():
-        require(paths and all(re.fullmatch(r"(?:timing_live|ranch|fruitclock)/(?:[\w-]+/)?[\w-]+\.(?:png|npz)", p)
+        require(paths and all(re.fullmatch(r"(?:timing_live|ranch|fruitclock)/(?:[\w-]+/)?[\w-]+\.(?:png|jpg|npz)", p)
                               for p in paths), "Ugyldig referencesti")
     actual = checksums()
     require(actual == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"), "Arkivet afviger fra SHA256SUMS")

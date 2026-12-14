@@ -14,6 +14,7 @@
 | [Hunting-Beginner](../arkiv/Hunting-Beginner/Guldrunde-2550/hunt.py) | [051527_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051527_huntPlay/status.json) · [051636_huntPlay](../arkiv/Hunting-Beginner/Guldrunde-2550/051636_huntPlay/status.json) |
 | [Hunting-Intermediate](../arkiv/Hunting-Intermediate/Guldrunde-5000/hunt_int.py) | [060943_huntIntPlay](../arkiv/Hunting-Intermediate/Guldrunde-5000/060943_huntIntPlay/status.json) |
 | [Hunting-Advanced](../arkiv/Hunting-Advanced/Guldrunde-8150/hunt_int.py) | [082237_huntAdvPlay](../arkiv/Hunting-Advanced/Guldrunde-8150/082237_huntAdvPlay/status.json) |
+| [Hunting-Master](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py) | [170943_HMStick](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/status.json) |
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
@@ -35,6 +36,8 @@ Koden kontrollerer både timeren og skiltet på frugtboden. Tælleren alene kan 
 ## Hunting
 
 [Startprogrammet](../motor/hunting.py) vælger den korrekte udgave af `hunt_int.py` til Intermediate og Advanced. Advanced fordeler billedsøgningen mellem flere tråde. Beginner har to logge, én frem til pausen og én fra genoptagelsen.
+
+**Master** · Brug [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master), og markér **Restart Challenge** i banens pausemenu. Makroen bruger OpenCV og NumPy til parallel billedsøgning og PsConnector til controllerinput. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse medaljen på resultatskærmen.
 
 ## Zombie
 
@@ -60,4 +63,4 @@ Billedhændelser viser pc-tid i millisekunder, billedets CRC32 og om spillets st
 
 ## Andre optagelser
 
-[Hunting Master](../arkiv/Hunting-Master) er en forsøgsudgave. [De 12 Saloon-trin](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) kommer fra forskellige forsøg. Brug `python baner.py trin 1` til `trin 12` for at se dem enkeltvis. Hvert trin har sit eget ur.
+[De 12 Saloon-trin](../arkiv/Saloon-Beginner/Makroer/Tolv-trin.json) kommer fra forskellige forsøg. Brug `python baner.py trin 1` til `trin 12` for at se dem enkeltvis. Hvert trin har sit eget ur.

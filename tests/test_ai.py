@@ -106,6 +106,34 @@ class AgentCLI(unittest.TestCase):
             for command in row["inputs"][0]:
                 self.assertEqual(len(command), len(row["input_columns"][command[1]]))
 
+    def test_hunting_master_preserves_both_clocks(self):
+        name = "Hunting-Master"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual(row["target"], {"unit": "points", "operator": ">=", "value": 10000})
+            self.assertIn("timing_live/huntMasterRetry.png", row["missing"])
+            self.assertTrue(any(f.endswith(".jpg") for f in row["files"]))
+            self.assertNotIn(tmp, str(row))
+            log = json.loads((baner.ROOT / baner.INDEX[name]["log"][0]).read_bytes())
+            self.assertEqual(row["runs"], [log["events"]])
+            self.assertEqual(row["inputs"], [log["inputs"]])
+            self.assertEqual(row["start_ms"], [log["start_ms"]])
+            self.assertEqual(set(row["event_columns"]), {"before", "resumed"})
+            self.assertLess(row["inputs"][0][3][0], row["start_ms"][0])
+            self.assertGreater(row["inputs"][0][4][0], row["start_ms"][0])
+            self.assertEqual(row["observations"], 280)
+            self.assertEqual(row["runs"][0][-3], ["delay37", 10200, 5, 12389, 54521])
+            self.assertEqual(len(row["inputs"][0]), 225)
+            for event in row["runs"][0]:
+                key = "tracking_columns" if event[0].startswith("h") else "columns"
+                self.assertEqual(len(event), len(row[key]))
+            for command in row["inputs"][0]:
+                columns = row["input_columns"][command[1]]
+                self.assertEqual(columns[0], "log_elapsed_ms")
+                self.assertEqual(len(command), len(columns))
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -132,7 +160,7 @@ class AgentCLI(unittest.TestCase):
             image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
             for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate",
-                         "Griffin-3-Point-Advanced"):
+                         "Griffin-3-Point-Advanced", "Hunting-Master"):
                 with self.subTest(name=name):
                     for rel in spil.references(name, root):
                         path = root / rel
@@ -275,6 +303,18 @@ class AgentTurns(unittest.TestCase):
         with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "Unknown menu")):
             with self.assertRaises(ValueError):
                 self.main(["probe", self.key, "photo.png", "--data", str(self.work)])
+
+    def test_hunting_wait_can_stop_before_countdown_finishes(self):
+        from unittest.mock import Mock
+        check = Mock(side_effect=[None, KeyboardInterrupt])
+        with patch.object(spil.local.time, "sleep") as pause, self.assertRaises(KeyboardInterrupt):
+            spil.local.guarded_wait(12.389, check)
+        pause.assert_called_once_with(.025)
+        with patch.object(spil.local.time, "monotonic", side_effect=[0, .005, .029, .04]), \
+                patch.object(spil.local.time, "sleep") as pause:
+            spil.local.guarded_wait(.04, Mock())
+        self.assertEqual(pause.call_count, 2)
+        self.assertAlmostEqual(pause.call_args.args[0], .011)
 
     def test_explicit_menu_is_limited_and_obeys_stop(self):
         from unittest.mock import Mock
