@@ -90,9 +90,10 @@ def similar(g,rect,r):
     return normscore(g[y:b,x:a],r[y:b,x:a])
 
 
-def require_griffin_retry(frame):
-    """Verify the 3-Point Beginner title and the highlighted Restart Challenge item."""
-    ref = game_image(BASE / "naarHunting/065534_GRestart.png")
+def require_griffin_retry(frame, level="Beginner"):
+    """Verify the 3-Point difficulty and the highlighted Restart Challenge item."""
+    menus = {"Beginner": "065534_GRestart.png", "Intermediate": "072231_GISelect.png"}
+    ref = game_image(BASE / "naarHunting" / menus[level])
     gray = frame.gray
     title = gray[110:141, 1082:1260]
     choice = gray[157:226, 945:1260]
@@ -101,7 +102,7 @@ def require_griffin_retry(frame):
             and similar(gray, (1082, 110, 1260, 141), ref) > .90
             and normscore(contrast(choice), contrast(ref[157:226, 945:1260])) > .84
             and gray[170:190, 967:997].mean() > 130):
-        raise ValueError("Griffin 3-Point Beginner • markér genstart i pausemenuen.")
+        raise ValueError(f"Griffin 3-Point {level} • markér genstart i pausemenuen.")
 
 
 class Saloon:

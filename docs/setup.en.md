@@ -52,7 +52,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 
 ### Griffin 3-Point
 
-Run `python spil.py Griffin-3-Point-Beginner --filer`. Save your screenshots under `timing_live/` using the listed paths. Each filename below ends in `.png`.
+Run `python spil.py Griffin-3-Point-Beginner --filer` or `python spil.py Griffin-3-Point-Intermediate --filer`. Save your screenshots under `timing_live/` using the listed paths. Each filename below ends in `.png`.
 
 | Folder or file | What to capture |
 |---|---|
@@ -62,7 +62,9 @@ Run `python spil.py Griffin-3-Point-Beginner --filer`. Save your screenshots und
 | `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Prompts for station 02, station 03 and the finish marker, in order. |
 | `070855_gPointPlay/result`, `zaPauseEnd1` | Results with retry visible, then the pause overlay. |
 
-Use the [two logs](ranges.en.md#griffin-3-point) to check which station was active. Test the highlighted restart menu with `--billede` before playback.
+For **Intermediate**, replace the Beginner menu, pause and restart images with `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` and `naarHunting/072231_GISelect`. Also save the Intermediate results screen as `072323_gPointPlay/end`. Keep the shared retry prompt in `070855_gPointPlay/result`.
+
+Test the highlighted restart menu with `--billede` before playback. Check the [run logs](ranges.en.md#griffin-3-point) for station changes.
 
 ### Saloon Beginner
 

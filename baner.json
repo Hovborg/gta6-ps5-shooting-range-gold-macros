@@ -159,5 +159,17 @@
     "kildemappe": "Griffin-3-Point",
     "billede_sha256": "2aa3dc9ec8d8300f25fccc1a8deefa18b3858d2f2aff92ec0b066b6927984f3a",
     "note": "Samme forsøg i to dele. Efter pausen ved station 02 blev overlappende figurer genkendt med den anden kodeversion. Tiden på resultatskærmen er spillets sluttid."
+  },
+  "Griffin-3-Point-Intermediate": {
+    "resultat": 27708,
+    "enhed": "ms",
+    "guld": 30000,
+    "kode": "arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py",
+    "log": [
+      "arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json"
+    ],
+    "kildemappe": "Griffin-3-Point",
+    "billede_sha256": "3d893f44e48aa8b37082f7682e601762f97c598dcd6b2cbb23b5c0d4edd1e4ce",
+    "note": "Sammenhængende runde med Focus ved station 03. Spillets ur og pc-tiden i loggen følger forskelligt tempo."
   }
 }

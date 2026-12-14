@@ -49,15 +49,18 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
-    griffin = args.bane == "Griffin-3-Point-Beginner"
+    griffin = args.bane in ("Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate")
     if (args.bane == "Saloon-Beginner" or griffin) and args.billede is not None:
         # A still image cannot pass the live macro's two-frame freshness check.
         # Check the same retry region without loading any archived scripts.
         from frames import capture
         from ui import SaloonBeginner, require_griffin_retry
         picture = local.Still(args.billede)
-        check = require_griffin_retry if griffin else SaloonBeginner().require_retry
-        check(capture(picture))
+        frame = capture(picture)
+        if griffin:
+            require_griffin_retry(frame, args.bane.rsplit("-", 1)[1])
+        else:
+            SaloonBeginner().require_retry(frame)
         return picture.tap("cross", .085)
     # De fælles moduler ligger i tidligere runders mapper. Niveauets udgave har førsteprioritet.
     script = ROOT / row["kode"]

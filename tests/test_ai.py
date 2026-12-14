@@ -70,6 +70,21 @@ class AgentCLI(unittest.TestCase):
             self.assertIn("timing_live/naarHunting/065534_GRestart.png", row["missing"])
             self.assertNotIn(tmp, str(row))
 
+    def test_griffin_intermediate_has_its_own_menu_and_log(self):
+        name = "Griffin-3-Point-Intermediate"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual(row["target"], {"unit": "elapsed_ms", "value": 30000, "operator": "<="})
+            self.assertEqual(row["difficulty"], "Intermediate")
+            self.assertIn("timing_live/naarHunting/072231_GISelect.png", row["missing"])
+            self.assertNotIn("timing_live/naarHunting/065534_GRestart.png", row["missing"])
+            self.assertEqual(len(row["runs"]), 1)
+            self.assertEqual(row["observations"], 145)
+            self.assertIn("focus", [event[0] for event in row["runs"][0]])
+            self.assertIn("Focus", row["caution"])
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -95,7 +110,7 @@ class AgentCLI(unittest.TestCase):
             image[112:132, 1100:1200] = 255
             image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
-            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner"):
+            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate"):
                 with self.subTest(name=name):
                     for rel in spil.references(name, root):
                         path = root / rel

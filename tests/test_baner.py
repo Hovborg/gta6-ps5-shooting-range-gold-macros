@@ -43,7 +43,7 @@ class Catalogue(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "Makrooversigt.md").touch()
-            for result in ("29-715", "01-234"):
+            for result in ("29-715", "27-708", "01-234"):
                 (root / "Griffin-3-Point" / ("Guldrunde-" + result)).mkdir(parents=True)
             out = StringIO()
             with redirect_stdout(out):

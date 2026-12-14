@@ -52,7 +52,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 
 ### Griffin 3-Point
 
-Kør `python spil.py Griffin-3-Point-Beginner --filer`. Gem dine skærmbilleder under `timing_live/` med de viste stier. Hvert filnavn herunder ender på `.png`.
+Kør `python spil.py Griffin-3-Point-Beginner --filer` eller `python spil.py Griffin-3-Point-Intermediate --filer`. Gem dine skærmbilleder under `timing_live/` med de viste stier. Hvert filnavn herunder ender på `.png`.
 
 | Mappe eller fil | Hvad du skal gemme |
 |---|---|
@@ -62,7 +62,9 @@ Kør `python spil.py Griffin-3-Point-Beginner --filer`. Gem dine skærmbilleder 
 | `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Beskederne ved station 02, station 03 og målmarkeringen i den rækkefølge. |
 | `070855_gPointPlay/result`, `zaPauseEnd1` | Resultatet med genstart synlig og derefter pausemenuen over resultatet. |
 
-Brug [de to logge](baner.md#griffin-3-point) til at se, hvilken station der var aktiv. Test menuen med genstart markeret med `--billede` før afspilning.
+Til **Intermediate** skal du i stedet bruge `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` og `naarHunting/072231_GISelect` til banemenu, pause og genstart. Gem også resultatskærmen for Intermediate som `072323_gPointPlay/end`. Behold det fælles billede med genstart i `070855_gPointPlay/result`.
+
+Test med `--billede`, mens genstart er markeret. Se stationsskiftene i [rundeloggene](baner.md#griffin-3-point).
 
 ### Saloon Beginner
 
