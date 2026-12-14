@@ -171,5 +171,17 @@
     "kildemappe": "Griffin-3-Point",
     "billede_sha256": "3d893f44e48aa8b37082f7682e601762f97c598dcd6b2cbb23b5c0d4edd1e4ce",
     "note": "Sammenhængende runde med Focus ved station 03. Spillets ur og pc-tiden i loggen følger forskelligt tempo."
+  },
+  "Griffin-3-Point-Advanced": {
+    "resultat": 30488,
+    "enhed": "ms",
+    "guld": 40000,
+    "kode": "arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py",
+    "log": [
+      "arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json"
+    ],
+    "kildemappe": "Griffin-3-Point",
+    "billede_sha256": "43bf96bf88bf24535b5885705ef22989a43077d22e7ee29d4e6e6dffc9c49cbd",
+    "note": "Fuld Focus ved start. Station 03 bruger R3-visning og Focus. Spillets ur viser 28,339 s efter station 03 og 30,488 s i mål."
   }
 }

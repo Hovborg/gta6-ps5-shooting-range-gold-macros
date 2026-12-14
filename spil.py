@@ -49,7 +49,7 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
-    griffin = args.bane in ("Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate")
+    griffin = args.bane.startswith("Griffin-3-Point-")
     if (args.bane == "Saloon-Beginner" or griffin) and args.billede is not None:
         # A still image cannot pass the live macro's two-frame freshness check.
         # Check the same retry region without loading any archived scripts.
@@ -66,16 +66,20 @@ def main(argv=None):
     script = ROOT / row["kode"]
     shared = ["Market-Intermediate", "Market-Advanced", "Hunting-Beginner",
               "Hunting-Advanced", "Cops-Master"]
-    if griffin:
+    if args.bane == "Griffin-3-Point-Advanced":
+        # This version has its own helpers. Market also uses the module name advanced.
+        shared = []
+    elif griffin:
         shared.append("Saloon-Beginner")
     paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
     sys.path[1:1] = [str(path) for path in dict.fromkeys(paths)]
     import session
     session.Session.saw_start = False
-    import fruit
-    import check_market_frames
-    # Hold data ude af Pythons importsti, også når billeder og kildetekst ligger sammen.
-    fruit.archive = check_market_frames.read
+    if shared:
+        import fruit
+        import check_market_frames
+        # Hold data ude af Pythons importsti, også når billeder og kildetekst ligger sammen.
+        fruit.archive = check_market_frames.read
     if args.live is None:
         session.Session.save = lambda self: None
         print("Offlineprøve • ingen forbindelse til PS5")

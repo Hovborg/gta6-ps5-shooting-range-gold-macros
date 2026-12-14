@@ -52,17 +52,32 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 
 ### Griffin 3-Point
 
-Kør `python spil.py Griffin-3-Point-Beginner --filer` eller `python spil.py Griffin-3-Point-Intermediate --filer`. Gem dine skærmbilleder under `timing_live/` med de viste stier. Hvert filnavn herunder ender på `.png`.
+Kør `python spil.py Griffin-3-Point-Beginner --filer`, `python spil.py Griffin-3-Point-Intermediate --filer` eller `python spil.py Griffin-3-Point-Advanced --filer`. Gem dine skærmbilleder under `timing_live/`. Tilføj `.png` til hvert filnavn nedenfor.
 
 | Mappe eller fil | Hvad du skal gemme |
 |---|---|
-| `naarHunting/` | Brug `065454_GBegMenu` til Beginner-menuen, `065518_GStart` til det aktive ur, `065523_GPause` til pause og `065534_GRestart` til **Restart Challenge** markeret. |
+| `naarHunting/065518_GStart` | Aktivt ur. |
 | `065607_gPointPlay/wait14`, `065907_gPointPlay/end` | Lyserød startmarkering og beskeden ved indgangen. |
-| `065646_gPointPlay/go`, `065707_gPointPlay/table6`, `071511_gPointPlay/a1` | Beskeden ved station 01, den aktive gruppe og en skive i det billedudsnit, som `sprites()` bruger (kolonne 617–662, række 294–367). |
+| `065646_gPointPlay/go`, `065707_gPointPlay/table6` | Beskeden ved station 01 og den aktive gruppe. |
 | `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Beskederne ved station 02, station 03 og målmarkeringen i den rækkefølge. |
 | `070855_gPointPlay/result`, `zaPauseEnd1` | Resultatet med genstart synlig og derefter pausemenuen over resultatet. |
 
-Til **Intermediate** skal du i stedet bruge `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` og `naarHunting/072231_GISelect` til banemenu, pause og genstart. Gem også resultatskærmen for Intermediate som `072323_gPointPlay/end`. Behold det fælles billede med genstart i `070855_gPointPlay/result`.
+Til **Beginner** skal du gemme banemenu, pause og markeret genstart som `naarHunting/065454_GBegMenu`, `naarHunting/065523_GPause` og `naarHunting/065534_GRestart`.
+
+Til **Intermediate** skal du bruge `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` og `naarHunting/072231_GISelect` til banemenu, pause og markeret genstart. Gem resultatskærmen for Intermediate som `072323_gPointPlay/end`.
+
+Til **Beginner og Intermediate** skal du gemme en skive som `071511_gPointPlay/a1` i det billedudsnit, som `sprites()` bruger (kolonne 617–662, række 294–367).
+
+Til **Advanced** skal du også gemme følgende billeder.
+
+| Fil | Hvad du skal gemme |
+|---|---|
+| `073220_gPointPlay/pause`, `naarHunting/073309_GARestart` | Pause i Advanced og **Restart Challenge** markeret. |
+| `073220_gPointPlay/t1_a1` | Station 01 med skivefelter centreret ved (511, 309) og (640, 361). |
+| `074419_gPointPlay/there3_0`, `075159_gPointPlay/there3_0` | Beskeden ved station 03. |
+| `073922_gPointPlay/end` | Resultatskærmen for Advanced. |
+
+Vælg Advanced med **Restart Challenge** markeret. Makroen venter på fuld Focus ved startmarkeringen. Ved station 03 skifter den om nødvendigt til R3-visningen og aktiverer Focus. Du kan få brug for at justere stickfølsomheden. De ændrede indstillinger fremgår ikke af rundeloggen.
 
 Test med `--billede`, mens genstart er markeret. Se stationsskiftene i [rundeloggene](baner.md#griffin-3-point).
 

@@ -1708,5 +1708,23 @@
     "timing_live/naarHunting/065518_GStart.png",
     "timing_live/naarHunting/072231_GISelect.png",
     "timing_live/zaPauseEnd1.png"
+  ],
+  "Griffin-3-Point-Advanced": [
+    "timing_live/065607_gPointPlay/wait14.png",
+    "timing_live/065646_gPointPlay/go.png",
+    "timing_live/065707_gPointPlay/table6.png",
+    "timing_live/065907_gPointPlay/end.png",
+    "timing_live/070300_gPointPlay/end.png",
+    "timing_live/070527_gPointPlay/end.png",
+    "timing_live/070824_gPointPlay/end.png",
+    "timing_live/070855_gPointPlay/result.png",
+    "timing_live/073220_gPointPlay/pause.png",
+    "timing_live/073220_gPointPlay/t1_a1.png",
+    "timing_live/073922_gPointPlay/end.png",
+    "timing_live/074419_gPointPlay/there3_0.png",
+    "timing_live/075159_gPointPlay/there3_0.png",
+    "timing_live/naarHunting/065518_GStart.png",
+    "timing_live/naarHunting/073309_GARestart.png",
+    "timing_live/zaPauseEnd1.png"
   ]
 }

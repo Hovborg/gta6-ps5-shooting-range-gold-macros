@@ -20,6 +20,7 @@
 | [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
+| [Griffin-3-Point-Advanced](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | [run.json](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
 
 ## Cops & Robbers
 
@@ -47,13 +48,15 @@ Loggen indeholder point, multiplikator, resterende tid, antal Bullseyes og bille
 
 ## Griffin 3-Point
 
-Vælg [Beginner eller Intermediate](opsaetning.md#griffin-3-point) med **Restart Challenge** markeret. Makroen følger station 01, 02 og 03 og fortsætter til den lyserøde målmarkering. Uret stopper først ved markeringen.
+Vælg [Beginner, Intermediate eller Advanced](opsaetning.md#griffin-3-point) med **Restart Challenge** markeret. Makroen følger station 01, 02 og 03 og fortsætter til den lyserøde målmarkering. Uret stopper først ved markeringen.
 
 **Beginner** · De to logge dækker ét forsøg. Den første slutter med en pause ved station 02. Den anden bruger justeret billedgenkendelse til overlappende figurer. Startprogrammet bruger version 2 fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
 
 **Intermediate** · Makroen aflæser den lilla Focus-måler ved station 03 og aktiverer Focus, hvis det er tilgængeligt. Spillets ur går langsommere, mens pc-tiden fortsætter i normalt tempo.
 
-Hver række viser hændelse, pc-tid i millisekunder, billedets CRC32 og om spillets statuspanel var synligt. Pc-tiden nulstilles undervejs. Aflæs sluttiden på spillets resultatskærm.
+**Advanced** · Makroen venter på fuld Focus ved startmarkeringen. Ved station 03 skifter den om nødvendigt til R3-visningen og bruger Focus. Behold [griffin_points.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/griffin_points.py) og [focus_meter.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/focus_meter.py) sammen med `advanced.py`.
+
+Billedhændelser viser pc-tid i millisekunder, billedets CRC32 og om spillets statuspanel var synligt. Pc-tiden kan nulstilles under en runde. Brug sluttiden på spillets resultatskærm.
 
 ## Andre optagelser
 

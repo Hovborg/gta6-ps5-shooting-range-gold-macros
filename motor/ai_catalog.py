@@ -39,7 +39,21 @@ def challenge(name):
     if name == "Griffin-3-Point-Intermediate":
         entry["caution"] = ("Save Focus for station 03. The game clock slows during Focus. "
                             "Read the finish time on the results screen.")
-    entry["runs"] = [json.loads((baner.ROOT / path).read_bytes())["events"] for path in row["log"]]
+    logs = [json.loads((baner.ROOT / path).read_bytes()) for path in row["log"]]
+    entry["runs"] = [log["events"] for log in logs]
+    if name == "Griffin-3-Point-Advanced":
+        entry["caution"] = ("Start with full Focus. Station 03 uses the R3 view and Focus. "
+                            "Stick settings affect movement. Read the finish time on the results screen.")
+        entry["event_columns"] = {
+            "step": ["event", "station", "station_elapsed_ms", "dx_px", "dy_px", "markers", "valid"],
+            "grid": ["event", "iteration", "marker_id", "visible_ids", "x_px", "y_px"],
+        }
+        entry["input_columns"] = {
+            "press": ["host_elapsed_ms", "action", "button"],
+            "release": ["host_elapsed_ms", "action", "button"],
+            "stick": ["host_elapsed_ms", "action", "stick", "x", "y"],
+        }
+        entry["inputs"] = [log["inputs"] for log in logs]
     return entry
 
 
@@ -50,7 +64,8 @@ def export():
         "project": REPO, "download": REPO + "/archive/refs/heads/main.zip",
         "setup": "docs/setup.en.md", "guide": "docs/agent.en.md",
         "log_format": [
-            "Each runs array follows the corresponding logs path. Times are integer milliseconds. Null means unreadable.",
+            "Each runs array follows the corresponding logs path. Times are in milliseconds. Null means unreadable.",
+            "Use event_columns for named events and columns for other rows where provided. Each inputs array starts at the first movement and follows the same log order.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
             "The result screen is authoritative. The last clock sample can differ from the finish time."
@@ -60,11 +75,11 @@ def export():
                      "Player's own 1280x720 reference files in lokalt/work or --data DIR"],
         "workflow": [
             "Use the project folder and its virtual environment. Check python baner.py tjek and python ai.py plan.",
-            "For missing files see python ai.py data ID. Runs contain observations, not replayable button sequences.",
+            "For missing files see python ai.py data ID. Use recorded inputs for analysis only. Run the macro against the current screen.",
             "Only with the player's permission in Story Mode, use python ai.py screen --live CLIENT. Inspect the returned local image.",
             "Use python ai.py menu KEY --seen TOKEN --live CLIENT for one visible menu choice. Inspect each new screen.",
             "Check range and difficulty. From the matching retry menu use python ai.py run ID --seen TOKEN --live CLIENT once.",
-            "Inspect the new screen. Resume a paused round to let the clock expire. Never count an exit code, log or past record as a medal.",
+            "Inspect the new screen. Check for a pause overlay. Read the medal on the current results screen.",
             "Read the current result. Use python ai.py record ID MEDAL VALUE --seen TOKEN with points or integer milliseconds.",
             "Refresh the plan. Continue with the next unresolved challenge. Stop on unknown screens, STOP or a player interruption."
         ],

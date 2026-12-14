@@ -85,6 +85,27 @@ class AgentCLI(unittest.TestCase):
             self.assertIn("focus", [event[0] for event in row["runs"][0]])
             self.assertIn("Focus", row["caution"])
 
+    def test_griffin_advanced_preserves_mixed_events_and_input_times(self):
+        name = "Griffin-3-Point-Advanced"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual(row["target"], {"unit": "elapsed_ms", "value": 40000, "operator": "<="})
+            self.assertEqual(row["files"], row["missing"])
+            self.assertIn("timing_live/naarHunting/073309_GARestart.png", row["missing"])
+            self.assertNotIn(tmp, str(row))
+            log = json.loads((baner.ROOT / row["logs"][0]).read_bytes())
+            self.assertEqual(row["runs"], [log["events"]])
+            self.assertEqual(row["inputs"], [log["inputs"]])
+            self.assertEqual((row["observations"], len(row["inputs"][0])), (298, 216))
+            self.assertEqual(row["inputs"][0][0][:3], [0.07, "stick", "left"])
+            self.assertEqual(row["runs"][0][-2][0], "final")
+            for event in row["runs"][0]:
+                self.assertEqual(len(event), len(row["event_columns"].get(event[0], row["columns"])))
+            for command in row["inputs"][0]:
+                self.assertEqual(len(command), len(row["input_columns"][command[1]]))
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -110,7 +131,8 @@ class AgentCLI(unittest.TestCase):
             image[112:132, 1100:1200] = 255
             image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
-            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate"):
+            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner", "Griffin-3-Point-Intermediate",
+                         "Griffin-3-Point-Advanced"):
                 with self.subTest(name=name):
                     for rel in spil.references(name, root):
                         path = root / rel

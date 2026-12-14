@@ -19,8 +19,10 @@ Kør kommandoerne fra projektmappen. Erstat `Zombie-Beginner` med et af banenavn
 ```
 
 - `plan` viser antal manglende filer, forsøg og registrerede guldmedaljer. `next` prioriterer uprøvede baner med alle filer på plads. Først når `complete` er `true`, er der registreret guld på alle baner.
-- `data` viser filnavne og målinger fra de gemte runder. Stierne i `missing` starter i `lokalt/work`. Følg [kalibreringen](opsaetning.md#kalibrering), hvis du mangler billeder. Loggen indeholder ikke alle knaptryk.
+- `data` viser filnavne og målinger fra de gemte runder. Stierne i `missing` starter i `lokalt/work`. Følg [kalibreringen](opsaetning.md#kalibrering), hvis du mangler billeder.
 - `probe` afprøver dit eget billede af pausemenuen på 1280 × 720. Den stopper før første knaptryk. Kontrollér, at den foreslåede knap passer til billedet.
+
+I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra hændelsestyper. Hver `step` viser tiden ved stationen, afvigelser i pixels, antallet af markører og om afvigelserne er inden for grænsen. Hver `grid` viser markørernes placering ved station 03. Feltet `inputs` samler knaptryk og stickbevægelser pr. log med millisekunder fra første bevægelse. Brug inputloggen til analyse, og lad makroen styre efter spilbilledet.
 
 Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
 
@@ -43,13 +45,13 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 | Registrér resultatet | `record ID MEDAL VALUE --seen TOKEN` |
 | Find næste bane | `plan` |
 
-**[Griffin 3-Point](baner.md#griffin-3-point)** slutter ved den lyserøde målmarkering. Ved pause midt på banen skal du kontrollere skærmen, før du fortsætter. Brug tiden fra resultatskærmen. Pc-tiden nulstilles i Beginner-loggene. På Intermediate gør Focus spillets ur langsommere ved station 03.
+**[Griffin 3-Point](baner.md#griffin-3-point)** slutter ved den lyserøde målmarkering. Ved pause midt på banen skal du kontrollere skærmen, før du fortsætter. Registrér tiden fra spillets resultatskærm. Pc-tiden nulstilles i Beginner-loggene. Focus gør spillets ur langsommere på Intermediate og Advanced. På Advanced skal du vente på fuld Focus ved startmarkeringen.
 
 **Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
 2. Kontrollér bane og sværhedsgrad. Åbn pausemenuen, og markér genstart. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
-3. Hvis runden går på pause, så genoptag den, og lad tiden løbe ud. Aflæs rundens resultat på skærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
+3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.
 

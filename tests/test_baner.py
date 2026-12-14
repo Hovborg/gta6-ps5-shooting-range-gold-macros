@@ -1,3 +1,4 @@
+import ast
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -39,11 +40,25 @@ class Catalogue(unittest.TestCase):
         with self.assertRaises(ValueError):
             baner.check_row(name, dict(row, koder=row["koder"][:1]))
 
+    def test_griffin_advanced_needs_no_other_archive_on_the_import_path(self):
+        # Importing Saloon would pull in Market's advanced.py under the same module name.
+        folder = (baner.ROOT / baner.INDEX["Griffin-3-Point-Advanced"]["kode"]).parent
+        allowed = {"json", "sys", "zlib", "functools", "cv2", "numpy",
+                   "frames", "lokale_filer", "session", "ui", "griffin_points", "focus_meter"}
+        for filename in ("advanced.py", "griffin_points.py", "focus_meter.py"):
+            tree = ast.parse((folder / filename).read_bytes())
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        self.assertIn(alias.name, allowed)
+                elif isinstance(node, ast.ImportFrom):
+                    self.assertIn(node.module, allowed)
+
     def test_shared_source_folder_only_skips_the_published_round(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "Makrooversigt.md").touch()
-            for result in ("29-715", "27-708", "01-234"):
+            for result in ("29-715", "27-708", "30-488", "01-234"):
                 (root / "Griffin-3-Point" / ("Guldrunde-" + result)).mkdir(parents=True)
             out = StringIO()
             with redirect_stdout(out):

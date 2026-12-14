@@ -52,17 +52,32 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 
 ### Griffin 3-Point
 
-Run `python spil.py Griffin-3-Point-Beginner --filer` or `python spil.py Griffin-3-Point-Intermediate --filer`. Save your screenshots under `timing_live/` using the listed paths. Each filename below ends in `.png`.
+Run `python spil.py Griffin-3-Point-Beginner --filer`, `python spil.py Griffin-3-Point-Intermediate --filer` or `python spil.py Griffin-3-Point-Advanced --filer`. Save your screenshots under `timing_live/`. Add `.png` to each filename below.
 
 | Folder or file | What to capture |
 |---|---|
-| `naarHunting/` | Use `065454_GBegMenu` for the Beginner menu, `065518_GStart` for the active timer, `065523_GPause` for pause and `065534_GRestart` for **Restart Challenge** highlighted. |
+| `naarHunting/065518_GStart` | Active timer. |
 | `065607_gPointPlay/wait14`, `065907_gPointPlay/end` | Pink start marker and entry prompt. |
-| `065646_gPointPlay/go`, `065707_gPointPlay/table6`, `071511_gPointPlay/a1` | Station 01 prompt, active group and a plate in the image region used by `sprites()` (columns 617–662, rows 294–367). |
+| `065646_gPointPlay/go`, `065707_gPointPlay/table6` | Station 01 prompt and active group. |
 | `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Prompts for station 02, station 03 and the finish marker, in order. |
 | `070855_gPointPlay/result`, `zaPauseEnd1` | Results with retry visible, then the pause overlay. |
 
-For **Intermediate**, replace the Beginner menu, pause and restart images with `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` and `naarHunting/072231_GISelect`. Also save the Intermediate results screen as `072323_gPointPlay/end`. Keep the shared retry prompt in `070855_gPointPlay/result`.
+For **Beginner**, capture the challenge menu, pause and highlighted restart as `naarHunting/065454_GBegMenu`, `naarHunting/065523_GPause` and `naarHunting/065534_GRestart`.
+
+For **Intermediate**, use `naarHunting/065452_GIntMenu`, `072158_gPointPlay/pause` and `naarHunting/072231_GISelect` for the menu, pause and highlighted restart. Save the Intermediate results screen as `072323_gPointPlay/end`.
+
+For **Beginner and Intermediate**, save a plate as `071511_gPointPlay/a1` in the image region used by `sprites()` (columns 617–662, rows 294–367).
+
+For **Advanced**, add these references to the shared images in the table above.
+
+| File | What to capture |
+|---|---|
+| `073220_gPointPlay/pause`, `naarHunting/073309_GARestart` | Advanced pause and **Restart Challenge** highlighted. |
+| `073220_gPointPlay/t1_a1` | Station 01 with target regions centred at (511, 309) and (640, 361). |
+| `074419_gPointPlay/there3_0`, `075159_gPointPlay/there3_0` | Station 03 prompt. |
+| `073922_gPointPlay/end` | Advanced results screen. |
+
+Select Advanced with **Restart Challenge** highlighted. The macro waits for full Focus at the start marker. At station 03, it switches to the R3 view if needed and activates Focus. You may need to adjust stick sensitivity. The recording used custom settings without saving their values.
 
 Test the highlighted restart menu with `--billede` before playback. Check the [run logs](ranges.en.md#griffin-3-point) for station changes.
 

@@ -92,7 +92,8 @@ def similar(g,rect,r):
 
 def require_griffin_retry(frame, level="Beginner"):
     """Verify the 3-Point difficulty and the highlighted Restart Challenge item."""
-    menus = {"Beginner": "065534_GRestart.png", "Intermediate": "072231_GISelect.png"}
+    menus = {"Beginner": "065534_GRestart.png", "Intermediate": "072231_GISelect.png",
+             "Advanced": "073309_GARestart.png"}
     ref = game_image(BASE / "naarHunting" / menus[level])
     gray = frame.gray
     title = gray[110:141, 1082:1260]

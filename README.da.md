@@ -42,10 +42,13 @@ Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediat
 |---|---|---|---:|
 | 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
 | 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
+| 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
 
 **Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
 
 **Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
+
+**Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
 
 ## Prøv en makro uden PS5
 
@@ -67,7 +70,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | Program | Funktion |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python, OpenCV og NumPy | Kører makroerne, aflæser point og tid og genkender stationerne og Focus-måleren på Griffin. |
+| Python 3.14, OpenCV og NumPy | Kører makroerne og aflæser point, tid, stationsmarkeringer og Focus-måleren. |
 | OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

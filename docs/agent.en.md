@@ -19,8 +19,10 @@ Run these commands from the project folder. Replace `Zombie-Beginner` with any I
 ```
 
 - `plan` lists missing file counts, attempts and reported gold medals. `next` favours untried challenges with all files present. Only `complete: true` means every challenge has a reported gold.
-- `data` lists exact filenames and archived observations. The paths in `missing` start in `lokalt/work`. Follow [calibration](setup.en.md#calibration) for missing images. The log lacks a complete sequence of controller inputs.
+- `data` lists exact filenames and archived observations. The paths in `missing` start in `lokalt/work`. Follow [calibration](setup.en.md#calibration) for missing images.
 - `probe` checks your own 1280 × 720 pause screenshot. It stops before the first button press. Check the proposed button against the picture.
+
+In `AI.json` and `python ai.py data Griffin-3-Point-Advanced`, the `runs` list includes two extra events. Each `step` gives the time at the station, pixel offsets, marker count and whether the offsets are within tolerance. Each `grid` gives marker positions at station 03. The `inputs` list groups button and stick changes by log, in milliseconds from the first movement. Use it for analysis. Let the macro respond to the current screen during play.
 
 Use one project copy per player. If your references are elsewhere, append `--data` and the same quoted folder path to every `plan`, `data`, `probe`, `screen`, `menu` and `run` command.
 
@@ -43,13 +45,13 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 | Record a result | `record ID MEDAL VALUE --seen TOKEN` |
 | Get the next challenge | `plan` |
 
-**[Griffin 3-Point](ranges.en.md#griffin-3-point)** ends at the pink finish marker. If the run pauses mid-course, inspect the screen before continuing. Use the time on the results screen. The PC timer resets in the Beginner logs. On Intermediate, Focus slows the game clock at station 03.
+**[Griffin 3-Point](ranges.en.md#griffin-3-point)** ends at the pink finish marker. If the run pauses mid-course, inspect the screen before continuing. Record the time from the game's results screen. The PC timer resets in the Beginner logs. Focus slows the game clock on Intermediate and Advanced. On Advanced, wait for full Focus at the start marker.
 
 **Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
 2. Confirm the range and difficulty. Open the pause menu and highlight retry. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
-3. If the round pauses, resume it and let the timer expire. Read the current result on screen. Check the range and difficulty again. The last clock sample can differ from the final time.
+3. If the round pauses, inspect the screen before resuming. Finish the challenge and read the results screen. Check the range and difficulty again. The last clock sample can differ from the final time.
 4. For `MEDAL` use `gold`, `silver`, `bronze`, `none` or `unknown`. For `VALUE` use integer points or milliseconds, e.g. 7.5 seconds is `7500`. If the attempt failed to start, use `unknown 0`. The agent reads the medal. The tool checks the reported gold against the target and requires a detected start.
 5. Check `plan` again. Resolve `pending` before starting another run. If a command failed, get a fresh screen before deciding whether to continue. Progress stays in `lokalt/ai/progress.json`.
 
