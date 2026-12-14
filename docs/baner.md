@@ -17,6 +17,8 @@
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
+| [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
+| [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 
 ## Cops & Robbers
 
@@ -41,6 +43,14 @@ Makroen kontrollerer kameravinklen ved start. Intermediate har en særskilt afl�
 Brug [plads 4](opsaetning.md#saloon-beginner). Makroen sammenligner facaderne med dine referencebilleder, før den starter. Luk pausemenuen til sidst for at aflæse medaljen på resultatskærmen.
 
 Loggen indeholder point, multiplikator, resterende tid, antal Bullseyes og billedmålinger. Se felternes rækkefølge i `columns` i [AI.json](../AI.json).
+
+## Griffin 3-Point
+
+Start på [3-Point Beginner](opsaetning.md#griffin-3-point) med **Restart Challenge** markeret. Makroen følger station 01, 02 og 03 og fortsætter til den lyserøde målmarkering. Uret stopper først ved markeringen.
+
+De to logge dækker ét forsøg. Den første slutter med en pause ved station 02. Den anden bruger justeret billedgenkendelse til overlappende figurer. Startprogrammet bruger version 2 fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
+
+Hver række viser hændelse, pc-tid i millisekunder, billedets CRC32 og om spillets statuspanel var synligt. Pc-tiden nulstilles undervejs. Aflæs sluttiden på spillets resultatskærm.
 
 ## Andre optagelser
 

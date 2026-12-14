@@ -17,6 +17,8 @@
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
+| [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
+| [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 
 ## Cops & Robbers
 
@@ -41,6 +43,14 @@ The macro checks the camera angle at the start. Intermediate uses a separate rea
 Use [booth 4](setup.en.md#saloon-beginner). The macro compares the storefronts with your reference images before it starts. At the end, close the pause overlay to read the medal on the results screen.
 
 The log records the score, multiplier, remaining time, Bullseyes count and image matches. See `columns` in [AI.json](../AI.json) for the field order.
+
+## Griffin 3-Point
+
+Start at [3-Point Beginner](setup.en.md#griffin-3-point) with **Restart Challenge** highlighted. The macro follows stations 01, 02 and 03, then moves to the pink finish marker. The clock stops at the marker.
+
+The two logs cover one attempt. The first ends at a pause at station 02. The second uses revised image matching for overlapping targets. The launcher uses version 2 from the start. A continuous gold run is unverified.
+
+Rows contain the event, PC time in milliseconds, frame CRC32 and whether the HUD was visible. The PC timer resets during the run. Read the official time on the results screen.
 
 ## Other recordings
 

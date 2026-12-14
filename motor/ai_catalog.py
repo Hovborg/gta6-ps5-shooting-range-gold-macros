@@ -28,6 +28,13 @@ def challenge(name):
                             "If paused over the results, close the overlay to read the medal.")
         entry["columns"] = ["event", "points", "multiplier", "remaining_ms", "bullseyes",
                             "match_score", "x", "y", "template_group", "host_elapsed_ms"]
+    if "koder" in row:
+        entry["run_sources"] = row["koder"]
+    if name == "Griffin-3-Point-Beginner":
+        entry.update(location="Griffin", range="3-Point")
+        entry["columns"] = ["event", "host_elapsed_ms", "frame_crc32", "hud_visible"]
+        entry["caution"] = ("One attempt paused at station 02. The launcher uses the revised version "
+                            "from the start. Host times reset. Read the finish time on the results screen.")
     entry["runs"] = [json.loads((baner.ROOT / path).read_bytes())["events"] for path in row["log"]]
     return entry
 

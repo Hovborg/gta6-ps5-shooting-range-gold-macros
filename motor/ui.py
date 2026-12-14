@@ -88,6 +88,22 @@ def score(g,ref):
 def similar(g,rect,r):
     x,y,a,b=rect
     return normscore(g[y:b,x:a],r[y:b,x:a])
+
+
+def require_griffin_retry(frame):
+    """Verify the 3-Point Beginner title and the highlighted Restart Challenge item."""
+    ref = game_image(BASE / "naarHunting/065534_GRestart.png")
+    gray = frame.gray
+    title = gray[110:141, 1082:1260]
+    choice = gray[157:226, 945:1260]
+    if not (title.std() > 1 and choice.std() > 1
+            and ref[110:141, 1082:1260].std() > 1 and ref[157:226, 945:1260].std() > 1
+            and similar(gray, (1082, 110, 1260, 141), ref) > .90
+            and normscore(contrast(choice), contrast(ref[157:226, 945:1260])) > .84
+            and gray[170:190, 967:997].mean() > 130):
+        raise ValueError("Griffin 3-Point Beginner • markér genstart i pausemenuen.")
+
+
 class Saloon:
     def __init__(self):
         with np.load(BASE/'saloon315.npz',allow_pickle=False) as pack:

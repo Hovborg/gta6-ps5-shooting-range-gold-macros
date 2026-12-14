@@ -48,6 +48,12 @@ def check_row(name, row):
     require(row["resultat"] > 0 and row["guld"] > 0, name)
     require(re.fullmatch(r"[a-f0-9]{64}", row["billede_sha256"]), name)
     archived(name, row["kode"], ".py")
+    if "koder" in row:
+        require(len(row["koder"]) == len(row["log"]) and row["kode"] in row["koder"],
+                f"Manglende kodeversion • {name}")
+        for code, log in zip(row["koder"], row["log"], strict=True):
+            require(archived(name, code, ".py").parent == archived(name, log, ".json").parent,
+                    f"Kode og log tilhører forskellige delrunder • {name}")
     events = list(events_for(name, row))
     require(events, f"Manglende log for {name}")
     if row["enhed"] == "ms":
@@ -106,8 +112,9 @@ def check():
 
 def new_rounds(source):
     require((source / "Makrooversigt.md").is_file(), "Uventet kildemappe")
-    known = {(ROOT / log).relative_to(ARCHIVE).parts[:2]
-             for row in INDEX.values() for log in row["log"]}
+    # Griffin shares one source folder across difficulties.
+    known = {(row.get("kildemappe", name), (ROOT / log).relative_to(ARCHIVE).parts[1])
+             for name, row in INDEX.items() for log in row["log"]}
     for folder in sorted(source.glob("*/Guldrunde-*")):
         if folder.is_dir() and folder.relative_to(source).parts not in known:
             print("Kontrollér", folder.relative_to(source).as_posix())
@@ -146,7 +153,7 @@ def main():
         row = INDEX[args.bane]
         size = check_row(args.bane, row)
         print(f"{args.bane} • {fmt(row)} • guldgrænse {fmt(row,'guld')} • {size} observationer")
-        print(row["note"], row["kode"], *row["log"], sep="\n")
+        print(row["note"], *row.get("koder", [row["kode"]]), *row["log"], sep="\n")
         if args.alle:
             for event in events_for(args.bane, row):
                 print(json.dumps(event, ensure_ascii=False))

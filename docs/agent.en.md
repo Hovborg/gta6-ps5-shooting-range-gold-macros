@@ -43,6 +43,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 | Record a result | `record ID MEDAL VALUE --seen TOKEN` |
 | Get the next challenge | `plan` |
 
+**[Griffin 3-Point](ranges.en.md#griffin-3-point)** ends at the pink finish marker. If the run pauses mid-course, inspect the screen before continuing. Use the time on the results screen. The PC timestamps in the two logs reset.
+
 **Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.

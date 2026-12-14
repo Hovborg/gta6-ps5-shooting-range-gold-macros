@@ -4,7 +4,7 @@
 
 1. Kontrollér bane, niveau, guldmedalje og slutresultat på spillets resultat- eller baneskærm. Sammenhold med rundeloggen.
 2. Gem den anvendte kode og de relevante JSON-logge i `arkiv/<bane>-<niveau>/Guldrunde-<resultat>`. Bevar tidligere versioner. Hold billeder, profiler, chatudskrifter og personlige oplysninger ude af Git.
-3. Opdatér [baner.json](../baner.json) med kode, log, resultat, guldkrav og billedets SHA-256. Brug heltal til point og millisekunder til tider. Markér senere kildekopier.
+3. Opdatér [baner.json](../baner.json) med kode, log, resultat, guldkrav og billedets SHA-256. Brug heltal til point og millisekunder til tider. Markér senere kildekopier. Ved delrunder med forskellige versioner skal stierne i `koder` følge rækkefølgen i `log`. Angiv startversionen i `kode` og kildemappens navn i `kildemappe`, hvis det afviger fra banens ID.
 4. Opdatér [referencer.json](../referencer.json) og afprøv startmenuen offline. Tilføj samme kodelinks, krav og logge på [dansk](../README.da.md) og [engelsk](../README.md).
 5. Gendan [AI.json](../AI.json) fra kataloget, kontrollér den nye bane og test [agenten](agent.da.md) offline. Gennemgå filerne, opdatér kontrolsummerne og kør testene. Lav ét commit pr. ny guldbane.
 

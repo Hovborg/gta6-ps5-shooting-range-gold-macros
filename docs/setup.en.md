@@ -50,6 +50,20 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
 
+### Griffin 3-Point
+
+Run `python spil.py Griffin-3-Point-Beginner --filer`. Save your screenshots under `timing_live/` using the listed paths. Each filename below ends in `.png`.
+
+| Folder or file | What to capture |
+|---|---|
+| `naarHunting/` | Use `065454_GBegMenu` for the Beginner menu, `065518_GStart` for the active timer, `065523_GPause` for pause and `065534_GRestart` for **Restart Challenge** highlighted. |
+| `065607_gPointPlay/wait14`, `065907_gPointPlay/end` | Pink start marker and entry prompt. |
+| `065646_gPointPlay/go`, `065707_gPointPlay/table6`, `071511_gPointPlay/a1` | Station 01 prompt, active group and a plate in the image region used by `sprites()` (columns 617–662, rows 294–367). |
+| `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Prompts for station 02, station 03 and the finish marker, in order. |
+| `070855_gPointPlay/result`, `zaPauseEnd1` | Results with retry visible, then the pause overlay. |
+
+Use the [two logs](ranges.en.md#griffin-3-point) to check which station was active. Test the highlighted restart menu with `--billede` before playback.
+
 ### Saloon Beginner
 
 Use booth 4 at Rodgers Ranch. Run `python spil.py Saloon-Beginner --filer` for the image list. Save full 1280 × 720 frames. The filenames below end in `.png`.
@@ -108,4 +122,4 @@ The launcher verifies the client's SHA-256 and uses `127.0.0.1` on port `8650`. 
 
 **To stop**, hold F9, press Ctrl+C or create a file named `STOP` in the project root. The macro responds at the next check. Check whether the challenge is still running. If the routine pauses as planned, resume and let the timer expire. Confirm the medal on the results screen.
 
-New captures and `status.json` stay in `lokalt/runder`. Having every file does not guarantee image recognition. A still image can test the first proposed button. Saloon also checks for a changing video feed during playback. Full live playback after installation on another PC remains unverified.
+New captures and `status.json` stay in `lokalt/runder`. Having every file does not guarantee image recognition. A still image can test the first proposed button. Saloon and 3-Point also check for a changing video feed during playback. Full live playback after installation on another PC remains unverified.

@@ -1675,5 +1675,21 @@
     "timing_live/232213_round100/18c.png",
     "timing_live/restartbase.png",
     "timing_live/zaPauseEnd1.png"
+  ],
+  "Griffin-3-Point-Beginner": [
+    "timing_live/065607_gPointPlay/wait14.png",
+    "timing_live/065646_gPointPlay/go.png",
+    "timing_live/065707_gPointPlay/table6.png",
+    "timing_live/065907_gPointPlay/end.png",
+    "timing_live/070300_gPointPlay/end.png",
+    "timing_live/070527_gPointPlay/end.png",
+    "timing_live/070824_gPointPlay/end.png",
+    "timing_live/070855_gPointPlay/result.png",
+    "timing_live/071511_gPointPlay/a1.png",
+    "timing_live/naarHunting/065454_GBegMenu.png",
+    "timing_live/naarHunting/065518_GStart.png",
+    "timing_live/naarHunting/065523_GPause.png",
+    "timing_live/naarHunting/065534_GRestart.png",
+    "timing_live/zaPauseEnd1.png"
   ]
 }

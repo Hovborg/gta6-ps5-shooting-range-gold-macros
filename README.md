@@ -36,6 +36,14 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
 
+## Griffin macros
+
+| Range | Code | Challenge ID | Gold target |
+|---|---|---|---:|
+| 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
+
+The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
+
 ## Try a macro without a PS5
 
 Run these commands from the project folder with Python 3.14. The first prints the run log. The second lists the images the macro uses.
@@ -56,7 +64,7 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | Program | Role |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
-| Python, OpenCV and NumPy | Run the macros, read the score and clock, and match the view from booth 4 in Saloon. |
+| Python, OpenCV and NumPy | Run the macros, read scores and timers, and recognise the station markers at Griffin. |
 | OpenAI Codex | Used for development and testing. Playback requires no AI account. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)

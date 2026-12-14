@@ -142,5 +142,22 @@
     ],
     "billede_sha256": "603c7640d9b74da5e57ed8145fdf02a1f2f0ad89ccf858b54a4eaa5fa120fc58",
     "note": "Plads 4. Sidste måling viser 12 Bullseyes, ×5 og 5,946 s tilbage."
+  },
+  "Griffin-3-Point-Beginner": {
+    "resultat": 29715,
+    "enhed": "ms",
+    "guld": 30000,
+    "kode": "arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py",
+    "koder": [
+      "arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py",
+      "arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py"
+    ],
+    "log": [
+      "arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json",
+      "arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json"
+    ],
+    "kildemappe": "Griffin-3-Point",
+    "billede_sha256": "2aa3dc9ec8d8300f25fccc1a8deefa18b3858d2f2aff92ec0b066b6927984f3a",
+    "note": "Samme forsøg i to dele. Efter pausen ved station 02 blev overlappende figurer genkendt med den anden kodeversion. Tiden på resultatskærmen er spillets sluttid."
   }
 }

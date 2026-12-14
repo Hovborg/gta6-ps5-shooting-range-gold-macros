@@ -52,6 +52,24 @@ class AgentCLI(unittest.TestCase):
             self.assertIn(6175, [e[1] for e in row["runs"][0]])
             self.assertNotIn(tmp, str(row))
 
+    def test_griffin_split_time_trial(self):
+        name = "Griffin-3-Point-Beginner"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.call("data", name, "--data", tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual((row["location"], row["range"], row["difficulty"]),
+                             ("Griffin", "3-Point", "Beginner"))
+            self.assertEqual(row["target"], {"unit": "elapsed_ms", "value": 30000, "operator": "<="})
+            self.assertEqual(row["run_sources"], baner.INDEX[name]["koder"])
+            self.assertEqual(row["source"], row["run_sources"][1])
+            self.assertEqual([len(events) for events in row["runs"]], [81, 64])
+            self.assertEqual(row["runs"][0][-1][0], "pause")
+            self.assertEqual(row["runs"][1][-2][0], "final")
+            self.assertEqual(row["files"], row["missing"])
+            self.assertIn("timing_live/naarHunting/065534_GRestart.png", row["missing"])
+            self.assertNotIn(tmp, str(row))
+
     def test_plan_skips_missing_and_uses_supplied_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "refs with spaces"
@@ -65,7 +83,7 @@ class AgentCLI(unittest.TestCase):
             self.assertEqual(plan["next"], "Zombie-Beginner")
             self.assertGreater(plan["challenges"]["Cops-Master"]["missing"], 0)
 
-    def test_saloon_offline_probe_requires_retry(self):
+    def test_offline_probe_requires_retry(self):
         try:
             import cv2
             import numpy as np
@@ -74,23 +92,26 @@ class AgentCLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             image = np.zeros((720, 1280), dtype=np.uint8)
-            image[112:156, 1000:1200] = 255
+            image[112:132, 1100:1200] = 255
+            image[164:199, 949:1240] = 255
             retry = cv2.imencode(".png", image)[1].tobytes()
-            for rel in spil.references("Saloon-Beginner", root):
-                path = root / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(retry)
-            picture = root / "menu.png"
-            args = ("probe", "Saloon-Beginner", str(picture), "--data", tmp)
-            picture.write_bytes(retry)
-            result = self.call(*args)
-            self.assertEqual(result.returncode, 0, result.stdout)
-            self.assertEqual(json.loads(result.stdout),
-                             {"id": "Saloon-Beginner", "offline": True, "first_button": "cross"})
-            picture.write_bytes(cv2.imencode(".png", 255 - image)[1].tobytes())
-            wrong = self.call(*args)
-            self.assertNotEqual(wrong.returncode, 0)
-            self.assertIn("genstart", json.loads(wrong.stdout)["error"])
+            for name in ("Saloon-Beginner", "Griffin-3-Point-Beginner"):
+                with self.subTest(name=name):
+                    for rel in spil.references(name, root):
+                        path = root / rel
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(retry)
+                    picture = root / "menu.png"
+                    args = ("probe", name, str(picture), "--data", tmp)
+                    picture.write_bytes(retry)
+                    result = self.call(*args)
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    self.assertEqual(json.loads(result.stdout),
+                                     {"id": name, "offline": True, "first_button": "cross"})
+                    picture.write_bytes(cv2.imencode(".png", 255 - image)[1].tobytes())
+                    wrong = self.call(*args)
+                    self.assertNotEqual(wrong.returncode, 0)
+                    self.assertIn("genstart", json.loads(wrong.stdout)["error"])
 
     def test_live_requires_explicit_client(self):
         result = self.call("run", "Zombie-Beginner", "--seen", "stale")

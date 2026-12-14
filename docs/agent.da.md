@@ -43,6 +43,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 | Registrér resultatet | `record ID MEDAL VALUE --seen TOKEN` |
 | Find næste bane | `plan` |
 
+**[Griffin 3-Point](baner.md#griffin-3-point)** slutter ved den lyserøde målmarkering. Ved pause midt på banen skal du kontrollere skærmen, før du fortsætter. Brug tiden fra resultatskærmen. Pc-tiderne i de to logge nulstilles undervejs.
+
 **Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.

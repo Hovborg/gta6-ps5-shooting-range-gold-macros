@@ -31,6 +31,25 @@ class Catalogue(unittest.TestCase):
         steps = list(baner.saloon_steps())
         self.assertGreater(len({step["session"] for step, _ in steps}), 1)
 
+    def test_split_run_keeps_the_matching_revision(self):
+        name = "Griffin-3-Point-Beginner"
+        row = baner.INDEX[name]
+        with self.assertRaises(ValueError):
+            baner.check_row(name, dict(row, koder=row["koder"][::-1]))
+        with self.assertRaises(ValueError):
+            baner.check_row(name, dict(row, koder=row["koder"][:1]))
+
+    def test_shared_source_folder_only_skips_the_published_round(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Makrooversigt.md").touch()
+            for result in ("29-715", "01-234"):
+                (root / "Griffin-3-Point" / ("Guldrunde-" + result)).mkdir(parents=True)
+            out = StringIO()
+            with redirect_stdout(out):
+                baner.new_rounds(root)
+            self.assertEqual(out.getvalue().strip(), "Kontrollér Griffin-3-Point/Guldrunde-01-234")
+
     def test_new_folder_detection_does_not_publish(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

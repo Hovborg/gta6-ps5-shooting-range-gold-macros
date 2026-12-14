@@ -50,6 +50,20 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
 
+### Griffin 3-Point
+
+Kør `python spil.py Griffin-3-Point-Beginner --filer`. Gem dine skærmbilleder under `timing_live/` med de viste stier. Hvert filnavn herunder ender på `.png`.
+
+| Mappe eller fil | Hvad du skal gemme |
+|---|---|
+| `naarHunting/` | Brug `065454_GBegMenu` til Beginner-menuen, `065518_GStart` til det aktive ur, `065523_GPause` til pause og `065534_GRestart` til **Restart Challenge** markeret. |
+| `065607_gPointPlay/wait14`, `065907_gPointPlay/end` | Lyserød startmarkering og beskeden ved indgangen. |
+| `065646_gPointPlay/go`, `065707_gPointPlay/table6`, `071511_gPointPlay/a1` | Beskeden ved station 01, den aktive gruppe og en skive i det billedudsnit, som `sprites()` bruger (kolonne 617–662, række 294–367). |
+| `070300_gPointPlay/end`, `070527_gPointPlay/end`, `070824_gPointPlay/end` | Beskederne ved station 02, station 03 og målmarkeringen i den rækkefølge. |
+| `070855_gPointPlay/result`, `zaPauseEnd1` | Resultatet med genstart synlig og derefter pausemenuen over resultatet. |
+
+Brug [de to logge](baner.md#griffin-3-point) til at se, hvilken station der var aktiv. Test menuen med genstart markeret med `--billede` før afspilning.
+
 ### Saloon Beginner
 
 Brug plads 4 på Rodgers Ranch. Kør `python spil.py Saloon-Beginner --filer` for at få billedlisten. Gem hele billeder på 1280 × 720. Filnavnene herunder ender på `.png`.
@@ -108,4 +122,4 @@ Programmet kontrollerer klientfilens SHA-256 og bruger `127.0.0.1` på port `865
 
 **Stop** ved at holde F9 nede, trykke Ctrl+C eller oprette filen `STOP` i projektroden. Makroen reagerer ved næste kontrol. Se efter, om øvelsen stadig kører. Ved planlagt pause kan du genoptage øvelsen og lade tiden løbe ud. Kontrollér medaljen på resultatskærmen.
 
-Billeder og `status.json` fra nye forsøg gemmes lokalt i `lokalt/runder`. En fuld filliste garanterer ikke korrekt billedgenkendelse. Et stillbillede kan teste det første foreslåede knaptryk. Under afspilning kontrollerer Saloon også, at videobilledet ændrer sig. Fuld liveafspilning efter installation på en anden pc er ikke verificeret.
+Billeder og `status.json` fra nye forsøg gemmes lokalt i `lokalt/runder`. En fuld filliste garanterer ikke korrekt billedgenkendelse. Et stillbillede kan teste det første foreslåede knaptryk. Under afspilning kontrollerer Saloon og 3-Point også, at videobilledet ændrer sig. Fuld liveafspilning efter installation på en anden pc er ikke verificeret.

@@ -49,18 +49,22 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
-    if args.bane == "Saloon-Beginner" and args.billede is not None:
+    griffin = args.bane == "Griffin-3-Point-Beginner"
+    if (args.bane == "Saloon-Beginner" or griffin) and args.billede is not None:
         # A still image cannot pass the live macro's two-frame freshness check.
         # Check the same retry region without loading any archived scripts.
         from frames import capture
-        from ui import SaloonBeginner
+        from ui import SaloonBeginner, require_griffin_retry
         picture = local.Still(args.billede)
-        SaloonBeginner().require_retry(capture(picture))
+        check = require_griffin_retry if griffin else SaloonBeginner().require_retry
+        check(capture(picture))
         return picture.tap("cross", .085)
     # De fælles moduler ligger i tidligere runders mapper. Niveauets udgave har førsteprioritet.
     script = ROOT / row["kode"]
     shared = ["Market-Intermediate", "Market-Advanced", "Hunting-Beginner",
               "Hunting-Advanced", "Cops-Master"]
+    if griffin:
+        shared.append("Saloon-Beginner")
     paths = [script.parent, *((ROOT / INDEX[name]["kode"]).parent for name in shared)]
     sys.path[1:1] = [str(path) for path in dict.fromkeys(paths)]
     import session
@@ -76,7 +80,7 @@ def main(argv=None):
         from hunting import play
         play(args.bane)
     else:
-        sys.argv = [str(script), "0", "retry"]
+        sys.argv = [str(script), "retry"] if griffin else [str(script), "0", "retry"]
         runpy.run_path(str(script), run_name="__main__")
     if args.live is None:
         raise ValueError("Ingen startkommando foreslået. Kontrollér menu og niveau.")

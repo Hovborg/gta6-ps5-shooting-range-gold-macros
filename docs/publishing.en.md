@@ -4,7 +4,7 @@
 
 1. Verify the range, difficulty, gold medal and final result on the game's results screen or range menu. Compare them with the run log.
 2. Save the source used and the relevant JSON logs under `arkiv/<range>-<difficulty>/Guldrunde-<result>`. Preserve earlier versions. Keep images, profiles, chat transcripts and personal details out of Git.
-3. Update [baner.json](../baner.json) with the source, logs, result, gold target and SHA-256 of the result image. Use integer points and milliseconds. Identify any source copied after the run.
+3. Update [baner.json](../baner.json) with the source, logs, result, gold target and SHA-256 of the result image. Use integer points and milliseconds. Identify any source copied after the run. For split runs with different revisions, pair each `koder` path with its `log` entry in order. Set `kode` to the launch version and `kildemappe` to the source folder name if it differs from the ID.
 4. Update [referencer.json](../referencer.json) and test the start menu offline. Add the same source links, targets and logs in [English](../README.md) and [Danish](../README.da.md).
 5. Regenerate [AI.json](../AI.json), check the new entry and test the [agent](agent.en.md) offline. Review the files, update the checksums and run the tests. Make one commit per new gold challenge.
 
