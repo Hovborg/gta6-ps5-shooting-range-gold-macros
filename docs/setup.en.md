@@ -129,13 +129,14 @@ Saloon Master shares the `timing_live/STOP-HUNTING` stop file with Saloon Interm
 
 ### Alien
 
-Use Lucia at Rodgers Ranch. Save two full 1280 × 720 frames from the English game interface in `lokalt/work/timing_live/alien/`.
+Use Lucia at Rodgers Ranch. For each level, save two full 1280 × 720 frames from the English game interface in `lokalt/work/timing_live/alien/`.
 
 | Level | Active challenge paused with **Map** highlighted | Early round with **Bullseyes** showing a single digit |
 |---|---|---|
 | Beginner | `beginner-map.png` | `beginner-hud.jpg` |
+| Intermediate | `intermediate-map.png` | `intermediate-hud.jpg` |
 
-Start from the same **Map** selection during a round. A pause over the results screen can change the camera angle. The offline check should propose `right`. In play, the macro checks **Restart Challenge** before pressing Cross and looks for the Bullseyes label after restart. Stick settings and timing affect the result. There is no automatic retry.
+Start from the same **Map** selection during a round. A pause over the results screen can change the camera angle. The offline check should propose `right`. During play, the macro checks **Restart Challenge** before pressing Cross. It then checks for zero points, a full clock (70 seconds on Beginner, 75 on Intermediate) and the Bullseyes label. If the frames stop changing during these checks, the macro stops. Stick settings and timing affect the result. There is no automatic retry.
 
 ### Zombie Beginner
 

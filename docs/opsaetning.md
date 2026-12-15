@@ -129,13 +129,14 @@ Saloon Master deler stopfilen `timing_live/STOP-HUNTING` med Saloon Intermediate
 
 ### Alien
 
-Brug Lucia på Rodgers Ranch. Gem to ubeskårne billeder på 1280 × 720 fra spillets engelske brugerflade i `lokalt/work/timing_live/alien/`.
+Brug Lucia på Rodgers Ranch. Gem to ubeskårne billeder på 1280 × 720 pr. niveau fra spillets engelske brugerflade i `lokalt/work/timing_live/alien/`.
 
 | Niveau | Igangværende runde på pause med **Map** markeret | Tidligt i runden med ét ciffer ved **Bullseyes** |
 |---|---|---|
 | Beginner | `beginner-map.png` | `beginner-hud.jpg` |
+| Intermediate | `intermediate-map.png` | `intermediate-hud.jpg` |
 
-Start med samme **Map**-valg under en runde. Pause over resultatskærmen kan ændre kameravinklen. Offlineprøven skal foreslå `right`. Ved afspilning kontrollerer makroen **Restart Challenge** før trykket på Cross og søger efter teksten Bullseyes efter genstart. Stickindstillinger og timing påvirker resultatet. Makroen gentager ikke forsøget automatisk.
+Start med samme **Map**-valg under en runde. Pause over resultatskærmen kan ændre kameravinklen. Offlineprøven skal foreslå `right`. Ved afspilning kontrollerer makroen **Restart Challenge** før trykket på Cross. Den kontrollerer derefter nul point, fuld tid (70 sekunder på Beginner, 75 på Intermediate) og teksten Bullseyes. Hvis billedet fryser under disse kontroller, stopper makroen. Stickindstillinger og timing påvirker resultatet. Makroen gentager ikke forsøget automatisk.
 
 ### Zombie Beginner
 

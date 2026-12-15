@@ -81,6 +81,9 @@ def challenge(name):
         entry["columns"] = ["event", "points", "multiplier", "remaining_ms", "bullseyes", "frame_ms"]
         entry["timing_columns"] = ["sent_ms", "call_ms"]
         entry["timing_ms"] = [log["timing_ms"] for log in logs]
+        if name == "Alien-Intermediate":
+            entry["caution"] += (" The macro omits the pause after scoring. Let the timer expire "
+                                 "and inspect a fresh result screen before reporting a medal.")
     if name == "Griffin-3-Point-Advanced" or from_log_start or alien:
         clock = "scheduled_ms" if alien else ("log_elapsed_ms" if from_log_start else "host_elapsed_ms")
         entry["input_columns"] = {

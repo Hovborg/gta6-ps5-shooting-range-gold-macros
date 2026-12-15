@@ -189,6 +189,19 @@
     "billede_sha256": "e125900d3f8ae14cc2bbf3b064b43a678c726c6c12a53772fa110b3e09dca0b8",
     "note": "Fast sekvens fra Map. 18 Bullseyes. Sidste kommando slipper L2."
   },
+  "Alien-Intermediate": {
+    "resultat": 4650,
+    "enhed": "point",
+    "guld": 4500,
+    "kode": "arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py",
+    "log": [
+      "arkiv/Alien-Intermediate/Guldrunde-4650/status.json"
+    ],
+    "kildemappe": "Alien/Intermediate",
+    "kilderunde": "01-17-guld-4650",
+    "billede_sha256": "c392d36d34f0b650bbdce7217e59ff696222e98829621157802dfd03c9fc10c7",
+    "note": "Fast sekvens fra Map. 15 Bullseyes. Efter guld blev runden sat på pause og genoptaget. Makroen slipper L2 og lader tiden løbe ud."
+  },
   "Griffin-3-Point-Beginner": {
     "resultat": 29715,
     "enhed": "ms",

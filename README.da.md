@@ -37,6 +37,7 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 | Saloon | [Master](arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | `Saloon-Master` | 8000 |
 | Alien | [Beginner](arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | `Alien-Beginner` | 8000 |
+| Alien | [Intermediate](arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | `Alien-Intermediate` | 4500 |
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
 

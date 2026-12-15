@@ -52,11 +52,16 @@ def main(argv=None):
     if args.bane.startswith("Alien-"):
         from alien import Screens
         screens = Screens(args.data, args.bane.split("-")[1])
-        with local.viewer() as pad:
-            if args.billede is not None:
-                from frames import capture
-                screens.require_map(capture(pad))
-                return pad.tap("right", .085)
+        if args.billede is not None:
+            from frames import capture
+            picture = local.Still(args.billede)
+            screens.require_map(capture(picture))
+            return picture.tap("right", .085)
+        if args.live is None:
+            raise ValueError("Brug --billede til offlineprøven.")
+        # Serialise direct and agent launches independently of the agent's turn lock.
+        from motor.ai_session import exclusive
+        with exclusive(ROOT / "lokalt" / "alien"), local.viewer() as pad:
             return runpy.run_path(str(ROOT / row["kode"]))["run"](pad, screens)
     griffin = args.bane.startswith("Griffin-3-Point-")
     master = args.bane == "Hunting-Master"

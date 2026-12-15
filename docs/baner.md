@@ -21,6 +21,7 @@
 | [Saloon-Intermediate](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | [182059_salStick](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json) |
 | [Saloon-Master](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | [185902_salStick](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/status.json) |
 | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/status.json) |
+| [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/status.json) |
 | [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
@@ -59,6 +60,8 @@ Loggen indeholder point, multiplikator, resterende tid, antal Bullseyes og bille
 ## Alien
 
 Spil som Lucia på Rodgers Ranch. Sæt en igangværende runde på pause med [Map markeret](opsaetning.md#alien). Makroen kontrollerer genstartsvalget og Bullseyes-tælleren. Den følger faste tider og korrigerer ikke for ændringer i kameravinklen. Vent på resultatet før næste forsøg.
+
+**Intermediate** · Lad controlleren ligge efter sidste input. Makroen springer den optagede pause over og lader uret løbe ud. Kontrollér medaljen på resultatskærmen.
 
 ## Griffin 3-Point
 

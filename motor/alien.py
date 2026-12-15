@@ -2,6 +2,7 @@
 import time
 
 import lokale_filer as local
+from arcade_score import read_hud
 from frames import capture
 from ui import contrast, game_image, normscore
 
@@ -39,9 +40,27 @@ class Screens:
                 and matches(g[169:200, 1094:1246], 255 - self.menu[169:200, 1094:1246])):
             raise ValueError("Restart Challenge is not highlighted.")
 
+    def require_transition(self, frame):
+        # During the fade the timer can still be hidden. Reject a stuck menu
+        # or a previous round already in progress before moving the stick.
+        hud = read_hud(frame.bgr)
+        if (self.title(frame.gray) or hud.score not in (None, 0)
+                or hud.time_ms not in (None, self.start_time)):
+            raise ValueError("Alien did not leave the menu for a new round.")
+
+    @property
+    def start_time(self):
+        return {"Beginner": 70000, "Intermediate": 75000}[self.level]
+
+    def require_countdown(self, frame):
+        hud = read_hud(frame.bgr)
+        if hud.score != 0 or hud.time_ms != self.start_time:
+            raise ValueError(f"Expected a fresh Alien {self.level} countdown.")
+
     def require_hud(self, frame):
-        if not matches(frame.gray[516:543, 1118:1214], self.label):
-            raise ValueError("Alien HUD not detected after restart.")
+        if (not matches(frame.gray[516:543, 1118:1214], self.label)
+                or read_hud(frame.bgr).score != 0):
+            raise ValueError("Expected the Alien HUD with zero points.")
 
 
 def expand(events):
@@ -68,12 +87,17 @@ def wait_until(deadline):
 def play(pad, screens, events):
     steps = expand(events)
     dispatch = {"press": pad.press, "release": pad.release, "stick": pad.stick}
-    checks = {390: screens.require_restart, 7500: screens.require_hud}
+    checks = {390: screens.require_restart, 2850: screens.require_transition,
+              4050: screens.require_countdown, 7500: screens.require_hud}
     steps.extend((at, "check") for at in checks)
     steps.sort(key=lambda row: row[0])
-    screens.require_map(capture(pad))
+    first = capture(pad)
+    screens.require_map(first)
     local.guarded_wait(.18, local.guard)
-    screens.require_map(capture(pad))
+    current = capture(pad)
+    if first.key == current.key:
+        raise ValueError("No fresh Alien pause frame.")
+    screens.require_map(current)
     zero = time.perf_counter_ns()
     try:
         for at, action, *args in steps:
@@ -83,7 +107,10 @@ def play(pad, screens, events):
             if time.perf_counter_ns() - deadline > 35_000_000:
                 raise TimeoutError("Alien playback is more than 35 ms late.")
             if action == "check":
-                checks[at](capture(pad))
+                previous, current = current, capture(pad)
+                if current.key == previous.key:
+                    raise ValueError("Alien video frame did not change.")
+                checks[at](current)
             else:
                 dispatch[action](*args)
     finally:

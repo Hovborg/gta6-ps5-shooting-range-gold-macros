@@ -46,6 +46,17 @@ class Alien(unittest.TestCase):
                     self.assertTrue(all(len(r) == len(packet["columns"]) for r in log["events"]))
                     self.assertEqual(log["events"][-1][1], row["resultat"])
 
+    def test_intermediate_releases_control_without_replaying_the_training_pause(self):
+        packet = data("Alien-Intermediate", self.root)
+        self.assertEqual(packet["target"], {"unit": "points", "operator": ">=", "value": 4500})
+        self.assertIn("timer", packet["caution"])
+        self.assertIn(["hud", 4650, 3, 25434, 15, 57000], packet["runs"][0])
+        self.assertEqual(len(packet["inputs"][0]), 130)
+        self.assertEqual(packet["inputs"][0][-1], [58670, "release", "l2"])
+        self.assertNotIn("options", [cmd[2] for cmd in packet["inputs"][0]])
+        self.assertEqual(packet["files"], ["timing_live/alien/intermediate-hud.jpg",
+                                           "timing_live/alien/intermediate-map.png"])
+
     def test_only_map_on_the_correct_level_passes_the_offline_probe(self):
         import cv2
         import numpy as np
@@ -72,14 +83,23 @@ class Alien(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Map"):
                 probe(key, self.root, menu)
 
+    def test_stale_frames_never_send_a_menu_input(self):
+        pad, screens = Mock(), Mock()
+        with patch.object(self.alien, "capture"), patch.object(spil.local, "guarded_wait"):
+            with self.assertRaisesRegex(ValueError, "fresh"):
+                self.alien.play(pad, screens, [(0, "tap", "right", .085)])
+        pad.press.assert_not_called()
+
     def test_interruption_never_retries_or_leaves_inputs_held(self):
         events = [(0, "tap", "right", .085), (550, "tap", "cross", .09), (8420, "tap", "r2", .07)]
-        for fail, presses in (("require_restart", 1), ("require_hud", 2), (None, 3)):
+        for fail, presses in (("require_restart", 1), ("require_transition", 2),
+                              ("require_countdown", 2), ("require_hud", 2), (None, 3)):
             with self.subTest(fail=fail):
                 pad, screens = Mock(), Mock()
                 if fail:
                     getattr(screens, fail).side_effect = KeyboardInterrupt
-                with patch.object(self.alien, "capture"), patch.object(self.alien, "wait_until"), \
+                with patch.object(self.alien, "capture", side_effect=lambda pad: Mock()), \
+                        patch.object(self.alien, "wait_until"), \
                         patch.object(self.alien.time, "perf_counter_ns", return_value=0), \
                         patch.object(spil.local, "guarded_wait"), patch.object(spil.local, "guard"):
                     if fail:
