@@ -127,6 +127,16 @@ Reuse the counter images for 0–10 and `zaPauseEnd1.png` from Saloon Beginner. 
 
 Saloon Master shares the `timing_live/STOP-HUNTING` stop file with Saloon Intermediate and Hunting Master. If the pause menu covers the results, close it to read the medal.
 
+### Alien
+
+Use Lucia at Rodgers Ranch. Save two full 1280 × 720 frames from the English game interface in `lokalt/work/timing_live/alien/`.
+
+| Level | Active challenge paused with **Map** highlighted | Early round with **Bullseyes** showing a single digit |
+|---|---|---|
+| Beginner | `beginner-map.png` | `beginner-hud.jpg` |
+
+Start from the same **Map** selection during a round. A pause over the results screen can change the camera angle. The offline check should propose `right`. In play, the macro checks **Restart Challenge** before pressing Cross and looks for the Bullseyes label after restart. Stick settings and timing affect the result. There is no automatic retry.
+
 ### Zombie Beginner
 
 1. Run `python spil.py Zombie-Beginner --filer`. Find the menu regions in `start()` and `scoretitle()` in the [challenge script](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).
@@ -166,7 +176,7 @@ Advanced and Master also use `timing_live/033816_advanced/g5.png` and `timing_li
 
 1. Enable [Remote Play](https://www.playstation.com/en-us/remote-play/) on your PS5.
 2. Download and extract [PsConnector v0.0.1-dev.2 for Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Connect your console in `psconnector-view` using the [client instructions](https://github.com/loykin/psconnector).
-3. Select the range and difficulty in GTA VI Story Mode. Open the challenge pause menu and highlight retry. Make sure no other program is sending input.
+3. Select the range and difficulty in GTA VI Story Mode. In the challenge pause menu, highlight **Map** for Alien or retry for other challenges. Make sure no other program is sending input.
 4. Test the menu with `--billede`. Check that the proposed button press makes sense for the screen you selected.
 5. Run the following commands for Zombie Beginner. At the prompt, paste the full path to `python/psconnector.py` from your extracted PsConnector folder.
 

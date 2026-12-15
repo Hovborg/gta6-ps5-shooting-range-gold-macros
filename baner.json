@@ -176,6 +176,19 @@
     "billede_sha256": "2f03cf53b8c4edeca2eb8b717a9b47e04b2e66be12aabe70477981f628f632f2",
     "note": "Plads 4. Sidste måling viser 16 Bullseyes, 0 strafpoint, ×5 og 6,456 s tilbage. Inputloggen begynder med pausemenuen over resultatet."
   },
+  "Alien-Beginner": {
+    "resultat": 8025,
+    "enhed": "point",
+    "guld": 8000,
+    "kode": "arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py",
+    "log": [
+      "arkiv/Alien-Beginner/Guldrunde-8025/status.json"
+    ],
+    "kildemappe": "Alien/Beginner",
+    "kilderunde": "01-18-guld-8025",
+    "billede_sha256": "e125900d3f8ae14cc2bbf3b064b43a678c726c6c12a53772fa110b3e09dca0b8",
+    "note": "Fast sekvens fra Map. 18 Bullseyes. Sidste kommando slipper L2."
+  },
   "Griffin-3-Point-Beginner": {
     "resultat": 29715,
     "enhed": "ms",

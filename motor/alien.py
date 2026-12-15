@@ -1,0 +1,91 @@
+"""Play one Alien challenge on a fixed clock, checking the menu and start first."""
+import time
+
+import lokale_filer as local
+from frames import capture
+from ui import contrast, game_image, normscore
+
+
+def matches(region, reference):
+    a, b = contrast(region), contrast(reference)
+    return min(a.std(), b.std()) > 1 and normscore(a, b) > .84
+
+
+class Screens:
+    def __init__(self, data, level):
+        self.level = level
+        folder = data / "timing_live" / "alien"
+        self.menu = game_image(folder / f"{level.lower()}-map.png")
+        self.label = game_image(folder / f"{level.lower()}-hud.jpg")[516:543, 1118:1214]
+        if self.label.std() < 5:
+            raise ValueError("Missing Bullseyes label in the Alien HUD reference.")
+
+    def title(self, gray):
+        return matches(gray[111:141, 1050:1259], self.menu[111:141, 1050:1259])
+
+    def require_map(self, frame):
+        g = frame.gray
+        if not (self.title(g) and g[147:183, 105:183].mean() > 160
+                and g[170:200, 1040:1090].mean() < 125
+                and matches(g[143:188, 21:183], self.menu[143:188, 21:183])
+                and matches(g[169:200, 1094:1246], self.menu[169:200, 1094:1246])):
+            raise ValueError(f"Pause Alien {self.level} with Map highlighted.")
+
+    def require_restart(self, frame):
+        g = frame.gray
+        # Highlighting Restart inverts the text on the right, but leaves the title unchanged.
+        if not (self.title(g) and g[170:200, 1040:1090].mean() > 160
+                and g[147:183, 105:183].mean() < 125
+                and matches(g[169:200, 1094:1246], 255 - self.menu[169:200, 1094:1246])):
+            raise ValueError("Restart Challenge is not highlighted.")
+
+    def require_hud(self, frame):
+        if not matches(frame.gray[516:543, 1118:1214], self.label):
+            raise ValueError("Alien HUD not detected after restart.")
+
+
+def expand(events):
+    """Keep simultaneous events in their recorded order. Taps use seconds."""
+    steps = []
+    for at, action, key, *values in events:
+        if action == "tap":
+            duration, = values
+            steps.extend([(at, "press", key), (at + round(duration * 1000), "release", key)])
+        else:
+            steps.append((at, action, key, *values))
+    return sorted(steps, key=lambda row: row[0])
+
+
+def wait_until(deadline):
+    # Leave the last 0.6 ms to the monotonic clock, as in the recorded run.
+    while (remaining := deadline - time.perf_counter_ns()) > 600_000:
+        local.guard()
+        time.sleep(min(.015, (remaining - 600_000) / 1e9))
+    while time.perf_counter_ns() < deadline:
+        pass
+
+
+def play(pad, screens, events):
+    steps = expand(events)
+    dispatch = {"press": pad.press, "release": pad.release, "stick": pad.stick}
+    checks = {390: screens.require_restart, 7500: screens.require_hud}
+    steps.extend((at, "check") for at in checks)
+    steps.sort(key=lambda row: row[0])
+    screens.require_map(capture(pad))
+    local.guarded_wait(.18, local.guard)
+    screens.require_map(capture(pad))
+    zero = time.perf_counter_ns()
+    try:
+        for at, action, *args in steps:
+            deadline = zero + round(at * 1e6)
+            wait_until(deadline)
+            local.guard()
+            if time.perf_counter_ns() - deadline > 35_000_000:
+                raise TimeoutError("Alien playback is more than 35 ms late.")
+            if action == "check":
+                checks[at](capture(pad))
+            else:
+                dispatch[action](*args)
+    finally:
+        pad.release_all()
+    return True

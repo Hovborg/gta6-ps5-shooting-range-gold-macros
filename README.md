@@ -2,7 +2,7 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-These Windows macros control GTA VI Story Mode over PS5 Remote Play. They read the game clock, score and targets from a 1280 × 720 video feed.
+These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
 ![The Saloon shooting range at Rodgers Ranch in GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
 
@@ -36,8 +36,11 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 | Saloon | [Master](arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | `Saloon-Master` | 8000 |
+| Alien | [Beginner](arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | `Alien-Beginner` | 8000 |
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
+
+**[Alien](docs/setup.en.md#alien)** · Pause the active challenge with **Map** highlighted. The macro uses fixed timings. Camera and stick settings can change the result.
 
 ## Griffin macros
 
@@ -73,7 +76,7 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | Program | Role |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
-| Python 3.14, OpenCV and NumPy | Run the macros, check the selected level in Saloon and read scores, timers, station markers and the Focus meter. Saloon Master reads Bullseyes and Penalties separately. Hunting Master searches reference images in parallel. |
+| Python 3.14, OpenCV and NumPy | Run the macros, check the selected level in Saloon and Alien and read scores, timers, station markers and the Focus meter. Saloon Master reads Bullseyes and Penalties separately. Hunting Master searches reference images in parallel. |
 | OpenAI Codex | Used for development and testing. Playback requires no AI account. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)

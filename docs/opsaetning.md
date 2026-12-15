@@ -127,6 +127,16 @@ Genbrug tællerbillederne for 0–10 og `zaPauseEnd1.png` fra Saloon Beginner. T
 
 Saloon Master deler stopfilen `timing_live/STOP-HUNTING` med Saloon Intermediate og Hunting Master. Hvis pausemenuen dækker resultatet, skal du lukke den for at aflæse medaljen.
 
+### Alien
+
+Brug Lucia på Rodgers Ranch. Gem to ubeskårne billeder på 1280 × 720 fra spillets engelske brugerflade i `lokalt/work/timing_live/alien/`.
+
+| Niveau | Igangværende runde på pause med **Map** markeret | Tidligt i runden med ét ciffer ved **Bullseyes** |
+|---|---|---|
+| Beginner | `beginner-map.png` | `beginner-hud.jpg` |
+
+Start med samme **Map**-valg under en runde. Pause over resultatskærmen kan ændre kameravinklen. Offlineprøven skal foreslå `right`. Ved afspilning kontrollerer makroen **Restart Challenge** før trykket på Cross og søger efter teksten Bullseyes efter genstart. Stickindstillinger og timing påvirker resultatet. Makroen gentager ikke forsøget automatisk.
+
 ### Zombie Beginner
 
 1. Kør `python spil.py Zombie-Beginner --filer`. Find menuudsnittene i `start()` og `scoretitle()` i [banekoden](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py).
@@ -166,7 +176,7 @@ Advanced og Master bruger desuden `timing_live/033816_advanced/g5.png` og `timin
 
 1. Aktivér [Remote Play](https://www.playstation.com/da-dk/remote-play/) på din PS5.
 2. Hent og udpak [PsConnector v0.0.1-dev.2 til Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Forbind konsollen i `psconnector-view` efter [klientens vejledning](https://github.com/loykin/psconnector).
-3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Åbn øvelsens pausemenu og markér genstart. Kontrollér, at ingen andre programmer styrer konsollen.
+3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Markér **Map** i banens pausemenu på Alien og genstart på de øvrige baner. Kontrollér, at ingen andre programmer styrer konsollen.
 4. Test menuen med `--billede`. Kontrollér, at det foreslåede knaptryk passer til den valgte menu.
 5. Kør kommandoerne herunder for Zombie Beginner. Indsæt den fulde sti til `python/psconnector.py` fra din udpakkede PsConnector-mappe, når PowerShell spørger.
 

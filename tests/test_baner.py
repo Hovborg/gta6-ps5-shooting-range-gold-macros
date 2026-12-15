@@ -77,6 +77,17 @@ class Catalogue(unittest.TestCase):
                 baner.new_rounds(root)
             self.assertEqual(out.getvalue().strip(), "Kontrollér Eksempel-Master/Guldrunde-8")
 
+    def test_numbered_alien_folders_skip_only_the_archived_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "Makrooversigt.md").touch()
+            for name in ("01-18-guld-8025", "01-18-soelv-7475", "01-18-guld-8050"):
+                (root / "Alien/Beginner" / name).mkdir(parents=True)
+            out = StringIO()
+            with redirect_stdout(out):
+                baner.new_rounds(root)
+            self.assertEqual(out.getvalue().strip(), "Kontrollér Alien/Beginner/01-18-guld-8050")
+
 
 class NoConsole(unittest.TestCase):
     def setUp(self):

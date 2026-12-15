@@ -30,6 +30,8 @@ For Saloon Intermediate skal du bruge `tracking_columns` til `h`-rækker og `col
 
 For Saloon Master bruger `AI.json` og `python ai.py data Saloon-Master` feltet `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker. Sidste felt i begge er `penalties`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter menuinput. Første input er `options` fra pausemenuen over resultatet. `start_ms[i]` markerer aflæsningen af 0 point og 60 sekunder tilbage lige før `L2`.
 
+I `python ai.py data Alien-Beginner` viser `inputs[i]` de planlagte input i millisekunder fra første menuvalg til sidste slip af L2. Hver tilsvarende række i `timing_ms[i]` angiver pc’ens afsendelsestid og kaldets varighed i millisekunder. Brug `columns` til at læse pointmålingerne i `runs[i]`.
+
 Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
 
 ## Spil ét trin ad gangen
@@ -61,8 +63,10 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **Saloon Master** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-master). Start med **Restart Challenge** markeret i banens pausemenu. Luk pausemenuen, hvis den dækker resultatskærmen, og aflæs medaljen.
 
+**[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Makroen følger faste tider. Hvis runden stadig kører, skal du vente og hente et nyt skærmbillede, før du registrerer medaljen.
+
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
-2. Kontrollér bane og sværhedsgrad. Åbn pausemenuen, og markér genstart. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
+2. Kontrollér bane og sværhedsgrad. Markér **Map** i pausemenuen på Alien og genstart på de øvrige baner. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
 3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.

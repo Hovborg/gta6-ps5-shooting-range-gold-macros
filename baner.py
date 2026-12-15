@@ -112,11 +112,13 @@ def check():
 
 def new_rounds(source):
     require((source / "Makrooversigt.md").is_file(), "Uventet kildemappe")
-    # Griffin shares one source folder across difficulties.
-    known = {(row.get("kildemappe", name), (ROOT / log).relative_to(ARCHIVE).parts[1])
+    # Griffin shares a folder. Alien groups its numbered runs by difficulty.
+    known = {Path(row.get("kildemappe", name)) /
+             row.get("kilderunde", (ROOT / log).relative_to(ARCHIVE).parts[1])
              for name, row in INDEX.items() for log in row["log"]}
-    for folder in sorted(source.glob("*/Guldrunde-*")):
-        if folder.is_dir() and folder.relative_to(source).parts not in known:
+    folders = [*source.glob("*/Guldrunde-*"), *source.glob("Alien/*/*-guld-*")]
+    for folder in sorted(folders):
+        if folder.is_dir() and folder.relative_to(source) not in known:
             print("Kontrollér", folder.relative_to(source).as_posix())
 
 

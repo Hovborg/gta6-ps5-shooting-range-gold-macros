@@ -43,11 +43,15 @@ def save(folder, state):
     folder.mkdir(parents=True, exist_ok=True)
     temp = folder / (uuid4().hex + ".tmp")
     temp.write_text(json.dumps(state, indent=2), encoding="utf-8")
-    # Windows can briefly lock progress.json between two agent turns.
-    # Retry only the atomic rename, never the action that produced the state.
+    replace_file(temp, folder / "progress.json")
+
+
+def replace_file(temp, target):
+    # Windows can briefly lock the previous screen or progress file.
+    # Retry only the rename, never the observation or controller action.
     for attempt in range(4):
         try:
-            temp.replace(folder / "progress.json")
+            temp.replace(target)
             return
         except PermissionError as exc:
             if attempt == 3 or getattr(exc, "winerror", None) not in (5, 32):
@@ -87,7 +91,7 @@ def observe(folder, state, data_key):
     require(ok, "Cannot encode the game frame.")
     tmp = folder / (uuid4().hex + ".tmp")
     tmp.write_bytes(raw.tobytes())
-    tmp.replace(image)
+    replace_file(tmp, image)
     state["view"] = {"token": uuid4().hex, "time": time.time(), "hash": digest(image),
                      "data": data_key}
     save(folder, state)

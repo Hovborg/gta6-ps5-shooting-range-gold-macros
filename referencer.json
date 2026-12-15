@@ -2050,6 +2050,10 @@
     "timing_live/siCar288149581.png",
     "timing_live/zaPauseEnd1.png"
   ],
+  "Alien-Beginner": [
+    "timing_live/alien/beginner-hud.jpg",
+    "timing_live/alien/beginner-map.png"
+  ],
   "Griffin-3-Point-Beginner": [
     "timing_live/065607_gPointPlay/wait14.png",
     "timing_live/065646_gPointPlay/go.png",

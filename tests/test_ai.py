@@ -431,6 +431,28 @@ class AgentTurns(unittest.TestCase):
             save(self.home, {})
         other.assert_called_once()
 
+    def test_short_result_image_lock_does_not_repeat_the_observation(self):
+        from motor.ai_session import observe
+        transient = PermissionError("locked")
+        transient.winerror = 5
+        replace = Path.replace
+        calls = []
+
+        def delayed(source, target):
+            if target.name == "screen.png":
+                calls.append((source, target))
+                if len(calls) == 1:
+                    raise transient
+            return replace(source, target)
+
+        self.home.mkdir(exist_ok=True)
+        with patch.object(Path, "replace", delayed), patch("motor.ai_session.time.sleep"):
+            observe(self.home, {}, "images")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], calls[1])
+        self.pad.frame.assert_called_once()
+        self.assertTrue((self.home / "screen.png").is_file())
+
     def test_plan_reaches_completion_only_after_every_active_challenge(self):
         from motor.ai_catalog import plan
         from motor.ai_session import save, load

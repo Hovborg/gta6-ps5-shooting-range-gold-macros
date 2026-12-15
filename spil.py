@@ -49,6 +49,15 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
+    if args.bane.startswith("Alien-"):
+        from alien import Screens
+        screens = Screens(args.data, args.bane.split("-")[1])
+        with local.viewer() as pad:
+            if args.billede is not None:
+                from frames import capture
+                screens.require_map(capture(pad))
+                return pad.tap("right", .085)
+            return runpy.run_path(str(ROOT / row["kode"]))["run"](pad, screens)
     griffin = args.bane.startswith("Griffin-3-Point-")
     master = args.bane == "Hunting-Master"
     saloon = args.bane in ("Saloon-Intermediate", "Saloon-Master")
