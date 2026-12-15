@@ -28,6 +28,7 @@
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
 | [Griffin-3-Point-Advanced](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | [run.json](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
+| [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 
 ## Cops & Robbers
 
@@ -80,6 +81,14 @@ Select [Beginner, Intermediate or Advanced](setup.en.md#griffin-3-point) with **
 **Advanced** · The macro waits for full Focus at the start marker. At station 03, it switches to the R3 view if needed and uses Focus. Keep [griffin_points.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/griffin_points.py) and [focus_meter.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/focus_meter.py) next to `advanced.py`.
 
 Frame events record PC time in milliseconds, frame CRC32 and whether the HUD was visible. The PC timer can reset during a run. Use the final time shown on the game's results screen.
+
+## Griffin Loop Beginner
+
+Gold requires 30 seconds or less. Six timed legs connect stations 01, 02, 04, 05 and 07 to the finish at 08. At 04 the macro checks two minimap frames before choosing a path to 05. The log shows the short path. If the view freezes or the position stays unclear, the macro stops at the next check.
+
+The original run earned gold in the game. The public version uses your own reference images and a different start and finish procedure. It has only been tested offline.
+
+Follow the [Loop guide](loop.en.md) to prepare your images. Read the medal and **TIME** on the results screen.
 
 ## Other recordings
 

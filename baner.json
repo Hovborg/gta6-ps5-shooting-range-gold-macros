@@ -268,5 +268,18 @@
     "kildemappe": "Griffin-3-Point",
     "billede_sha256": "43bf96bf88bf24535b5885705ef22989a43077d22e7ee29d4e6e6dffc9c49cbd",
     "note": "Fuld Focus ved start. Station 03 bruger R3-visning og Focus. Spillets ur viser 28,339 s efter station 03 og 30,488 s i mål."
+  },
+  "Griffin-Loop-Beginner": {
+    "resultat": 29595,
+    "enhed": "ms",
+    "guld": 30000,
+    "kode": "arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py",
+    "log": [
+      "arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json"
+    ],
+    "kildemappe": "Griffin-Loop/Guld",
+    "kilderunde": "Beginner-29-595",
+    "billede_sha256": "244e400b8edcf854846f4d3c7cb5e59f6f8a1113b72bc84490766f221a94d53f",
+    "note": "Fem poster i ét forsøg. Efter post 04 valgte styringen den korte vej. Start med Restart Challenge markeret. Aflæs TIME i spillet."
   }
 }

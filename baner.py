@@ -62,6 +62,10 @@ def check_row(name, row):
         require(row["resultat"] >= row["guld"], f"Under guld • {name}")
         if row["enhed"] == "point":
             require(any(e[1] == row["resultat"] for e in events), f"Point mangler • {name}")
+    if name == "Griffin-Loop-Beginner":
+        from motor.loop_data import check_run
+        path = archived(name, row["log"][0], ".json")
+        check_run(json.loads(path.read_bytes()), path.parent, row["resultat"])
     return len(events)
 
 
@@ -95,7 +99,11 @@ def checksums():
 def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
-    for paths in references.values():
+    for name, paths in references.items():
+        if name == "Griffin-Loop-Beginner":
+            require(paths and all(re.fullmatch(r"griffin/loop/[a-z0-9-]+\.(?:png|jpg)", p)
+                                  for p in paths), "Ugyldig Loop-reference")
+            continue
         require(paths and all(re.fullmatch(r"(?:timing_live|ranch|fruitclock)/(?:[\w-]+/)?[\w-]+\.(?:png|jpg|npz)", p)
                               for p in paths), "Ugyldig referencesti")
     actual = checksums()
@@ -116,7 +124,8 @@ def new_rounds(source):
     known = {Path(row.get("kildemappe", name)) /
              row.get("kilderunde", (ROOT / log).relative_to(ARCHIVE).parts[1])
              for name, row in INDEX.items() for log in row["log"]}
-    folders = [*source.glob("*/Guldrunde-*"), *source.glob("Alien/*/*-guld-*")]
+    folders = [*source.glob("*/Guldrunde-*"), *source.glob("Alien/*/*-guld-*"),
+               *source.glob("Griffin-*/Guld/*"), *source.glob("Griffin-*/*/Guld/*")]
     for folder in sorted(folders):
         if folder.is_dir() and folder.relative_to(source) not in known:
             print("Kontrollér", folder.relative_to(source).as_posix())

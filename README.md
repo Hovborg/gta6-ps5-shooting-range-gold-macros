@@ -65,20 +65,19 @@ Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planne
 | 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
 | 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
 | 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
+| Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
 
-**Beginner** · The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
+**3-Point Beginner** · The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
 
-**Intermediate** · Save Focus for station 03. Use the finish time on the results screen.
+**3-Point Intermediate** · Save Focus for station 03. Use the finish time on the results screen.
 
-**Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
+**3-Point Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
 
-## Methods under test
+**Loop Beginner** · Highlight **Restart Challenge**. The macro checks the minimap before leaving each station. At 04 it uses two readings to choose the path to 05. [Set up the reference images](docs/loop.en.md) and check **TIME** at the finish. The public version has only been tested offline.
 
-**Griffin Loop Beginner** follows a fixed route between stations. Before leaving each station, the macro compares two minimap frames. It uses the north icon to check camera direction and the pink marker to check position. A marker pinned to the edge gives no distance, so the macro needs another reference. It checks again after each correction and stops if it cannot confirm both readings.
+## Under test
 
-**Saloon Advanced** keeps the stick movements fixed. It reads the score and **Bullseyes** counter to decide whether to repeat a button press once or move on.
-
-Neither macro is available in [AI.json](AI.json) yet.
+**Saloon Advanced** keeps the stick movements fixed. It reads the score and **Bullseyes** counter to decide whether to repeat a button press once or move on. It is not yet listed in [AI.json](AI.json).
 
 ## Try a macro without a PS5
 

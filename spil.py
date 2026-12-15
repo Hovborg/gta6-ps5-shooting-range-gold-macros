@@ -26,7 +26,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("bane", choices=list(INDEX))
     parser.add_argument("--data", type=Path, default=ROOT / "lokalt" / "work",
-                        help="Lokal datamappe med timing_live, ranch og fruitclock")
+                        help="Lokal datamappe med timing_live, ranch, fruitclock og griffin")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--filer", action="store_true", help="Vis kendte referencefiler uden forbindelse")
     mode.add_argument("--billede", type=Path, help="Prøv åbningen på ét billede uden controller")
@@ -49,6 +49,9 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
+    if args.bane == "Griffin-Loop-Beginner":
+        from motor.loop_player import play
+        return play(ROOT / row["kode"], args.billede, args.live)
     if args.bane.startswith("Alien-"):
         from alien import Screens
         screens = Screens(args.data, args.bane.split("-")[1])

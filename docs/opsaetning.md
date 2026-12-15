@@ -49,6 +49,20 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `timing_live/` | Menuer, pointpaneler, figurer og banebilleder. Brug stierne fra `--filer`. |
 | `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
+| `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner. |
+
+### Griffin Loop Beginner
+
+Vælg **Griffin Loop Beginner** som Lucia i blåt. Sæt spilsproget til engelsk, og brug et ubeskåret billede i 720p. Kontrollér sværhedsgraden, og sæt banen på pause med **Restart Challenge** markeret.
+
+Brug [Loop-vejledningen](loop.da.md) til at gemme dine egne referencebilleder i `lokalt/work/griffin/loop/`. Vis de forventede filer fra projektmappen, og test et billede af menuen med genstart markeret, gemt som `lokalt/loop-pause.png`.
+
+```powershell
+python spil.py Griffin-Loop-Beginner --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Beginner --billede .\lokalt\loop-pause.png
+```
+
+Det forventede første tryk er **Cross**. Billedtesten sender ingen input. Ved liveafspilning skal **Restart Challenge** stadig være markeret. Kør én runde, og aflæs medaljen og **TIME** på resultatskærmen efter mål. Du vælger selv en eventuel genstart.
 
 ### Griffin 3-Point
 

@@ -28,6 +28,7 @@
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
 | [Griffin-3-Point-Advanced](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | [run.json](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
+| [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 
 ## Cops & Robbers
 
@@ -80,6 +81,14 @@ Vælg [Beginner, Intermediate eller Advanced](opsaetning.md#griffin-3-point) med
 **Advanced** · Makroen venter på fuld Focus ved startmarkeringen. Ved station 03 skifter den om nødvendigt til R3-visningen og bruger Focus. Behold [griffin_points.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/griffin_points.py) og [focus_meter.py](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/focus_meter.py) sammen med `advanced.py`.
 
 Billedhændelser viser pc-tid i millisekunder, billedets CRC32 og om spillets statuspanel var synligt. Pc-tiden kan nulstilles under en runde. Brug sluttiden på spillets resultatskærm.
+
+## Griffin Loop Beginner
+
+Guld kræver højst 30 sekunder. Seks tidsstyrede stræk forbinder post 01, 02, 04, 05 og 07 med mål ved 08. Ved 04 tjekker makroen to billeder af minikortet, før den vælger vejen til 05. Loggen viser den korte vej. Hvis billedet fryser, eller positionen forbliver uklar, stopper makroen ved næste kontrol.
+
+Den oprindelige runde gav guld i spillet. Den offentlige version bruger dine egne referencebilleder og har en anden start og afslutning. Den er kun testet offline.
+
+Følg [Loop-vejledningen](loop.da.md) for at klargøre billederne. Aflæs medaljen og **TIME** på resultatskærmen.
 
 ## Andre optagelser
 

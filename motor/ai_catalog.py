@@ -41,6 +41,9 @@ def challenge(name):
                             "Read the finish time on the results screen.")
     logs = [json.loads((baner.ROOT / path).read_bytes()) for path in row["log"]]
     entry["runs"] = [log["events"] for log in logs]
+    if name == "Griffin-Loop-Beginner":
+        from motor.loop_data import details
+        entry.update(details(logs[0], (baner.ROOT / row["log"][0]).parent))
     if name == "Griffin-3-Point-Advanced":
         entry["caution"] = ("Start with full Focus. Station 03 uses the R3 view and Focus. "
                             "Stick settings affect movement. Read the finish time on the results screen.")
@@ -122,6 +125,7 @@ def export():
             "Inputs follow log order. Griffin 3-Point Advanced starts at first movement. Hunting Master includes menu input. Subtract start_ms[i] from inputs[i] timestamps to measure time since restart. The before and resumed events use the original host clock.",
             "Saloon Intermediate inputs include the menu. Here start_ms[i] marks the first clock check, about 2950 ms after releasing Cross. The pt rows record score checks, including attempts with no change in score.",
             "Saloon Master inputs start at the pause overlay on a result. Here start_ms[i] marks zero points and 60000 ms on the clock before L2. Both h and pt rows end with the penalty count.",
+            "Loop uses PC milliseconds from Cross. A leg contains scheduled movement relative to its own start. Nested camera and step durations are in seconds. Use the board time for gold.",
             "Alien frame_ms and scheduled_ms start at the first menu input. Each timing_ms row gives the corresponding PC dispatch time and call duration. The final input releases L2.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
@@ -135,7 +139,7 @@ def export():
             "For missing files see python ai.py data ID. Use recorded inputs for analysis only. Run the macro against the current screen.",
             "Only with the player's permission in Story Mode, use python ai.py screen --live CLIENT. Inspect the returned local image.",
             "Use python ai.py menu KEY --seen TOKEN --live CLIENT for one visible menu choice. Inspect each new screen.",
-            "Check range and difficulty. Highlight Map for Alien or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once.",
+            "Check range and difficulty. Highlight Map for Alien, Restart Challenge for Griffin Loop, or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once.",
             "Inspect the new screen. Check for a pause overlay. Read the medal on the current results screen.",
             "Read the current result. Use python ai.py record ID MEDAL VALUE --seen TOKEN with points or integer milliseconds.",
             "Refresh the plan. Continue with the next unresolved challenge. Stop on unknown screens, STOP or a player interruption."

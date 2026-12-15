@@ -22,6 +22,10 @@ Kør kommandoerne fra projektmappen. Erstat `Zombie-Beginner` med et af banenavn
 - `data` viser filnavne og målinger fra de gemte runder. Stierne i `missing` starter i `lokalt/work`. Følg [kalibreringen](opsaetning.md#kalibrering), hvis du mangler billeder.
 - `probe` afprøver dit eget billede af pausemenuen på 1280 × 720. Den stopper før første knaptryk. Kontrollér, at den foreslåede knap passer til billedet.
 
+Brug `python spil.py Griffin-Loop-Beginner --filer` til at vise de nødvendige billeder og `python spil.py Griffin-Loop-Beginner --billede lokalt/loop-pause.png` til at teste pausebilledet offline. Kontrollér, at det foreslåede første tryk er **Cross**.
+
+`python ai.py data Griffin-Loop-Beginner` viser aflæsninger i `runs`, controllerinput i `inputs` og de seks løbestræk på tid i `legs`. Brug kun loggen til analyse. Under runden skal makroen kontrollere det aktuelle spilbillede og vælge ruten fra 04 til 05 ud fra minikortet.
+
 I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra hændelsestyper. Hver `step` viser tiden ved stationen, afvigelser i pixels, antallet af markører og om afvigelserne er inden for grænsen. Hver `grid` viser markørernes placering ved station 03. Feltet `inputs` samler knaptryk og stickbevægelser pr. log med millisekunder fra første bevægelse. Brug inputloggen til analyse, og lad makroen styre efter spilbilledet.
 
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
@@ -56,6 +60,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 | Find næste bane | `plan` |
 
 **[Griffin 3-Point](baner.md#griffin-3-point)** slutter ved den lyserøde målmarkering. Ved pause midt på banen skal du kontrollere skærmen, før du fortsætter. Registrér tiden fra spillets resultatskærm. Pc-tiden nulstilles i Beginner-loggene. Focus gør spillets ur langsommere på Intermediate og Advanced. På Advanced skal du vente på fuld Focus ved startmarkeringen.
+
+**[Griffin Loop Beginner](loop.da.md)** · Kontrollér, at du spiller som Lucia i blåt på **Beginner**, og at **Restart Challenge** er markeret. Start ét forsøg med `run Griffin-Loop-Beginner`. Hent et nyt billede efter mål, aflæs medaljen og **TIME** på resultatskærmen, og registrér tiden i millisekunder. Guld kræver 30 sekunder eller mindre. Spilleren eller agenten står for aflæsning og eventuel genstart. Hvis makroen stopper før mål, så se et nyt billede før næste input.
 
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 

@@ -49,6 +49,20 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `timing_live/` | Menus, score panels, targets and range scenes. Follow the paths listed by `--filer`. |
 | `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
+| `griffin/loop/` | Local reference frames for Griffin Loop Beginner. |
+
+### Griffin Loop Beginner
+
+Select **Griffin Loop Beginner** as Lucia in blue. Set the game language to English and use an uncropped 720p feed. Verify the difficulty, then pause in the challenge with **Restart Challenge** highlighted.
+
+Use the [Loop guide](loop.en.md) to capture your own reference images in `lokalt/work/griffin/loop/`. From the project folder, list the expected files and test an image of the highlighted menu saved as `lokalt/loop-pause.png`.
+
+```powershell
+python spil.py Griffin-Loop-Beginner --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Beginner --billede .\lokalt\loop-pause.png
+```
+
+The expected first button is **Cross**. The image test sends no input. For live playback, keep **Restart Challenge** highlighted and play one round. Read the medal and **TIME** from the results screen after the finish. The macro leaves the next restart to you.
 
 ### Griffin 3-Point
 

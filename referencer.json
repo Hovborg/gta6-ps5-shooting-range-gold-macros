@@ -2116,5 +2116,18 @@
     "timing_live/naarHunting/065518_GStart.png",
     "timing_live/naarHunting/073309_GARestart.png",
     "timing_live/zaPauseEnd1.png"
+  ],
+  "Griffin-Loop-Beginner": [
+    "griffin/loop/01.jpg",
+    "griffin/loop/01b.jpg",
+    "griffin/loop/02.jpg",
+    "griffin/loop/04.jpg",
+    "griffin/loop/05.jpg",
+    "griffin/loop/07.jpg",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg",
+    "griffin/loop/restart.png",
+    "griffin/loop/start.jpg"
   ]
 }

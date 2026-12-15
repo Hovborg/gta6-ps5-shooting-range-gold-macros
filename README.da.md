@@ -65,20 +65,19 @@ Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planla
 | 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
 | 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
 | 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
+| Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
 
-**Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
+**3-Point Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
 
-**Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
+**3-Point Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
 
-**Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
+**3-Point Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
 
-## Metoder under afprøvning
+**Loop Beginner** · Markér **Restart Challenge**. Makroen tjekker minikortet før afgang fra hver post. Ved 04 vælger den vejen til 05 ud fra to aflæsninger. [Klargør referencebillederne](docs/loop.da.md), og aflæs **TIME** i mål. Den offentlige version er kun testet offline.
 
-**Griffin Loop Beginner** følger en fast rute mellem posterne. Før hver afgang sammenligner makroen to billeder af minikortet. Den bruger nordmærket til at tjekke kameraretningen og den lyserøde markering til at tjekke positionen. Sidder markeringen i kanten, kan afstanden kun måles med et ekstra holdepunkt. Makroen tjekker igen efter hver rettelse og stopper, hvis den ikke kan bekræfte begge dele.
+## Under afprøvning
 
-**Saloon Advanced** bruger faste bevægelser med styrepinden. Makroen aflæser point og **Bullseyes** for at afgøre, om den skal gentage et knaptryk én gang eller gå videre.
-
-Ingen af de to makroer er med i [AI.json](AI.json) endnu.
+**Saloon Advanced** bruger faste bevægelser med styrepinden. Makroen aflæser point og **Bullseyes** for at afgøre, om den skal gentage et knaptryk én gang eller gå videre. Den er endnu ikke med i [AI.json](AI.json).
 
 ## Prøv en makro uden PS5
 
