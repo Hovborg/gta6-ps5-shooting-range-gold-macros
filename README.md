@@ -43,7 +43,20 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
 
-**[Alien](docs/setup.en.md#alien)** · Pause the active challenge with **Map** highlighted. The macro uses fixed timings. Camera and stick settings can change the result. Advanced pauses twice. Master pauses once for about 129 seconds. Both resume automatically. The combined sequences have only been tested offline.
+### How the Alien macros work
+
+Play as Lucia and [pause the challenge with **Map** highlighted](docs/setup.en.md#alien). Python sends each button press and stick movement at a fixed time in milliseconds from the first menu input. It checks the screen at startup and around pauses. If a target disappears early, the macro stays on schedule.
+
+**Advanced** pauses twice. **Master** pauses once for about 129 seconds. Leave **Map** selected. Both resume automatically. The combined sequences have only been tested offline.
+
+To tune a macro, keep the same camera and stick settings.
+
+1. Restart from **Map** and test two or three targets at a time.
+2. After each attempt, compare screenshots of the score and **Bullseyes** counter with the input log.
+3. Keep the inputs that worked. At the first miss, change one thing, such as how long you hold the stick.
+4. Replay from the start before adding the next group. Once the full sequence is ready, check whether it earns gold three times in a row.
+
+Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planned inputs (`inputs`) with the PC send times (`timing_ms`) and the recorded scores (`runs`).
 
 ## Griffin macros
 
@@ -79,7 +92,8 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | Program | Role |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
-| Python 3.14, OpenCV and NumPy | Run the macros, check the selected level in Saloon and Alien, check the pause menus in Alien Advanced and Master and read scores, timers, station markers and the Focus meter. Saloon Master reads Bullseyes and Penalties separately. Hunting Master searches reference images in parallel. |
-| OpenAI Codex | Used for development and testing. Playback requires no AI account. |
+| Python 3.14 | Runs the macros and schedules controller input. |
+| OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
+| OpenAI Codex | Helped tune the macros by comparing screenshots with input logs between attempts. Playback requires no AI account. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)

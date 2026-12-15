@@ -43,7 +43,20 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
 
-**[Alien](docs/opsaetning.md#alien)** · Sæt den aktive udfordring på pause med **Map** markeret. Makroen bruger faste tider. Kamera- og stickindstillinger kan påvirke resultatet. Advanced holder to pauser. Master holder én på ca. 129 sekunder. Begge fortsætter automatisk. De samlede sekvenser er kun testet offline.
+### Sådan virker Alien-makroerne
+
+Spil som Lucia, og [sæt banen på pause med **Map** markeret](docs/opsaetning.md#alien). Hvert knaptryk og hver bevægelse af styrepinden har et fast tidspunkt i millisekunder fra første tryk i menuen. Python tjekker skærmen ved start og omkring pauser. Forsvinder en skive tidligt, fortsætter makroen med de planlagte tryk.
+
+**Advanced** holder to pauser. **Master** holder én på ca. 129 sekunder. Lad **Map** være markeret. Begge fortsætter automatisk. De samlede sekvenser er kun testet offline.
+
+Brug de samme kamera- og stickindstillinger, når du tilpasser en makro.
+
+1. Genstart fra **Map**, og test to eller tre skiver ad gangen.
+2. Sammenlign efter hvert forsøg skærmbilleder af point og **Bullseyes** med loggen over tryk og bevægelser.
+3. Behold de tryk og bevægelser, der virkede. Ret én ting ved første fejl, f.eks. hvor længe du holder styrepinden.
+4. Prøv igen fra start, før du tilføjer de næste skiver. Når hele banen er klar, så tjek, om samme makro giver guld tre gange i træk.
+
+Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planlagte tryk og bevægelser (`inputs`) med tidspunkterne, hvor pc’en sendte dem (`timing_ms`), og pointene ved hver aflæsning (`runs`).
 
 ## Makroer til Griffin
 
@@ -79,7 +92,8 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | Program | Funktion |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python 3.14, OpenCV og NumPy | Kører makroerne, kontrollerer det valgte niveau i Saloon og Alien, tjekker pausemenuerne på Alien Advanced og Master og aflæser point, tid, stationsmarkeringer og Focus-måleren. Saloon Master aflæser Bullseyes og Penalties særskilt. Hunting Master søger parallelt i referencebillederne. |
-| OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
+| Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
+| OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
+| OpenAI Codex | Hjalp med at tilpasse makroerne ved at sammenligne skærmbilleder og logge mellem forsøgene. Afspilning kræver ingen AI-konto. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)
