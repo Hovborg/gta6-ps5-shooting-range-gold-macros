@@ -66,6 +66,7 @@ Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planne
 | 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
 | 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
 | Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
+| Loop | [Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s |
 
 **3-Point Beginner** · The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
 
@@ -74,6 +75,8 @@ Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planne
 **3-Point Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
 
 **Loop Beginner** · Highlight **Restart Challenge**. The macro checks the minimap before leaving each station. At 04 it uses two readings to choose the path to 05. [Set up the reference images](docs/loop.en.md) and check **TIME** at the finish. The public version has only been tested offline.
+
+**Loop Intermediate** · Play as Lucia in blue and highlight **Restart Challenge**. The macro tracks the wheel at 01 and checks the minimap before each leg. [Set up the reference images](docs/loop.en.md#griffin-loop-intermediate). The public version has only been tested offline.
 
 ## Under test
 

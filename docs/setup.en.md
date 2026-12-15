@@ -49,7 +49,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `timing_live/` | Menus, score panels, targets and range scenes. Follow the paths listed by `--filer`. |
 | `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
-| `griffin/loop/` | Local reference frames for Griffin Loop Beginner. |
+| `griffin/loop/` | Local reference frames for Griffin Loop Beginner and Intermediate. |
 
 ### Griffin Loop Beginner
 
@@ -63,6 +63,17 @@ python spil.py Griffin-Loop-Beginner --filer
 ```
 
 The expected first button is **Cross**. The image test sends no input. For live playback, keep **Restart Challenge** highlighted and play one round. Read the medal and **TIME** from the results screen after the finish. The macro leaves the next restart to you.
+
+### Griffin Loop Intermediate
+
+Select **Griffin → Loop → Intermediate** in Story Mode as Lucia in blue. Set the game language to English and use an uncropped 1280 × 720 feed. Pause in the challenge and highlight **Restart Challenge**. Follow the [Intermediate guide](loop.en.md#griffin-loop-intermediate) to capture the reference images. Save a frame of the highlighted menu as `lokalt/loop-intermediate-pause.png` and check it offline.
+
+```powershell
+python spil.py Griffin-Loop-Intermediate --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Intermediate --billede .\lokalt\loop-intermediate-pause.png
+```
+
+The expected first button is **Cross**. Keep **Restart Challenge** highlighted when launching one live attempt. Read the medal and **TIME** after the macro stops at the finish.
 
 ### Griffin 3-Point
 

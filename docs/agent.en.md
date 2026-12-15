@@ -26,6 +26,8 @@ For Griffin Loop Beginner, use `python spil.py Griffin-Loop-Beginner --filer` to
 
 `python ai.py data Griffin-Loop-Beginner` includes `runs` for observations, `inputs` for controller actions and `legs` for the six timed legs. Use the log only for analysis. During a round, let the macro check the current screen and choose the route from 04 to 05 from the minimap.
 
+For `Griffin-Loop-Intermediate`, list the references with `python spil.py Griffin-Loop-Intermediate --filer` and test the highlighted pause menu with `python spil.py Griffin-Loop-Intermediate --billede lokalt/loop-intermediate-pause.png`. Expect **Cross**. `python ai.py data Griffin-Loop-Intermediate` shows `runs`, `inputs` and the seven timed `legs`, with the same units as Beginner. Use the archive to compare attempts and let the macro respond to the live screen during playback.
+
 In `AI.json` and `python ai.py data Griffin-3-Point-Advanced`, the `runs` list includes two extra events. Each `step` gives the time at the station, pixel offsets, marker count and whether the offsets are within tolerance. Each `grid` gives marker positions at station 03. The `inputs` list groups button and stick changes by log, in milliseconds from the first movement. Use it for analysis. Let the macro respond to the current screen during play.
 
 For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
@@ -62,6 +64,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 **[Griffin 3-Point](ranges.en.md#griffin-3-point)** ends at the pink finish marker. If the run pauses mid-course, inspect the screen before continuing. Record the time from the game's results screen. The PC timer resets in the Beginner logs. Focus slows the game clock on Intermediate and Advanced. On Advanced, wait for full Focus at the start marker.
 
 **[Griffin Loop Beginner](loop.en.md)** · Check that you're playing as Lucia in blue in **Beginner** with **Restart Challenge** highlighted. Start one attempt with `run Griffin-Loop-Beginner`. Get a fresh image after the finish, read the medal and **TIME** from the results screen and record the time in milliseconds. Gold requires 30 seconds or less. The macro leaves result reading and any restart to the player or agent. If it stops early, inspect a fresh screen before any further input.
+
+**[Griffin Loop Intermediate](loop.en.md#griffin-loop-intermediate)** · Verify Lucia in blue, the **Intermediate** difficulty and **Restart Challenge** highlighted before `run Griffin-Loop-Intermediate`. After the macro stops, inspect a fresh results image and record the medal and **TIME** in milliseconds. **BEST TIME** can belong to a different attempt. Gold requires 40 seconds or less. If the macro stops early, inspect the screen before any further input.
 
 **Hunting Master** requires [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) with **Restart Challenge** highlighted in the challenge pause menu. If the pause menu covers the results, close it and read the current medal before recording it.
 

@@ -62,10 +62,15 @@ def check_row(name, row):
         require(row["resultat"] >= row["guld"], f"Under guld • {name}")
         if row["enhed"] == "point":
             require(any(e[1] == row["resultat"] for e in events), f"Point mangler • {name}")
-    if name == "Griffin-Loop-Beginner":
+    if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate"):
         from motor.loop_data import check_run
         path = archived(name, row["log"][0], ".json")
-        check_run(json.loads(path.read_bytes()), path.parent, row["resultat"])
+        log = json.loads(path.read_bytes())
+        if name == "Griffin-Loop-Intermediate":
+            from motor.loop_intermediate import verify
+            verify(log, path.parent, row)
+        else:
+            check_run(log, path.parent, row["resultat"])
     return len(events)
 
 
@@ -100,7 +105,7 @@ def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
     for name, paths in references.items():
-        if name == "Griffin-Loop-Beginner":
+        if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate"):
             require(paths and all(re.fullmatch(r"griffin/loop/[a-z0-9-]+\.(?:png|jpg)", p)
                                   for p in paths), "Ugyldig Loop-reference")
             continue

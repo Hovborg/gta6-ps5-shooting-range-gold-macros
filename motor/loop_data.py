@@ -11,8 +11,8 @@ ACTIONS = {
 }
 
 
-def movement(folder, name):
-    if name not in TAPES:
+def movement(folder, name, tapes=TAPES):
+    if name not in tapes:
         raise ValueError("Unexpected Loop segment")
     seq = json.loads((folder / "legs" / name).read_bytes())
     for item in seq:

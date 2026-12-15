@@ -1,10 +1,14 @@
-# Griffin Loop Beginner
+# Griffin Loop
 
 [English](loop.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md)
 
+[Beginner](#griffin-loop-beginner) · [Intermediate](#griffin-loop-intermediate)
+
+## Griffin Loop Beginner
+
 Vælg **Griffin → Loop → Beginner** i Story Mode. Spil som Lucia i blåt med engelsk skærmtekst i 1280 × 720. Guld kræver **højst 30 sekunder**. Aflæs **TIME** for det aktuelle forsøg. **BEST TIME** kan stamme fra en tidligere runde.
 
-## Gem de 11 referencebilleder
+### Gem de 11 referencebilleder
 
 Gem hele billeder fra dit eget spil i `lokalt/work/griffin/loop/`. Bevar kameraafstand, indstillinger for styrepindene og størrelsen på skærmteksten. Koordinaterne er i pixels fra øverste venstre hjørne. Brug dem til at finde de rigtige billeder i din optagelse. Gem hele billedet uden at beskære eller skalere det.
 
@@ -21,7 +25,7 @@ Gem hele billeder fra dit eget spil i `lokalt/work/griffin/loop/`. Bevar kameraa
 | `05.jpg` | Øverste røde felt ved (886, 300). |
 | `07.jpg` | Øverste røde felt ved (789, 291). |
 
-## Kontrollér starten
+### Kontrollér starten
 
 Gem et andet billede af **Restart Challenge** som `lokalt/loop-pause.png`. Kør fra projektmappen
 
@@ -33,7 +37,7 @@ python ai.py data Griffin-Loop-Beginner
 
 Den første kommando skal vise nul manglende filer. Den anden skal foreslå **Cross** uden at sende input. Ved fejl skal du kontrollere det valgte menupunkt, startbilledet og de to kompasbilleder. En godkendt menuprøve bekræfter kun starten.
 
-## Kør ét forsøg
+### Kør ét forsøg
 
 Brug [startprogrammet](opsaetning.md) eller [agenten](agent.da.md) med `Griffin-Loop-Beginner`. Lad **Restart Challenge** være markeret. Makroen tjekker to nye menubilleder, trykker én gang på Cross og kontrollerer startpositionen. Efter sidste stræk stopper den med at sende input. Hvis den stopper undervejs, skal du se på skærmen før genstart. **F9** eller en `STOP`-fil i projektmappen afbryder afspilningen.
 
@@ -44,3 +48,42 @@ Brug [startprogrammet](opsaetning.md) eller [agenten](agent.da.md) med `Griffin-
 `source_sha256` identificerer styringskoden fra selve runden. [SHA256SUMS](../SHA256SUMS) dækker de offentlige filer.
 
 Den oprindelige runde gav guld. Den offentlige version starter fra det markerede menupunkt og lader resultatet stå på skærmen. Den er kun testet offline. [Ekstra billedkontroller](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/syn.py) dækker usædvanlige kameravinkler og blokeret udsyn. Mangler et valgfrit billede, springer makroen den sammenligning over og kan stoppe tidligere.
+
+## Griffin Loop Intermediate
+
+Vælg **Griffin → Loop → Intermediate** i Story Mode. Spil som Lucia i blåt med engelsk skærmtekst i 1280 × 720. Guld kræver **højst 40 sekunder**.
+
+### Tag referencebilleder til Intermediate
+
+Gem ubeskårne billeder i `lokalt/work/griffin/loop/`, og behold samme kameraafstand, stickindstillinger og størrelse på skærmteksten. Genbrug de ni fælles Beginner-billeder, og behold `restart.png` og `start.jpg` til Beginner. Tilføj de fjorten nødvendige billeder nedenfor, så du har 23 i alt. Koordinaterne måles fra øverste venstre hjørne af hele billedet.
+
+| Fil | Hvad billedet skal vise |
+|---|---|
+| `intermediate-restart.png` | Pause i **LOOP – INTERMEDIATE** med **Restart Challenge** markeret. |
+| `intermediate-start.jpg` | Start i dagslys med Lucia i blåt, den lyserøde prik ved (159, 640) og minikortets **N** ved (61, 547). |
+| `intermediate-retry.jpg` | Startbilledet efter en genstart med **N** ved (35, 547). |
+| `intermediate-field.jpg` | Feltet ved post 01 i området x 576–638 og y 184–262. |
+| `intermediate-board.jpg` | Feltet ved post 02 i området x 700–756 og y 271–349. |
+| `intermediate-side.jpg` | Den synlige venstre del af det delvist skjulte felt ved post 07 i området x 594–632 og y 318–393. |
+| `intermediate-0.jpg` til `intermediate-7.jpg` | Ved post 01 bruges ét billede for hvert **Bullseyes**-tal fra 0 til 7. Tallet står ved x 1238–1247 og y 568–584. |
+| `intermediate-night.jpg` | Valgfrit startbillede om natten. |
+
+### Kontrollér og kør Intermediate
+
+Gem et billede af pausemenuen med **Restart Challenge** markeret som `lokalt/loop-intermediate-pause.png`. Kør kommandoerne fra projektmappen.
+
+```powershell
+python spil.py Griffin-Loop-Intermediate --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Intermediate --billede .\lokalt\loop-intermediate-pause.png
+python ai.py data Griffin-Loop-Intermediate
+```
+
+Billedtesten skal foreslå **Cross** uden at sende input. Lad **Restart Challenge** være markeret, og brug [startprogrammet](opsaetning.md#kør-én-runde-på-ps5) eller [agenten](agent.da.md#spil-ét-trin-ad-gangen) med `Griffin-Loop-Intermediate` til ét forsøg på PS5. Makroen tjekker to nye menubilleder før Cross og kontrollerer startpositionen. Den kan vente ved start, mens Focus lader op.
+
+Makroen stopper med at sende input efter mål. Pause og genstart sker manuelt. Afbryd med **F9** eller en `STOP`-fil i projektmappen. Hvis makroen stopper før mål, skal du se på skærmen igen før næste input.
+
+Ved 01 aflæser [styringen af hjulet](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/hjul.py) Bullseyes-tælleren, før den aktiverer Focus. [Rutestyringen](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/poster.py) kontrollerer minikortet før afgang fra hver post. Den gemte runde brugte `dyb4` fra 03 og `midt-bue` fra 04. De ekstra skridt ved 05 og 07 står i `inputs`. De to `frame_pose`-målinger ved hver af posterne 03 og 05 er aflæst offline på gemte billeder.
+
+De syv stræk fulgte **01 → 02 → 03 → 04 → 05 → 07 → mål**. [Bevægelsesfilerne](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/legs) bruger sekunder. [AI.json](../AI.json) viser aflæsninger fra [loggen](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) i `runs` og knaptryk og bevægelser med styrepindene i `inputs`. Tiderne for hændelser og input samt hvert stræks `start_ms` måles i millisekunder fra første stræk. Hvert `offset_ms` måles fra starten af det enkelte stræk. Brug loggen til at sammenligne forsøg, og lad makroen styre efter spilbilledet under afspilning.
+
+Aflæs medaljen og **TIME** efter mål. **BEST TIME** kan stamme fra et tidligere forsøg. Afspilning af den offentlige version på PS5 fra den markerede menu er endnu ikke verificeret.

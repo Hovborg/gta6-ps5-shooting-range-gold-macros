@@ -29,6 +29,7 @@
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
 | [Griffin-3-Point-Advanced](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | [run.json](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
 | [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
+| [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
 
 ## Cops & Robbers
 
@@ -89,6 +90,10 @@ Guld kræver højst 30 sekunder. Seks tidsstyrede stræk forbinder post 01, 02, 
 Den oprindelige runde gav guld i spillet. Den offentlige version bruger dine egne referencebilleder og har en anden start og afslutning. Den er kun testet offline.
 
 Følg [Loop-vejledningen](loop.da.md) for at klargøre billederne. Aflæs medaljen og **TIME** på resultatskærmen.
+
+## Griffin Loop Intermediate
+
+Guld kræver højst 40 sekunder. Den gemte guldrunde brugte syv tidsstyrede stræk gennem post 01, 02, 03, 04, 05 og 07 til mål ved 08. Start som Lucia i blåt med **Restart Challenge** markeret. Makroen kører ét forsøg og stopper med at sende input efter mål. Aflæs medaljen og **TIME** for det aktuelle forsøg. [Opsætning og rute til Intermediate](loop.da.md#griffin-loop-intermediate)
 
 ## Andre optagelser
 

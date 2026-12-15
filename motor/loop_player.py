@@ -34,7 +34,8 @@ def play(script, picture, client):
         if picture is not None:
             still = local.Still(picture)
             if not refs.menu(capture(still).bgr):
-                raise ValueError("Vælg Restart Challenge på Loop Beginner.")
+                level = script.parents[2].name.split("-")[-1]
+                raise ValueError(f"Vælg Restart Challenge på Loop {level}.")
             return still.tap("cross", .083)
         with exclusive(local.ROOT / "lokalt" / "loop"), local.viewer() as pad:
             # The Loop adapter serializes frame and movement calls on this one

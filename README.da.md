@@ -66,6 +66,7 @@ Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planla
 | 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
 | 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
 | Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
+| Loop | [Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s |
 
 **3-Point Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
 
@@ -74,6 +75,8 @@ Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planla
 **3-Point Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
 
 **Loop Beginner** · Markér **Restart Challenge**. Makroen tjekker minikortet før afgang fra hver post. Ved 04 vælger den vejen til 05 ud fra to aflæsninger. [Klargør referencebillederne](docs/loop.da.md), og aflæs **TIME** i mål. Den offentlige version er kun testet offline.
+
+**Loop Intermediate** · Spil som Lucia i blåt, og markér **Restart Challenge**. Makroen følger hjulet ved 01 og kontrollerer minikortet før hvert løbestræk. [Klargør referencebillederne](docs/loop.da.md#griffin-loop-intermediate). Den offentlige version er kun testet offline.
 
 ## Under afprøvning
 

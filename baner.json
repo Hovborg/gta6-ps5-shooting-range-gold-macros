@@ -281,5 +281,18 @@
     "kilderunde": "Beginner-29-595",
     "billede_sha256": "244e400b8edcf854846f4d3c7cb5e59f6f8a1113b72bc84490766f221a94d53f",
     "note": "Fem poster i ét forsøg. Efter post 04 valgte styringen den korte vej. Start med Restart Challenge markeret. Aflæs TIME i spillet."
+  },
+  "Griffin-Loop-Intermediate": {
+    "resultat": 37527,
+    "enhed": "ms",
+    "guld": 40000,
+    "kode": "arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py",
+    "log": [
+      "arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json"
+    ],
+    "kildemappe": "Griffin-Loop/Intermediate/Guld",
+    "kilderunde": "Intermediate-37527-20261215-235838-598763",
+    "billede_sha256": "bdf865db3482dba66dfc056ecd833f1dadc5f4438e69f761b491b2781a955f3c",
+    "note": "Seks poster i ét forsøg. Ved 03 valgte makroen dyb4 og ved 04 midt-bue. Aflæs TIME og medaljen for det aktuelle forsøg."
   }
 }

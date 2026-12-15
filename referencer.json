@@ -2129,5 +2129,30 @@
     "griffin/loop/north.jpg",
     "griffin/loop/restart.png",
     "griffin/loop/start.jpg"
+  ],
+  "Griffin-Loop-Intermediate": [
+    "griffin/loop/01.jpg",
+    "griffin/loop/01b.jpg",
+    "griffin/loop/02.jpg",
+    "griffin/loop/04.jpg",
+    "griffin/loop/05.jpg",
+    "griffin/loop/07.jpg",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/intermediate-0.jpg",
+    "griffin/loop/intermediate-1.jpg",
+    "griffin/loop/intermediate-2.jpg",
+    "griffin/loop/intermediate-3.jpg",
+    "griffin/loop/intermediate-4.jpg",
+    "griffin/loop/intermediate-5.jpg",
+    "griffin/loop/intermediate-6.jpg",
+    "griffin/loop/intermediate-7.jpg",
+    "griffin/loop/intermediate-board.jpg",
+    "griffin/loop/intermediate-field.jpg",
+    "griffin/loop/intermediate-restart.png",
+    "griffin/loop/intermediate-retry.jpg",
+    "griffin/loop/intermediate-side.jpg",
+    "griffin/loop/intermediate-start.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

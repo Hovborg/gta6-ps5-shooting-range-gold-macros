@@ -49,7 +49,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `timing_live/` | Menuer, pointpaneler, figurer og banebilleder. Brug stierne fra `--filer`. |
 | `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
-| `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner. |
+| `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner og Intermediate. |
 
 ### Griffin Loop Beginner
 
@@ -63,6 +63,17 @@ python spil.py Griffin-Loop-Beginner --filer
 ```
 
 Det forventede første tryk er **Cross**. Billedtesten sender ingen input. Ved liveafspilning skal **Restart Challenge** stadig være markeret. Kør én runde, og aflæs medaljen og **TIME** på resultatskærmen efter mål. Du vælger selv en eventuel genstart.
+
+### Griffin Loop Intermediate
+
+Vælg **Griffin → Loop → Intermediate** i Story Mode som Lucia i blåt. Sæt spilsproget til engelsk, og brug ubeskårne billeder på 1280 × 720. Sæt banen på pause, og markér **Restart Challenge**. Følg [Intermediate-vejledningen](loop.da.md#griffin-loop-intermediate) for at tage referencebillederne. Gem et billede af menuen med genstart markeret som `lokalt/loop-intermediate-pause.png`, og afprøv det offline.
+
+```powershell
+python spil.py Griffin-Loop-Intermediate --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Intermediate --billede .\lokalt\loop-intermediate-pause.png
+```
+
+Det forventede første tryk er **Cross**. Lad **Restart Challenge** være markeret, når du starter ét forsøg på PS5. Aflæs medaljen og **TIME**, når makroen stopper efter mål.
 
 ### Griffin 3-Point
 
