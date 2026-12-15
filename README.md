@@ -72,6 +72,14 @@ Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planne
 
 **Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
 
+## Methods under test
+
+**Griffin Loop Beginner** follows a fixed route between stations. Before leaving each station, the macro compares two minimap frames. It uses the north icon to check camera direction and the pink marker to check position. A marker pinned to the edge gives no distance, so the macro needs another reference. It checks again after each correction and stops if it cannot confirm both readings.
+
+**Saloon Advanced** keeps the stick movements fixed. It reads the score and **Bullseyes** counter to decide whether to repeat a button press once or move on.
+
+Neither macro is available in [AI.json](AI.json) yet.
+
 ## Try a macro without a PS5
 
 Run these commands from the project folder with Python 3.14. The first prints the run log. The second lists the images the macro uses.

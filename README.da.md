@@ -72,6 +72,14 @@ Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planla
 
 **Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
 
+## Metoder under afprøvning
+
+**Griffin Loop Beginner** følger en fast rute mellem posterne. Før hver afgang sammenligner makroen to billeder af minikortet. Den bruger nordmærket til at tjekke kameraretningen og den lyserøde markering til at tjekke positionen. Sidder markeringen i kanten, kan afstanden kun måles med et ekstra holdepunkt. Makroen tjekker igen efter hver rettelse og stopper, hvis den ikke kan bekræfte begge dele.
+
+**Saloon Advanced** bruger faste bevægelser med styrepinden. Makroen aflæser point og **Bullseyes** for at afgøre, om den skal gentage et knaptryk én gang eller gå videre.
+
+Ingen af de to makroer er med i [AI.json](AI.json) endnu.
+
 ## Prøv en makro uden PS5
 
 Kør fra projektmappen med Python 3.14. Første kommando viser rundeloggen. Den næste viser, hvilke billedfiler banen bruger.
