@@ -12,6 +12,10 @@ def matches(region, reference):
     return min(a.std(), b.std()) > 1 and normscore(a, b) > .84
 
 
+class UnreadableClock(ValueError):
+    """A score is visible but the timer digits are ambiguous."""
+
+
 class Screens:
     def __init__(self, data, level):
         self.level = level
@@ -50,7 +54,7 @@ class Screens:
 
     @property
     def start_time(self):
-        return {"Beginner": 70000, "Intermediate": 75000, "Advanced": 120000}[self.level]
+        return {"Beginner": 70000, "Intermediate": 75000, "Advanced": 120000, "Master": 90000}[self.level]
 
     def require_countdown(self, frame):
         hud = read_hud(frame.bgr)
@@ -64,9 +68,30 @@ class Screens:
 
     def require_active(self, frame):
         hud = read_hud(frame.bgr)
-        if (self.title(frame.gray) or hud.score is None or hud.time_ms is None
-                or not 0 < hud.time_ms < self.start_time):
+        if self.title(frame.gray) or hud.score is None:
+            raise ValueError("Expected the Alien score panel.")
+        if hud.time_ms is None:
+            raise UnreadableClock("Cannot read the Alien clock.")
+        if not 0 < hud.time_ms < self.start_time:
             raise ValueError("Expected an active Alien round with a running clock.")
+
+
+def check_frame(pad, previous, check):
+    def fresh(last):
+        frame = capture(pad)
+        if frame.key == last.key:
+            raise ValueError("Alien video frame did not change.")
+        return frame
+
+    current = fresh(previous)
+    try:
+        check(current)
+    except UnreadableClock:
+        # A single extra reading fits before the next input. Keep the same deadlines.
+        local.guarded_wait(.05, local.guard)
+        current = fresh(current)
+        check(current)
+    return current
 
 
 def expand(events):
@@ -95,7 +120,7 @@ def play(pad, screens, events):
     dispatch = {"press": pad.press, "release": pad.release, "stick": pad.stick}
     checks = {390: screens.require_restart, 2850: screens.require_transition,
               4050: screens.require_countdown, 7500: screens.require_hud}
-    # Advanced pauses twice. Check the game before Options, Map before the
+    # Advanced pauses twice, Master once. Check the game before Options, Map before the
     # next segment holds L2, and the score panel before moving the stick.
     toggles = [at for at, op, key, *_ in steps if (op, key) == ("press", "options")]
     for pause, resume in zip(toggles[::2], toggles[1::2], strict=True):
@@ -120,10 +145,7 @@ def play(pad, screens, events):
             if time.perf_counter_ns() - deadline > 35_000_000:
                 raise TimeoutError("Alien playback is more than 35 ms late.")
             if action == "check":
-                previous, current = current, capture(pad)
-                if current.key == previous.key:
-                    raise ValueError("Alien video frame did not change.")
-                checks[at](current)
+                current = check_frame(pad, current, checks[at])
             else:
                 dispatch[action](*args)
     finally:

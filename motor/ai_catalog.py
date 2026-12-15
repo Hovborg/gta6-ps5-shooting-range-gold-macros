@@ -84,13 +84,19 @@ def challenge(name):
         if name == "Alien-Intermediate":
             entry["caution"] += (" The macro omits the pause after scoring. Let the timer expire "
                                  "and inspect a fresh result screen before reporting a medal.")
-        if name == "Alien-Advanced":
+        if name in ("Alien-Advanced", "Alien-Master"):
             entry["segment_offsets_ms"] = [log["segment_offsets_ms"] for log in logs]
             entry["estimated_offsets"] = [log["estimated_offsets"] for log in logs]
-            entry["caution"] += (" One round with two automatic pauses. Leave the menus alone. "
-                                 "The last two segment offsets are estimates. Subtract the segment offset "
-                                 "from scheduled_ms, sent_ms or frame_ms for local times. "
-                                 "Combined playback tested offline only. Let the timer expire and check the medal.")
+            if name == "Alien-Master":
+                pause = (" One automatic pause of about 129 seconds. Leave Map selected. "
+                         "The second segment offset is an estimate.")
+                finish = "Check the medal on the results screen."
+            else:
+                pause = (" One round with two automatic pauses. Leave the menus alone. "
+                         "The last two segment offsets are estimates.")
+                finish = "Let the timer expire and check the medal."
+            entry["caution"] += (pause + " Subtract the segment offset from scheduled_ms, sent_ms or frame_ms "
+                                 "for local times. Combined playback tested offline only. " + finish)
     if name == "Griffin-3-Point-Advanced" or from_log_start or alien:
         clock = "scheduled_ms" if alien else ("log_elapsed_ms" if from_log_start else "host_elapsed_ms")
         entry["input_columns"] = {

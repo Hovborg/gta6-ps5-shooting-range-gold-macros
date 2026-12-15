@@ -23,6 +23,7 @@
 | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/status.json) |
 | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/status.json) |
 | [Alien-Advanced](../arkiv/Alien-Advanced/Guldrunde-6025/alien_advanced.py) | [Alien-Advanced](../arkiv/Alien-Advanced/Guldrunde-6025/status.json) |
+| [Alien-Master](../arkiv/Alien-Master/Guldrunde-14025/alien_master.py) | [Alien-Master](../arkiv/Alien-Master/Guldrunde-14025/status.json) |
 | [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
@@ -65,6 +66,8 @@ Spil som Lucia på Rodgers Ranch. Sæt en igangværende runde på pause med [Map
 **Intermediate** · Lad controlleren ligge efter sidste input. Makroen springer den optagede pause over og lader uret løbe ud. Kontrollér medaljen på resultatskærmen.
 
 **Advanced** · Lad controlleren ligge under begge pauser. Makroen fortsætter efter henholdsvis ca. 18 og 12 sekunder. Ventetiderne i menuen er beregnet. Kun de tre enkelte dele er afprøvet på PS5. Lad uret løbe ud efter sidste input, og kontrollér medaljen.
+
+**Master** · Lad **Map** være markeret under pausen. Makroen fortsætter efter ca. 2 minutter og 9 sekunder. Ventetiden er beregnet ud fra to logge fra samme runde. Den samlede sekvens er kun testet offline. Kontrollér medaljen på resultatskærmen.
 
 ## Griffin 3-Point
 

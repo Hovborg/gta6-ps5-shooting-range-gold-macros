@@ -215,6 +215,19 @@
     "billede_sha256": "314c29eb2e3211b095f91c98b594aabbeaf1c1675b232a711dba8d1f86f72999",
     "note": "Tre dele af samme runde med to pauser. Ventetiderne i menuen er beregnet. Den samlede makro er kun afprøvet offline."
   },
+  "Alien-Master": {
+    "resultat": 14025,
+    "enhed": "point",
+    "guld": 14000,
+    "kode": "arkiv/Alien-Master/Guldrunde-14025/alien_master.py",
+    "log": [
+      "arkiv/Alien-Master/Guldrunde-14025/status.json"
+    ],
+    "kildemappe": "Alien/Master",
+    "kilderunde": "01-30-guld-14025",
+    "billede_sha256": "e7a9e7dbaadeeac13509baffa1071422a629174db2d9d5f4cdbf8db74bdaded7",
+    "note": "To dele af samme runde med én pause. Ventetiden i menuen er beregnet. Den samlede makro er kun afprøvet offline."
+  },
   "Griffin-3-Point-Beginner": {
     "resultat": 29715,
     "enhed": "ms",

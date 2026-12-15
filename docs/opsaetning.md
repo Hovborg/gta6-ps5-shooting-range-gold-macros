@@ -136,10 +136,11 @@ Brug Lucia på Rodgers Ranch. Gem to ubeskårne billeder på 1280 × 720 pr. niv
 | Beginner | `beginner-map.png` | `beginner-hud.jpg` |
 | Intermediate | `intermediate-map.png` | `intermediate-hud.jpg` |
 | Advanced | `advanced-map.png` | `advanced-hud.jpg` |
+| Master | `master-map.png` | `master-hud.jpg` |
 
-Start med samme **Map**-valg under en runde. Pause over resultatskærmen kan ændre kameravinklen. Offlineprøven skal foreslå `right`. Ved afspilning kontrollerer makroen **Restart Challenge** før trykket på Cross. Den kontrollerer derefter nul point, fuld tid (70 sekunder på Beginner, 75 på Intermediate, 120 på Advanced) og teksten Bullseyes. Hvis billedet fryser under disse kontroller, stopper makroen. Stickindstillinger og timing påvirker resultatet. Makroen gentager ikke forsøget automatisk.
+Start med samme **Map**-valg under en runde. Pause over resultatskærmen kan ændre kameravinklen. Offlineprøven skal foreslå `right`. Ved afspilning kontrollerer makroen **Restart Challenge** før trykket på Cross. Den kontrollerer derefter nul point, fuld tid (70 sekunder på Beginner, 75 på Intermediate, 120 på Advanced, 90 på Master) og teksten Bullseyes. Hvis billedet fryser under disse kontroller, stopper makroen. Stickindstillinger og timing påvirker resultatet. Makroen gentager ikke forsøget automatisk.
 
-På **Advanced** tjekker makroen point og tid før hver pause og efter hver genoptagelse. Den stopper, hvis **Map** ikke er markeret, når runden skal fortsætte. Lad menuen stå urørt.
+På **Advanced** og **Master** skal du lade **Map** være markeret under automatiske pauser. Makroen tjekker point og tid før pausen og efter genoptagelsen. Hvis pointene er synlige, men uret er uklart, tjekker den ét billede mere. Den stopper, hvis uret stadig er ulæseligt, eller en forkert menu er åben.
 
 ### Zombie Beginner
 

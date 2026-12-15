@@ -2062,6 +2062,10 @@
     "timing_live/alien/advanced-hud.jpg",
     "timing_live/alien/advanced-map.png"
   ],
+  "Alien-Master": [
+    "timing_live/alien/master-hud.jpg",
+    "timing_live/alien/master-map.png"
+  ],
   "Griffin-3-Point-Beginner": [
     "timing_live/065607_gPointPlay/wait14.png",
     "timing_live/065646_gPointPlay/go.png",

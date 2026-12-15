@@ -136,10 +136,11 @@ Use Lucia at Rodgers Ranch. For each level, save two full 1280 × 720 frames fro
 | Beginner | `beginner-map.png` | `beginner-hud.jpg` |
 | Intermediate | `intermediate-map.png` | `intermediate-hud.jpg` |
 | Advanced | `advanced-map.png` | `advanced-hud.jpg` |
+| Master | `master-map.png` | `master-hud.jpg` |
 
-Start from the same **Map** selection during a round. A pause over the results screen can change the camera angle. The offline check should propose `right`. During play, the macro checks **Restart Challenge** before pressing Cross. It then checks for zero points, a full clock (70 seconds on Beginner, 75 on Intermediate, 120 on Advanced) and the Bullseyes label. If the frames stop changing during these checks, the macro stops. Stick settings and timing affect the result. There is no automatic retry.
+Start from the same **Map** selection during a round. A pause over the results screen can change the camera angle. The offline check should propose `right`. During play, the macro checks **Restart Challenge** before pressing Cross. It then checks for zero points, a full clock (70 seconds on Beginner, 75 on Intermediate, 120 on Advanced, 90 on Master) and the Bullseyes label. If the frames stop changing during these checks, the macro stops. Stick settings and timing affect the result. There is no automatic retry.
 
-On **Advanced**, the macro checks the score and clock before each pause and after each resume. It stops if **Map** is missing before a resume. Leave the menu untouched.
+On **Advanced** and **Master**, leave **Map** selected during automatic pauses. The macro checks the score and clock before pausing and after resuming. If the score is visible but the clock is unclear, it checks one more frame. It stops if the clock is still unreadable or the wrong menu is open.
 
 ### Zombie Beginner
 
