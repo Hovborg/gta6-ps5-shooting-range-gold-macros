@@ -22,6 +22,7 @@
 | [Saloon-Master](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | [185902_salStick](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/status.json) |
 | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/status.json) |
 | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/status.json) |
+| [Alien-Advanced](../arkiv/Alien-Advanced/Guldrunde-6025/alien_advanced.py) | [Alien-Advanced](../arkiv/Alien-Advanced/Guldrunde-6025/status.json) |
 | [Griffin-3-Point-Beginner · 1](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/griffin_points.py) | [071918_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) |
 | [Griffin-3-Point-Beginner · 2](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | [071959_gPointPlay](../arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
 | [Griffin-3-Point-Intermediate](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | [073029_gPointPlay](../arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
@@ -62,6 +63,8 @@ The log records the score, multiplier, remaining time, Bullseyes count and image
 Play as Lucia at Rodgers Ranch. Pause an active round with [Map highlighted](setup.en.md#alien). The macro checks the restart selection and the Bullseyes display. It follows a fixed schedule without correcting for changes in the camera view. Wait for the result before another attempt.
 
 **Intermediate** · Leave the controller idle after the last input. The macro skips the recorded pause and lets the clock expire. Check the final medal on screen.
+
+**Advanced** · Leave the controller idle through both pauses. The macro resumes after about 18 seconds and 12 seconds respectively. The menu waits are estimates. Only the three individual segments have run on PS5. After the last input, let the clock expire and check the medal.
 
 ## Griffin 3-Point
 

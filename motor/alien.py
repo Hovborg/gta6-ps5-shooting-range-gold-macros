@@ -50,7 +50,7 @@ class Screens:
 
     @property
     def start_time(self):
-        return {"Beginner": 70000, "Intermediate": 75000}[self.level]
+        return {"Beginner": 70000, "Intermediate": 75000, "Advanced": 120000}[self.level]
 
     def require_countdown(self, frame):
         hud = read_hud(frame.bgr)
@@ -61,6 +61,12 @@ class Screens:
         if (not matches(frame.gray[516:543, 1118:1214], self.label)
                 or read_hud(frame.bgr).score != 0):
             raise ValueError("Expected the Alien HUD with zero points.")
+
+    def require_active(self, frame):
+        hud = read_hud(frame.bgr)
+        if (self.title(frame.gray) or hud.score is None or hud.time_ms is None
+                or not 0 < hud.time_ms < self.start_time):
+            raise ValueError("Expected an active Alien round with a running clock.")
 
 
 def expand(events):
@@ -89,6 +95,13 @@ def play(pad, screens, events):
     dispatch = {"press": pad.press, "release": pad.release, "stick": pad.stick}
     checks = {390: screens.require_restart, 2850: screens.require_transition,
               4050: screens.require_countdown, 7500: screens.require_hud}
+    # Advanced pauses twice. Check the game before Options, Map before the
+    # next segment holds L2, and the score panel before moving the stick.
+    toggles = [at for at, op, key, *_ in steps if (op, key) == ("press", "options")]
+    for pause, resume in zip(toggles[::2], toggles[1::2], strict=True):
+        checks[pause - 500] = screens.require_active
+        checks[resume - 440] = screens.require_map
+        checks[resume + 1160] = screens.require_active
     steps.extend((at, "check") for at in checks)
     steps.sort(key=lambda row: row[0])
     first = capture(pad)

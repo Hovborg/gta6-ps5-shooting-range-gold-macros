@@ -38,10 +38,11 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Saloon | [Master](arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | `Saloon-Master` | 8000 |
 | Alien | [Beginner](arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | `Alien-Beginner` | 8000 |
 | Alien | [Intermediate](arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | `Alien-Intermediate` | 4500 |
+| Alien | [Advanced](arkiv/Alien-Advanced/Guldrunde-6025/alien_advanced.py) | `Alien-Advanced` | 6000 |
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
 
-**[Alien](docs/opsaetning.md#alien)** · Sæt den aktive udfordring på pause med **Map** markeret. Makroen bruger faste tider. Kamera- og stickindstillinger kan påvirke resultatet.
+**[Alien](docs/opsaetning.md#alien)** · Sæt den aktive udfordring på pause med **Map** markeret. Makroen bruger faste tider. Kamera- og stickindstillinger kan påvirke resultatet. Advanced holder to pauser og fortsætter automatisk. Den samlede sekvens er kun testet offline.
 
 ## Makroer til Griffin
 
@@ -77,7 +78,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | Program | Funktion |
 |---|---|
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
-| Python 3.14, OpenCV og NumPy | Kører makroerne, kontrollerer det valgte niveau i Saloon og Alien og aflæser point, tid, stationsmarkeringer og Focus-måleren. Saloon Master aflæser Bullseyes og Penalties særskilt. Hunting Master søger parallelt i referencebillederne. |
+| Python 3.14, OpenCV og NumPy | Kører makroerne, kontrollerer det valgte niveau i Saloon og Alien, tjekker begge pauser på Alien Advanced og aflæser point, tid, stationsmarkeringer og Focus-måleren. Saloon Master aflæser Bullseyes og Penalties særskilt. Hunting Master søger parallelt i referencebillederne. |
 | OpenAI Codex | Brugt til udvikling og test. Afspilning kræver ingen AI-konto. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

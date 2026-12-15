@@ -30,7 +30,9 @@ For Saloon Intermediate skal du bruge `tracking_columns` til `h`-rækker og `col
 
 For Saloon Master bruger `AI.json` og `python ai.py data Saloon-Master` feltet `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker. Sidste felt i begge er `penalties`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter menuinput. Første input er `options` fra pausemenuen over resultatet. `start_ms[i]` markerer aflæsningen af 0 point og 60 sekunder tilbage lige før `L2`.
 
-I `python ai.py data Alien-Beginner` og `python ai.py data Alien-Intermediate` viser `inputs[i]` de planlagte input i millisekunder fra første menuvalg til sidste slip af L2. Hver tilsvarende række i `timing_ms[i]` angiver pc’ens afsendelsestid og kaldets varighed i millisekunder. Brug `columns` til at læse pointmålingerne i `runs[i]`.
+På alle Alien-niveauer viser `inputs[i]` de planlagte input i millisekunder fra første menuvalg til sidste slip af L2. Hver tilsvarende række i `timing_ms[i]` angiver pc’ens afsendelsestid og kaldets varighed i millisekunder. Brug `columns` til at læse pointmålingerne i `runs[i]`.
+
+I `python ai.py data Alien-Advanced` angiver `segment_offsets_ms[0]` de tre starttider i samme runde. De sidste to er skøn, markeret i `estimated_offsets[0]`. Træk den aktuelle dels starttid fra `scheduled_ms`, `sent_ms` eller `frame_ms` for at få tiden inden for den del. Bevar `remaining_ms` som aflæsning af spiluret.
 
 Brug én projektmappe pr. spiller. Ligger dine referencebilleder et andet sted, skal du tilføje `--data` og samme mappesti i anførselstegn ved alle kald til `plan`, `data`, `probe`, `screen`, `menu` og `run`.
 
@@ -63,7 +65,7 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **Saloon Master** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-master). Start med **Restart Challenge** markeret i banens pausemenu. Luk pausemenuen, hvis den dækker resultatskærmen, og aflæs medaljen.
 
-**[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. På Intermediate slipper makroen styringen, mens uret stadig tæller ned. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
+**[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Advanced håndterer to pauser automatisk. Send ingen menuvalg under pauserne. Den samlede sekvens er kun testet offline. På Intermediate og Advanced tæller uret videre efter sidste input. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
 2. Kontrollér bane og sværhedsgrad. Markér **Map** i pausemenuen på Alien og genstart på de øvrige baner. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.

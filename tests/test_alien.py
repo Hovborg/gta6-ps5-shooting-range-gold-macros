@@ -57,6 +57,62 @@ class Alien(unittest.TestCase):
         self.assertEqual(packet["files"], ["timing_live/alien/intermediate-hud.jpg",
                                            "timing_live/alien/intermediate-map.png"])
 
+    def test_advanced_keeps_three_segments_in_one_round(self):
+        packet = data("Alien-Advanced", self.root)
+        self.assertEqual(packet["target"], {"unit": "points", "operator": ">=", "value": 6000})
+        self.assertEqual(packet["segment_offsets_ms"], [[0, 89975, 106647]])
+        self.assertEqual(packet["estimated_offsets"], [[False, True, True]])
+        self.assertEqual(packet["files"], ["timing_live/alien/advanced-hud.jpg",
+                                          "timing_live/alien/advanced-map.png"])
+        commands, = packet["inputs"]
+        observations, = packet["runs"]
+        self.assertEqual(len(commands), 124)
+        self.assertEqual([commands[i][0] for i in (0, 108, 116)], packet["segment_offsets_ms"][0])
+        self.assertEqual([t for t, op, key, *_ in commands if (op, key) == ("press", "options")],
+                         [71700, 90115, 94695, 106787])
+        self.assertEqual(commands[-1], [110677, "release", "l2"])
+        self.assertEqual(len(observations), 29)
+        self.assertIn(["hud", 3200, 4, 85871, 12, 42540], observations)
+        self.assertIn(["hud", 6025, 5, 50027, 18, 109787], observations)
+        for a, b in zip(observations, observations[1:]):
+            self.assertLess(a[-1], b[-1])
+            self.assertGreater(a[3], b[3])
+            self.assertLessEqual(a[4], b[4])
+
+    def test_advanced_stops_at_each_failed_pause_or_resume_check(self):
+        row = baner.INDEX["Alien-Advanced"]
+        events = json.loads((baner.ROOT / row["log"][0]).read_bytes())["inputs"]
+        for fail in [*range(6), None]:
+            with self.subTest(fail=fail):
+                pad, screens = Mock(), Mock()
+                calls = []
+
+                def check(phase):
+                    calls.append(phase)
+                    if len(calls) - 1 == fail:
+                        raise ValueError("unexpected screen")
+
+                def check_menu(frame):
+                    if screens.require_map.call_count > 2:
+                        check("map")
+
+                screens.require_active.side_effect = lambda frame: check("playing")
+                screens.require_map.side_effect = check_menu
+                with patch.object(self.alien, "capture", side_effect=lambda pad: Mock()), \
+                        patch.object(self.alien, "wait_until"), patch.object(self.alien.local, "guard"), \
+                        patch.object(self.alien, "time") as clock, patch.object(spil.local, "guarded_wait"):
+                    clock.perf_counter_ns.return_value = 0
+                    if fail is None:
+                        self.assertTrue(self.alien.play(pad, screens, events))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "unexpected screen"):
+                            self.alien.play(pad, screens, events)
+                checks = 6 if fail is None else fail + 1
+                self.assertEqual(calls, (["playing", "map", "playing"] * 2)[:checks])
+                self.assertEqual(sum(call.args == ("options",) for call in pad.press.call_args_list),
+                                 [0, 1, 2, 2, 3, 4][checks - 1])
+                pad.release_all.assert_called_once()
+
     def test_only_map_on_the_correct_level_passes_the_offline_probe(self):
         import cv2
         import numpy as np

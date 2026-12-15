@@ -202,6 +202,19 @@
     "billede_sha256": "c392d36d34f0b650bbdce7217e59ff696222e98829621157802dfd03c9fc10c7",
     "note": "Fast sekvens fra Map. 15 Bullseyes. Efter guld blev runden sat på pause og genoptaget. Makroen slipper L2 og lader tiden løbe ud."
   },
+  "Alien-Advanced": {
+    "resultat": 6025,
+    "enhed": "point",
+    "guld": 6000,
+    "kode": "arkiv/Alien-Advanced/Guldrunde-6025/alien_advanced.py",
+    "log": [
+      "arkiv/Alien-Advanced/Guldrunde-6025/status.json"
+    ],
+    "kildemappe": "Alien/Advanced",
+    "kilderunde": "01-20-guld-6025",
+    "billede_sha256": "314c29eb2e3211b095f91c98b594aabbeaf1c1675b232a711dba8d1f86f72999",
+    "note": "Tre dele af samme runde med to pauser. Ventetiderne i menuen er beregnet. Den samlede makro er kun afprøvet offline."
+  },
   "Griffin-3-Point-Beginner": {
     "resultat": 29715,
     "enhed": "ms",

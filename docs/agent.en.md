@@ -30,7 +30,9 @@ For Saloon Intermediate, use `tracking_columns` for `h` rows and `columns` for `
 
 For Saloon Master, `AI.json` and `python ai.py data Saloon-Master` use `tracking_columns` for `h` rows and `columns` for `pt` rows. The last field in both is `penalties`. The timestamps in `inputs[i]` are milliseconds from the start of the log, including menu input. The first input is `options` from the pause overlay on the results screen. `start_ms[i]` marks the reading of 0 points and 60 seconds remaining just before `L2`.
 
-In `python ai.py data Alien-Beginner` and `python ai.py data Alien-Intermediate`, `inputs[i]` lists scheduled inputs in milliseconds from the first menu action through the final L2 release. Each matching `timing_ms[i]` row gives the PC dispatch time and call duration in milliseconds. Use `columns` to read the score samples in `runs[i]`.
+For all Alien levels, `inputs[i]` lists scheduled inputs in milliseconds from the first menu action through the final L2 release. Each matching `timing_ms[i]` row gives the PC dispatch time and call duration in milliseconds. Use `columns` to read the score samples in `runs[i]`.
+
+In `python ai.py data Alien-Advanced`, `segment_offsets_ms[0]` gives the three start times in one round. The last two are estimates, flagged in `estimated_offsets[0]`. Subtract the current segment’s offset from `scheduled_ms`, `sent_ms` or `frame_ms` for time within that segment. Keep `remaining_ms` on the game clock.
 
 Use one project copy per player. If your references are elsewhere, append `--data` and the same quoted folder path to every `plan`, `data`, `probe`, `screen`, `menu` and `run` command.
 
@@ -63,7 +65,7 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 
 **Saloon Master** uses [booth 4 at Rodgers Ranch](setup.en.md#saloon-master). Start with **Restart Challenge** highlighted in the challenge pause menu. Close the pause overlay if it covers the results screen, then read the medal.
 
-**[Alien](setup.en.md#alien)** · Pause an active round as Lucia. With **Map** highlighted, `probe` should return `right`. On Intermediate, the macro releases the controller while the clock is still running. Wait for the result, then request a fresh screen before recording the medal.
+**[Alien](setup.en.md#alien)** · Pause an active round as Lucia. With **Map** highlighted, `probe` should return `right`. Advanced handles two pauses automatically. Do not send menu input during either pause. The combined sequence has only been tested offline. On Intermediate and Advanced, the clock keeps running after the last input. Wait for the result, then request a fresh screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
 2. Confirm the range and difficulty. Highlight **Map** for Alien or retry for other challenges in the pause menu. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
