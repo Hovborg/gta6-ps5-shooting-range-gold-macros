@@ -2,19 +2,50 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Rodgers Ranch](#rodgers-ranch-macros)
+
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
-![The Saloon shooting range at Rodgers Ranch in GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
-
-*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
-
 **Playback requires your own reference images.** Follow the [setup and calibration guide](docs/setup.en.md) before running a macro.
+
+## Griffin macros
+
+### Griffin Loop
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin Loop Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s | [Log](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
+| [Griffin Loop Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s | [Log](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
+
+Play as Lucia in blue. Highlight **Restart Challenge** and leave the menu open. At the finish, read **TIME** for this attempt. Both public macros have only been tested offline.
+
+[Beginner setup and route](docs/loop.en.md#griffin-loop-beginner) · The macro checks the minimap before leaving each station. At 04 it uses two readings to choose the path to 05.
+
+[Intermediate setup and route](docs/loop.en.md#griffin-loop-intermediate) · The macro tracks the wheel at 01, adds a stop at 03 and checks the minimap before each leg.
+
+### Griffin 3-Point
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin 3-Point Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s | [Part 1](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) · [Part 2](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
+| [Griffin 3-Point Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s | [Log](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
+| [Griffin 3-Point Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s | [Log](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
+
+**3-Point Beginner** · The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
+
+**3-Point Intermediate** · Save Focus for station 03. Use the finish time on the results screen.
+
+**3-Point Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
 
 ## Play with an AI agent
 
 Give [AI.json](AI.json) to an agent that can run Python on your PC and read game screenshots. It contains the gold targets, source paths and recorded observations for every supported challenge. The [agent guide](docs/agent.en.md) includes a prompt you can copy and a check for missing files.
 
 ## Rodgers Ranch macros
+
+![The Saloon shooting range at Rodgers Ranch in GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
+
+*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
 
 Click a difficulty to open its source code. Use the ID in the third column in the commands below.
 
@@ -57,26 +88,6 @@ To tune a macro, keep the same camera and stick settings.
 4. Replay from the start before adding the next group. Once the full sequence is ready, check whether it earns gold three times in a row.
 
 Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planned inputs (`inputs`) with the PC send times (`timing_ms`) and the recorded scores (`runs`).
-
-## Griffin macros
-
-| Range | Code | Challenge ID | Gold target |
-|---|---|---|---:|
-| 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
-| 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
-| 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
-| Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
-| Loop | [Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s |
-
-**3-Point Beginner** · The [two logs](docs/ranges.en.md#griffin-3-point) cover one attempt paused at station 02. Playback uses the revised code from the start. A continuous gold run is unverified.
-
-**3-Point Intermediate** · Save Focus for station 03. Use the finish time on the results screen.
-
-**3-Point Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
-
-**Loop Beginner** · Highlight **Restart Challenge**. The macro checks the minimap before leaving each station. At 04 it uses two readings to choose the path to 05. [Set up the reference images](docs/loop.en.md) and check **TIME** at the finish. The public version has only been tested offline.
-
-**Loop Intermediate** · Play as Lucia in blue and highlight **Restart Challenge**. The macro tracks the wheel at 01 and checks the minimap before each leg. [Set up the reference images](docs/loop.en.md#griffin-loop-intermediate). The public version has only been tested offline.
 
 ## Under test
 

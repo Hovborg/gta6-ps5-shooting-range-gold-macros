@@ -2,19 +2,50 @@
 
 [English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [AI-agent](docs/agent.da.md) · [Baner og rundelogge](docs/baner.md)
 
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
+
 Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De bruger billeder på 1280 × 720 til at kontrollere startmenuen. De fleste følger også spillets ur, point eller figurer undervejs.
 
-![Skydebanen Saloon på Rodgers Ranch i GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
-
-*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
-
 **Du skal bruge egne referencebilleder til afspilning.** Se [opsætning og kalibrering](docs/opsaetning.md), før du starter en makro.
+
+## Makroer til Griffin
+
+### Griffin Loop
+
+| Python-makro | Banenavn | Guldkrav | Rundelog |
+|---|---|---:|---|
+| [Griffin Loop Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s | [Log](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
+| [Griffin Loop Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s | [Log](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
+
+Spil som Lucia i blåt. Markér **Restart Challenge**, og lad menuen stå åben. Aflæs **TIME** i mål for det aktuelle forsøg. Begge offentlige makroer er kun testet offline.
+
+[Opsætning og rute for Beginner](docs/loop.da.md#griffin-loop-beginner) · Makroen tjekker minikortet før afgang fra hver post. Ved 04 vælger den vejen til 05 ud fra to aflæsninger.
+
+[Opsætning og rute for Intermediate](docs/loop.da.md#griffin-loop-intermediate) · Makroen følger hjulet ved 01, stopper også ved 03 og tjekker minikortet før hvert løbestræk.
+
+### Griffin 3-Point
+
+| Python-makro | Banenavn | Guldkrav | Rundelog |
+|---|---|---:|---|
+| [Griffin 3-Point Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s | [Del 1](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071918_gPointPlay/status.json) · [Del 2](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/status.json) |
+| [Griffin 3-Point Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s | [Log](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/status.json) |
+| [Griffin 3-Point Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s | [Log](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
+
+**3-Point Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
+
+**3-Point Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
+
+**3-Point Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
 
 ## Spil med en AI-agent
 
 Giv [AI.json](AI.json) til en agent, der kan køre Python på din pc og se spilbilleder. Filen indeholder guldkrav, stier til koden og målinger fra hver understøttet bane. I [vejledningen til AI-agenten](docs/agent.da.md) finder du en besked, du kan kopiere, og en kommando, der viser, hvilke filer du mangler.
 
 ## Makroer til Rodgers Ranch
+
+![Skydebanen Saloon på Rodgers Ranch i GTA VI](https://gta6wiki.eu/media/loc-rodgers-ranch-shooting-range-960.webp)
+
+*Rodgers Ranch, Saloon Range · © Rockstar Games · [FP Good Game via GTA6Wiki](https://gta6wiki.eu/map/shooting-range/rodgers-ranch-shooting-range/)*
 
 Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i kommandoerne nedenfor.
 
@@ -57,26 +88,6 @@ Brug de samme kamera- og stickindstillinger, når du tilpasser en makro.
 4. Prøv igen fra start, før du tilføjer de næste skiver. Når hele banen er klar, så tjek, om samme makro giver guld tre gange i træk.
 
 Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planlagte tryk og bevægelser (`inputs`) med tidspunkterne, hvor pc’en sendte dem (`timing_ms`), og pointene ved hver aflæsning (`runs`).
-
-## Makroer til Griffin
-
-| Bane | Kode | Banenavn | Guldkrav |
-|---|---|---|---:|
-| 3-Point | [Beginner](arkiv/Griffin-3-Point-Beginner/Guldrunde-29-715/071959_gPointPlay/griffin_points.py) | `Griffin-3-Point-Beginner` | 30 s |
-| 3-Point | [Intermediate](arkiv/Griffin-3-Point-Intermediate/Guldrunde-27-708/073029_gPointPlay/griffin_points.py) | `Griffin-3-Point-Intermediate` | 30 s |
-| 3-Point | [Advanced](arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | `Griffin-3-Point-Advanced` | 40 s |
-| Loop | [Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s |
-| Loop | [Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s |
-
-**3-Point Beginner** · De [to logge](docs/baner.md#griffin-3-point) dækker ét forsøg med pause ved station 02. Afspilningen bruger den reviderede kode fra start. Guld i ét uafbrudt forsøg er ikke verificeret.
-
-**3-Point Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
-
-**3-Point Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
-
-**Loop Beginner** · Markér **Restart Challenge**. Makroen tjekker minikortet før afgang fra hver post. Ved 04 vælger den vejen til 05 ud fra to aflæsninger. [Klargør referencebillederne](docs/loop.da.md), og aflæs **TIME** i mål. Den offentlige version er kun testet offline.
-
-**Loop Intermediate** · Spil som Lucia i blåt, og markér **Restart Challenge**. Makroen følger hjulet ved 01 og kontrollerer minikortet før hvert løbestræk. [Klargør referencebillederne](docs/loop.da.md#griffin-loop-intermediate). Den offentlige version er kun testet offline.
 
 ## Under afprøvning
 
