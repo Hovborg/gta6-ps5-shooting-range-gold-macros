@@ -354,5 +354,17 @@
     "kilderunde": "guldprofil-hook-beginner",
     "billede_sha256": "2e325fc32789fc48b2ff8dc11670e603ab05d3541af55df6a79e62cdfae88b85",
     "note": "Fire poster. Markér Restart Challenge. Kontrollér tid og medalje på HOOK - BEGINNER COMPLETE."
+  },
+  "Griffin-Maze-Intermediate": {
+    "resultat": 34277,
+    "enhed": "ms",
+    "guld": 35000,
+    "kode": "arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py",
+    "log": [
+      "arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json"
+    ],
+    "kilderunde": "guldprofil-maze-intermediate",
+    "billede_sha256": "82a693093f1581fbede82a586f1bf36c82e5da28bc7c3c102e886a1b04afd3bf",
+    "note": "Markér Restart Challenge med Lucia. Vent på fuld Focus bag startlinjen. Aflæs tid og medalje på MAZE - INTERMEDIATE COMPLETE."
   }
 }

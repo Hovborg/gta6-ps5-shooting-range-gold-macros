@@ -51,6 +51,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `fruitclock/` | Locally generated Market timer and medal references. |
 | `griffin/loop/` | Local reference images for Griffin Loop Beginner, Intermediate and Advanced. |
 | `griffin/hook/` | Pause, completion and pickup references for Griffin Hook Beginner. |
+| `griffin/maze/` | Pause and completion references for Griffin Maze Intermediate. Also uses four shared Loop references. |
 | `zombie_advanced/` | Results screen, compass, HUD and target references for Zombie Advanced. |
 | `zombie_master/` | Results screen, compass, HUD and target references for Zombie Master. |
 
@@ -134,6 +135,10 @@ Test the highlighted restart menu with `--billede` before playback. Check the [r
 ### Griffin Hook Beginner
 
 Select **Griffin → Hook → Beginner** in PS5 Story Mode as Lucia. Use the English HUD and an uncropped 1280 × 720 Remote Play feed. Pause in the challenge and highlight **Restart Challenge**. Follow the [Hook guide](hook.en.md#reference-images) to capture the reference images and test the menu offline. For playback, use `Griffin-Hook-Beginner` in the [launcher command](#run-one-challenge-on-ps5).
+
+### Griffin Maze Intermediate
+
+Select **Griffin → Maze → Intermediate** in PS5 Story Mode as Lucia. Use the English HUD and an uncropped 1280 × 720 Remote Play feed. Pause in the challenge and highlight **Restart Challenge**. Follow the [Maze guide](maze.en.md) to capture your own reference images and test the menu offline. For playback, use `Griffin-Maze-Intermediate` in the [launcher command](#run-one-challenge-on-ps5).
 
 ### Saloon Beginner
 

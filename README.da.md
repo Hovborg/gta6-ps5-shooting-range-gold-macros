@@ -2,7 +2,7 @@
 
 [English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [AI-agent](docs/agent.da.md) · [Baner og rundelogge](docs/baner.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
 
 Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De bruger billeder på 1280 × 720 til at kontrollere startmenuen. De fleste følger også spillets ur, point eller figurer undervejs.
 
@@ -47,6 +47,14 @@ Spil som Lucia i blåt. Markér **Restart Challenge**, og lad menuen stå åben.
 | [Griffin Hook Beginner](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | `Griffin-Hook-Beginner` | 25 s | [Log](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
 
 Spil som Lucia med engelsk HUD. Markér **Restart Challenge**. Makroen kører ét forsøg uden pause eller omforsøg. Aflæs medaljen og tiden på **HOOK - BEGINNER COMPLETE**. Den offentlige makro er kun testet offline. [Opsætning og rute til Hook](docs/hook.da.md)
+
+### Griffin Maze
+
+| Python-makro | Banenavn | Guldkrav | Rundelog |
+|---|---|---:|---|
+| [Griffin Maze Intermediate](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | `Griffin-Maze-Intermediate` | 35 s | [Log](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
+
+Spil som Lucia i **Maze → Intermediate** med **Restart Challenge** markeret i pausemenuen. Brug pistolen **Fairview Kalinga .50** ved 01–02, haglgeværet **Kozlov KVGA-12** ved 03 og riflen **Hillinger M306** ved 04–05. Makroen venter på fuld Focus bag startstregen, aktiverer Focus ved 04 og skyder skiverne ved 05 fra samme bord. Den følger det lyserøde felt i mål. Aflæs selv medaljen og tiden på den nye **MAZE - INTERMEDIATE COMPLETE**-skærm. Den offentlige makro er kun testet offline. [Opsætning og rute til Maze](docs/maze.da.md)
 
 ## Spil med en AI-agent
 

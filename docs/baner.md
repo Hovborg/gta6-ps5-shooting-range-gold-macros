@@ -35,6 +35,7 @@
 | [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
 | [Griffin-Loop-Advanced](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
 | [Griffin-Hook-Beginner](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | [Log](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
+| [Griffin-Maze-Intermediate](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | [Log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 
 ## Cops & Robbers
 
@@ -113,6 +114,10 @@ Guld kræver højst 45 sekunder. Aflæs medaljen og tiden for det aktuelle fors�
 ## Griffin Hook Beginner
 
 Guld kræver højst 25 sekunder. Aflæs medaljen og tiden for det aktuelle forsøg på **HOOK - BEGINNER COMPLETE**. Den arkiverede runde gav guld i spillet. Den offentlige makro er kun testet offline. Start den med **Restart Challenge** markeret. Den arkiverede inputlog starter med **Map** markeret. [Opsætning og rute til Hook](hook.da.md)
+
+## Griffin Maze Intermediate
+
+Guld kræver højst 35 sekunder. Klassen er **Pistol, Shotgun, Rifle**. Start som Lucia med **Restart Challenge** markeret i pausemenuen. Uret starter ved startstregen, så makroen venter bag den, til Focus er fuld. Kontrollér forsøgets medalje og tid på den nye **MAZE - INTERMEDIATE COMPLETE**-skærm. [Opsætning og rute til Maze](maze.da.md)
 
 ## Andre optagelser
 

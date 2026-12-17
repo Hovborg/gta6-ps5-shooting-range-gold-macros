@@ -51,6 +51,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
 | `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner, Intermediate og Advanced. |
 | `griffin/hook/` | Referencer til pausemenu, resultatskærm og våbenopsamling i Griffin Hook Beginner. |
+| `griffin/maze/` | Referencer til pausemenu og resultatskærm i Griffin Maze Intermediate. Bruger også fire fælles Loop-referencer. |
 | `zombie_advanced/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Advanced. |
 | `zombie_master/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Master. |
 
@@ -134,6 +135,10 @@ Test med `--billede`, mens genstart er markeret. Se stationsskiftene i [rundelog
 ### Griffin Hook Beginner
 
 Vælg **Griffin → Hook → Beginner** i Story Mode på PS5 som Lucia. Brug engelsk HUD og et ubeskåret Remote Play-billede på 1280 × 720. Sæt øvelsen på pause, og markér **Restart Challenge**. Følg [Hook-vejledningen](hook.da.md#referencebilleder) for at tage referencebillederne og teste menuen offline. Brug `Griffin-Hook-Beginner` i [startkommandoen](#kør-én-runde-på-ps5) ved afspilning.
+
+### Griffin Maze Intermediate
+
+Vælg **Griffin → Maze → Intermediate** i Story Mode på PS5 som Lucia. Brug engelsk HUD og et ubeskåret Remote Play-billede på 1280 × 720. Sæt øvelsen på pause, og markér **Restart Challenge**. Følg [Maze-vejledningen](maze.da.md) for at tage dine egne referencebilleder og teste menuen offline. Brug `Griffin-Maze-Intermediate` i [startkommandoen](#kør-én-runde-på-ps5) ved afspilning.
 
 ### Saloon Beginner
 

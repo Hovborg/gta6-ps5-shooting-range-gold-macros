@@ -87,6 +87,9 @@ def check_row(name, row):
     if name == "Zombie-Master":
         from motor.zombie_master import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Griffin-Maze-Intermediate":
+        from motor.maze_intermediate import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -139,6 +142,13 @@ def check():
                 "salo_kant.npz", "salo_tal.npz", "spilur.npz",
             )), "Ugyldige Saloon Advanced-referencer")
             continue
+        if name == "Griffin-Maze-Intermediate":
+            require(paths == [
+                "griffin/loop/advanced-arrow.png", "griffin/loop/finish.jpg",
+                "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
+                "griffin/maze/complete.jpg", "griffin/maze/restart.png",
+            ], "Ugyldige Maze-referencer")
+            continue
         if name == "Griffin-Hook-Beginner":
             require(len(paths) == 7 and set(paths) == {
                 "griffin/hook/complete.jpg", "griffin/hook/l1.png", "griffin/hook/restart.png",
@@ -184,6 +194,8 @@ def new_rounds(source):
                 from motor.zombie_master import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Saloon-Advanced":
                 from motor.saloon_advanced import RESULT_SHA256, SOURCE_SHA256
+            elif folder.relative_to(source).parts[0] == "Griffin-Maze":
+                from motor.maze_intermediate import RESULT_SHA256, SOURCE_SHA256
             elif folder.relative_to(source).parts[0] == "Griffin-Hook":
                 from motor.hook_data import RESULT_SHA256, SOURCE_SHA256
             else:

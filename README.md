@@ -2,7 +2,7 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Rodgers Ranch](#rodgers-ranch-macros)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Rodgers Ranch](#rodgers-ranch-macros)
 
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
@@ -47,6 +47,14 @@ Play as Lucia in blue. Highlight **Restart Challenge** and leave the menu open. 
 | [Griffin Hook Beginner](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | `Griffin-Hook-Beginner` | 25 s | [Log](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
 
 Play as Lucia with the English HUD. Highlight **Restart Challenge**. The macro makes one attempt without pausing or retrying. Read the medal and time on **HOOK - BEGINNER COMPLETE**. The public macro has only been tested offline. [Hook setup and route](docs/hook.en.md)
+
+### Griffin Maze
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin Maze Intermediate](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | `Griffin-Maze-Intermediate` | 35 s | [Log](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
+
+Play as Lucia in **Maze → Intermediate** with **Restart Challenge** highlighted in the pause menu. Use the **Fairview Kalinga .50** pistol at 01–02, the **Kozlov KVGA-12** shotgun at 03 and the **Hillinger M306** rifle at 04–05. The macro waits for full Focus behind the line, activates it at 04 and shoots 05 from the same table. It follows the pink zone to the finish. Read the medal and time yourself on the new **MAZE - INTERMEDIATE COMPLETE** screen. The public macro has only been tested offline. [Maze setup and route](docs/maze.en.md)
 
 ## Play with an AI agent
 

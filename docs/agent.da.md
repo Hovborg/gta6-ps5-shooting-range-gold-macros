@@ -34,6 +34,8 @@ I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra
 
 Følg [Hook-vejledningen](hook.da.md#referencebilleder) til `Griffin-Hook-Beginner`, og kontrollér, at `probe` foreslår **Cross**, når **Restart Challenge** er markeret. Kør `python ai.py data Griffin-Hook-Beginner` for at se den gemte runde. Den arkiverede inputlog starter med **Map** markeret.
 
+Følg [Maze-vejledningen](maze.da.md) til `Griffin-Maze-Intermediate`, og kontrollér, at `probe` foreslår **Cross**, når **Restart Challenge** er markeret.
+
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
 
 Til `Zombie-Advanced` skal du følge [offlinetesten af startskærmen](zombie.da.md#kontrollér-startskærmen). Test et billede af **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Se efter `first_stick` sat til `right` med `x` på `0.5`.
@@ -81,6 +83,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **[Griffin Hook Beginner](hook.da.md)** · Kontrollér, at du spiller som Lucia på **HOOK - BEGINNER**, og at **Restart Challenge** er markeret før `run Griffin-Hook-Beginner`. Kør ét forsøg uden pause eller omforsøg. Aflæs medaljen og tiden på et nyt billede af **HOOK - BEGINNER COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 25 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input. Den offentlige makro er kun testet offline.
 
+**[Griffin Maze Intermediate](maze.da.md)** · Kontrollér, at du spiller som Lucia på **MAZE - INTERMEDIATE** med **Restart Challenge** markeret før `run Griffin-Maze-Intermediate`. Lad makroen vente bag startstregen, til Focus er fuld. Aflæs medaljen og tiden på et nyt billede af **MAZE - INTERMEDIATE COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input.
+
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 
 **[Zombie Advanced](zombie.da.md)** · Kontrollér Lucia, båsen mærket 5 og 6, **CLASS ASSAULT RIFLE** og **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Kør ét forsøg med `run Zombie-Advanced`. Registrér medaljen og pointene for forsøget på et nyt **COMPLETE**-billede. Hvis makroen stopper tidligt, så se på skærmen igen før næste input.
@@ -98,7 +102,7 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 **[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Advanced holder to pauser. Master holder én på ca. 129 sekunder. Begge fortsætter automatisk. Send ingen menuvalg under pauserne. De samlede sekvenser er kun testet offline. På Intermediate og Advanced tæller uret videre efter sidste input. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
-2. Kontrollér bane og sværhedsgrad. Start Zombie Advanced, Zombie Master og Saloon Advanced fra deres **COMPLETE**-skærme med **Restart** tilgængelig. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien, **Restart Challenge** på Griffin Loop og Hook eller genstart på resten. `run` tjekker startskærmen, før makroen går i gang. Lad andre controllere ligge.
+2. Kontrollér bane og sværhedsgrad. Start Zombie Advanced, Zombie Master og Saloon Advanced fra deres **COMPLETE**-skærme med **Restart** tilgængelig. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien, **Restart Challenge** på Griffin Loop, Hook og Maze eller genstart på resten. `run` tjekker startskærmen, før makroen går i gang. Lad andre controllere ligge.
 3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.

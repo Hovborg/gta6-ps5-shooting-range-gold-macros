@@ -35,6 +35,7 @@
 | [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
 | [Griffin-Loop-Advanced](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
 | [Griffin-Hook-Beginner](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | [Log](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
+| [Griffin-Maze-Intermediate](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | [Log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 
 ## Cops & Robbers
 
@@ -113,6 +114,10 @@ Gold requires 45 seconds or less. Use the medal and time on the completion scree
 ## Griffin Hook Beginner
 
 Gold requires 25 seconds or less. Read the medal and time for the current attempt on **HOOK - BEGINNER COMPLETE**. The archived run earned gold in-game. The public macro has only been tested offline. Start it with **Restart Challenge** highlighted. The archived input starts on **Map**. [Hook setup and route](hook.en.md)
+
+## Griffin Maze Intermediate
+
+Gold requires 35 seconds or less. The class is **Pistol, Shotgun, Rifle**. Start as Lucia with **Restart Challenge** highlighted in the pause menu. The timer starts at the line, so the macro waits behind it for Focus to recharge. Check the medal and time for this attempt on the new **MAZE - INTERMEDIATE COMPLETE** screen. [Maze setup and route](maze.en.md)
 
 ## Other recordings
 
