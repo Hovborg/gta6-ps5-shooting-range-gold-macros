@@ -49,7 +49,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `timing_live/` | Menus, score panels, targets and range scenes. Follow the paths listed by `--filer`. |
 | `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
-| `griffin/loop/` | Local reference frames for Griffin Loop Beginner and Intermediate. |
+| `griffin/loop/` | Local reference images for Griffin Loop Beginner, Intermediate and Advanced. |
 
 ### Griffin Loop Beginner
 
@@ -74,6 +74,28 @@ python spil.py Griffin-Loop-Intermediate --filer
 ```
 
 The expected first button is **Cross**. Keep **Restart Challenge** highlighted when launching one live attempt. Read the medal and **TIME** after the macro stops at the finish.
+
+### Griffin Loop Advanced
+
+Select **Griffin → Loop → Advanced** in PS5 Story Mode as Lucia in blue. Use the English HUD at 1280 × 720 with the same camera, stick and HUD settings as when you capture your references. Save the following in `lokalt/work/griffin/loop/`.
+
+| File | What to capture |
+|---|---|
+| `advanced-restart.png` | Full pause screen with **LOOP - ADVANCED** visible and **Restart Challenge** highlighted. |
+| `advanced-start.jpg` | Full frame of Lucia standing at the start after a restart. |
+| `advanced-complete.jpg` | Full frame of the **LOOP - ADVANCED COMPLETE** screen. |
+| `hud.jpg`, `north.jpg`, `finish.jpg` | Full frames of the active HUD and the two minimap **N** positions from the [Beginner reference guide](loop.en.md#capture-the-11-reference-frames). Reuse them if already captured. |
+| `advanced-arrow.png` | 29 × 21 color crop centered on a red target arrow. |
+| `advanced-shotgun.png` | 91 × 24 color crop tightly framing the white shotgun pickup prompt at 05. |
+
+Keep the full frames uncropped and save the two PNG crops at their original pixel scale. Installing the project requirements also installs SciPy for Advanced. Playback requires no FFmpeg.
+
+```powershell
+python spil.py Griffin-Loop-Advanced --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Advanced --billede .\lokalt\work\griffin\loop\advanced-restart.png
+```
+
+The image test should propose **Cross** without sending input. For live playback, keep **Restart Challenge** highlighted and use `Griffin-Loop-Advanced` in the [launcher command](#run-one-challenge-on-ps5). The macro checks two fresh menu frames before pressing Cross and checks the start position twice. It runs one attempt and leaves **COMPLETE** visible. The portable adaptation has only been tested offline.
 
 ### Griffin 3-Point
 

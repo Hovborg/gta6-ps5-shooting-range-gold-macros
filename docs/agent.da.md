@@ -28,6 +28,8 @@ Brug `python spil.py Griffin-Loop-Beginner --filer` til at vise de nødvendige b
 
 Til `Griffin-Loop-Intermediate` viser `python spil.py Griffin-Loop-Intermediate --filer` referencebillederne. Afprøv pausemenuen med genstart markeret med `python spil.py Griffin-Loop-Intermediate --billede lokalt/loop-intermediate-pause.png`. Det forventede tryk er **Cross**. `python ai.py data Griffin-Loop-Intermediate` viser `runs`, `inputs` og de syv tidsstyrede stræk i `legs` med samme enheder som Beginner. Brug arkivet til at sammenligne forsøg, og lad makroen styre efter spilbilledet under afspilning.
 
+Til `Griffin-Loop-Advanced` skal du følge [opsætningen og offlinetesten til Advanced](opsaetning.md#griffin-loop-advanced). Kør `python ai.py data Griffin-Loop-Advanced` for at se det dokumenterede resultat og inputloggen.
+
 I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra hændelsestyper. Hver `step` viser tiden ved stationen, afvigelser i pixels, antallet af markører og om afvigelserne er inden for grænsen. Hver `grid` viser markørernes placering ved station 03. Feltet `inputs` samler knaptryk og stickbevægelser pr. log med millisekunder fra første bevægelse. Brug inputloggen til analyse, og lad makroen styre efter spilbilledet.
 
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
@@ -66,6 +68,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 **[Griffin Loop Beginner](loop.da.md)** · Kontrollér, at du spiller som Lucia i blåt på **Beginner**, og at **Restart Challenge** er markeret. Start ét forsøg med `run Griffin-Loop-Beginner`. Hent et nyt billede efter mål, aflæs medaljen og **TIME** på resultatskærmen, og registrér tiden i millisekunder. Guld kræver 30 sekunder eller mindre. Spilleren eller agenten står for aflæsning og eventuel genstart. Hvis makroen stopper før mål, så se et nyt billede før næste input.
 
 **[Griffin Loop Intermediate](loop.da.md#griffin-loop-intermediate)** · Kontrollér Lucia i blåt, sværhedsgraden **Intermediate** og at **Restart Challenge** er markeret før `run Griffin-Loop-Intermediate`. Hent et nyt billede efter mål, og registrér medaljen og **TIME** i millisekunder. **BEST TIME** kan stamme fra et andet forsøg. Guld kræver højst 40 sekunder. Hvis makroen stopper før mål, skal du se på skærmen igen før næste input.
+
+**[Griffin Loop Advanced](loop.da.md#griffin-loop-advanced)** · Kontrollér Lucia i blåt, **LOOP - ADVANCED** og at **Restart Challenge** er markeret før `run Griffin-Loop-Advanced`. Aflæs medaljen og tiden på et nyt billede af **COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 45 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input. Brug makroen sammen med nye billeder fra spillet. Den oprindelige log starter på Map og indeholder input efter mål. Afspiller du de input med Restart Challenge markeret, flytter du menuvalget.
 
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 

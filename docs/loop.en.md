@@ -2,7 +2,7 @@
 
 **English** · [Dansk](loop.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md)
 
-[Beginner](#griffin-loop-beginner) · [Intermediate](#griffin-loop-intermediate)
+[Beginner](#griffin-loop-beginner) · [Intermediate](#griffin-loop-intermediate) · [Advanced](#griffin-loop-advanced)
 
 ## Griffin Loop Beginner
 
@@ -87,3 +87,31 @@ At 01 the [wheel routine](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/gr
 The seven timed legs followed **01 → 02 → 03 → 04 → 05 → 07 → finish**. The [movement files](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/legs) use seconds. [AI.json](../AI.json) exposes observations from the [log](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) in `runs` and button and stick changes in `inputs`. Event and input timestamps and each leg's `start_ms` are measured in milliseconds relative to the first leg. Each `offset_ms` is relative to the start of its own leg. Use the records to compare attempts and let the macro check the live screen during playback.
 
 Read the medal and **TIME** from the results screen after the finish. **BEST TIME** can belong to a prior attempt. Live playback of the public version from the highlighted menu remains unverified.
+
+## Griffin Loop Advanced
+
+Select **Griffin → Loop → Advanced** in PS5 Story Mode as Lucia in blue. Set the game language to English and use an uncropped 1280 × 720 feed. Pause with **Restart Challenge** highlighted. Follow the [Advanced setup](setup.en.md#griffin-loop-advanced) before playing.
+
+### Route and weapons
+
+The route has 32 targets across seven stations. The game deducts 0.5 seconds for each bullseye and adds 5 seconds for each penalty.
+
+| Station | In-game weapon | Targets |
+|---|---|---:|
+| 01 | Tactical Rifle with scope | 9 |
+| 02 | Pistol pickup | 5 |
+| 03 | Pistol | 1 |
+| 04 | Pistol | 5 |
+| 05 | Shotgun pickup | 5 |
+| 06 | Shotgun | 1 |
+| 07 | Shotgun | 6 |
+
+At 01 the macro tracks the rotating wheel through the scope. It lines up the camera with the compass, then plays a [2.798-second sequence](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/til-2.json) to reach the pistol table.
+
+From 03 to the finish, [the route code](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/vej.py) reads the compass and the pink and red dots on the minimap. It estimates Lucia’s position between frames and adjusts both sticks as she runs. Camera movements use steps of 1/29.97 second.
+
+At 03–07 the macro matches each arrow to a target on the minimap. It waits for the aim to settle and checks the red center. At 05 it uses L2 to slow down and waits for the shotgun prompt before pressing L1.
+
+Watch the approach to the pistol table at 02. Picking up the pistol from slightly farther away can incur five penalties, adding 25 seconds. If the route goes off course here, stop and check the screen before starting another attempt.
+
+Gold requires **45 seconds or less**. Read the medal and time directly on the **COMPLETE** screen for the current attempt. [Run log](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json)

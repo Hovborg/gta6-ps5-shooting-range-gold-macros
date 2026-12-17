@@ -2154,5 +2154,15 @@
     "griffin/loop/intermediate-side.jpg",
     "griffin/loop/intermediate-start.jpg",
     "griffin/loop/north.jpg"
+  ],
+  "Griffin-Loop-Advanced": [
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/advanced-complete.jpg",
+    "griffin/loop/advanced-restart.png",
+    "griffin/loop/advanced-shotgun.png",
+    "griffin/loop/advanced-start.jpg",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

@@ -41,8 +41,10 @@ def challenge(name):
                             "Read the finish time on the results screen.")
     logs = [json.loads((baner.ROOT / path).read_bytes()) for path in row["log"]]
     entry["runs"] = [log["events"] for log in logs]
-    if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate"):
-        if name == "Griffin-Loop-Intermediate":
+    if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate", "Griffin-Loop-Advanced"):
+        if name == "Griffin-Loop-Advanced":
+            from motor.loop_advanced import details
+        elif name == "Griffin-Loop-Intermediate":
             from motor.loop_intermediate import details
         else:
             from motor.loop_data import details
@@ -129,6 +131,7 @@ def export():
             "Saloon Intermediate inputs include the menu. Here start_ms[i] marks the first clock check, about 2950 ms after releasing Cross. The pt rows record score checks, including attempts with no change in score.",
             "Saloon Master inputs start at the pause overlay on a result. Here start_ms[i] marks zero points and 60000 ms on the clock before L2. Both h and pt rows end with the penalty count.",
             "Loop uses PC milliseconds from Cross on Beginner and from the first leg on Intermediate. A leg contains scheduled movement relative to its own start. Nested camera and step durations are in seconds. Use the board time for gold.",
+            "Loop Advanced uses PC milliseconds from the start of the log, before the menu input. The original starts on Map. The portable macro starts on Restart Challenge and stops at COMPLETE. Check the game time and medal there.",
             "Alien frame_ms and scheduled_ms start at the first menu input. Each timing_ms row gives the corresponding PC dispatch time and call duration. The final input releases L2.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
@@ -136,7 +139,7 @@ def export():
         ],
         "requires": ["Local Windows shell and image viewing", "Python 3.14 and requirements.txt",
                      "PS5 Remote Play via PsConnector v0.0.1-dev.2",
-                     "Player's own 1280x720 reference files in lokalt/work or --data DIR"],
+                     "Player's own reference images from a 1280x720 feed in lokalt/work or --data DIR"],
         "workflow": [
             "Use the project folder and its virtual environment. Check python baner.py tjek and python ai.py plan.",
             "For missing files see python ai.py data ID. Use recorded inputs for analysis only. Run the macro against the current screen.",

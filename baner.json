@@ -294,5 +294,17 @@
     "kilderunde": "Intermediate-37527-20261215-235838-598763",
     "billede_sha256": "bdf865db3482dba66dfc056ecd833f1dadc5f4438e69f761b491b2781a955f3c",
     "note": "Seks poster i ét forsøg. Ved 03 valgte makroen dyb4 og ved 04 midt-bue. Aflæs TIME og medaljen for det aktuelle forsøg."
+  },
+  "Griffin-Loop-Advanced": {
+    "resultat": 36161,
+    "enhed": "ms",
+    "guld": 45000,
+    "kode": "arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py",
+    "log": [
+      "arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json"
+    ],
+    "kilderunde": "guldprofil-loop-advanced",
+    "billede_sha256": "637b417bec9a4fe3b7ec381f9edf189ced88afb51389bf824c57bcdb2f7321b7",
+    "note": "Syv poster. Markér Restart Challenge. Kontrollér tid og medalje på LOOP - ADVANCED COMPLETE."
   }
 }

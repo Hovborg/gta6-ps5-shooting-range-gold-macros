@@ -30,6 +30,7 @@
 | [Griffin-3-Point-Advanced](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/advanced.py) | [run.json](../arkiv/Griffin-3-Point-Advanced/Guldrunde-30-488/run.json) |
 | [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 | [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
+| [Griffin-Loop-Advanced](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
 
 ## Cops & Robbers
 
@@ -94,6 +95,10 @@ Follow the [Loop guide](loop.en.md) to prepare your images. Read the medal and *
 ## Griffin Loop Intermediate
 
 Gold requires 40 seconds or less. The recorded gold run used seven timed legs through stations 01, 02, 03, 04, 05 and 07 to the finish at 08. Start as Lucia in blue with **Restart Challenge** highlighted. The macro runs one attempt and stops sending input after the finish. Read the medal and **TIME** for this attempt. [Intermediate setup and route](loop.en.md#griffin-loop-intermediate)
+
+## Griffin Loop Advanced
+
+Gold requires 45 seconds or less. Use the medal and time on the completion screen for the current attempt. [Advanced setup and route](loop.en.md#griffin-loop-advanced)
 
 ## Other recordings
 

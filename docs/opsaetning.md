@@ -49,7 +49,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `timing_live/` | Menuer, pointpaneler, figurer og banebilleder. Brug stierne fra `--filer`. |
 | `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
-| `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner og Intermediate. |
+| `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner, Intermediate og Advanced. |
 
 ### Griffin Loop Beginner
 
@@ -74,6 +74,28 @@ python spil.py Griffin-Loop-Intermediate --filer
 ```
 
 Det forventede første tryk er **Cross**. Lad **Restart Challenge** være markeret, når du starter ét forsøg på PS5. Aflæs medaljen og **TIME**, når makroen stopper efter mål.
+
+### Griffin Loop Advanced
+
+Vælg **Griffin → Loop → Advanced** i Story Mode på PS5 som Lucia i blåt. Brug engelsk HUD ved 1280 × 720 og de samme kamera-, stick- og HUD-indstillinger som ved optagelse af referencebillederne. Gem følgende i `lokalt/work/griffin/loop/`.
+
+| Fil | Hvad du skal gemme |
+|---|---|
+| `advanced-restart.png` | Hele pausemenuen med **LOOP - ADVANCED** synlig og **Restart Challenge** markeret. |
+| `advanced-start.jpg` | Hele billedet af Lucia ved start efter genstart. |
+| `advanced-complete.jpg` | Hele billedet af skærmen med **LOOP - ADVANCED COMPLETE**. |
+| `hud.jpg`, `north.jpg`, `finish.jpg` | Hele billeder med spillets aktive HUD og minikortets to **N**-placeringer fra [Beginner-vejledningen](loop.da.md#gem-de-11-referencebilleder). Genbrug dem, hvis du allerede har dem. |
+| `advanced-arrow.png` | Farveudsnit på 29 × 21 centreret på en rød pil over en skive. |
+| `advanced-shotgun.png` | Farveudsnit på 91 × 24 tæt om den hvide tekst for at tage haglgeværet ved 05. |
+
+Gem de fulde billeder uden beskæring og de to PNG-udsnit uden skalering. Projektets afhængigheder omfatter SciPy til Advanced. Afspilning kræver ingen FFmpeg.
+
+```powershell
+python spil.py Griffin-Loop-Advanced --filer
+.\.venv\Scripts\python.exe spil.py Griffin-Loop-Advanced --billede .\lokalt\work\griffin\loop\advanced-restart.png
+```
+
+Billedtesten skal foreslå **Cross** uden at sende input. Ved afspilning skal **Restart Challenge** stadig være markeret. Brug `Griffin-Loop-Advanced` i [startkommandoen](#kør-én-runde-på-ps5). Makroen tjekker to nye menubilleder før Cross og kontrollerer startpositionen to gange. Den kører ét forsøg og lader **COMPLETE** stå på skærmen. Den offentlige version er kun testet offline.
 
 ### Griffin 3-Point
 

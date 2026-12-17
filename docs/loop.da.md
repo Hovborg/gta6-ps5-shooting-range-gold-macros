@@ -2,7 +2,7 @@
 
 [English](loop.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md)
 
-[Beginner](#griffin-loop-beginner) · [Intermediate](#griffin-loop-intermediate)
+[Beginner](#griffin-loop-beginner) · [Intermediate](#griffin-loop-intermediate) · [Advanced](#griffin-loop-advanced)
 
 ## Griffin Loop Beginner
 
@@ -87,3 +87,31 @@ Ved 01 aflæser [styringen af hjulet](../arkiv/Griffin-Loop-Intermediate/Guldrun
 De syv stræk fulgte **01 → 02 → 03 → 04 → 05 → 07 → mål**. [Bevægelsesfilerne](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/legs) bruger sekunder. [AI.json](../AI.json) viser aflæsninger fra [loggen](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) i `runs` og knaptryk og bevægelser med styrepindene i `inputs`. Tiderne for hændelser og input samt hvert stræks `start_ms` måles i millisekunder fra første stræk. Hvert `offset_ms` måles fra starten af det enkelte stræk. Brug loggen til at sammenligne forsøg, og lad makroen styre efter spilbilledet under afspilning.
 
 Aflæs medaljen og **TIME** efter mål. **BEST TIME** kan stamme fra et tidligere forsøg. Afspilning af den offentlige version på PS5 fra den markerede menu er endnu ikke verificeret.
+
+## Griffin Loop Advanced
+
+Vælg **Griffin → Loop → Advanced** i Story Mode på PS5 som Lucia i blåt. Sæt spilsproget til engelsk, og brug ubeskårne billeder på 1280 × 720. Sæt spillet på pause med **Restart Challenge** markeret. Følg [opsætningen til Advanced](opsaetning.md#griffin-loop-advanced), før du spiller.
+
+### Rute og våben
+
+Banen har 32 skiver fordelt på syv poster. Spillet trækker 0,5 sekunder fra for hver bullseye og lægger 5 sekunder til for hver straf.
+
+| Post | Våben i spillet | Skiver |
+|---|---|---:|
+| 01 | Tactical Rifle med kikkert | 9 |
+| 02 | Pistol fra bordet | 5 |
+| 03 | Pistol | 1 |
+| 04 | Pistol | 5 |
+| 05 | Haglgevær fra bordet | 5 |
+| 06 | Haglgevær | 1 |
+| 07 | Haglgevær | 6 |
+
+Ved 01 følger makroen det roterende hjul gennem kikkerten. Den retter kameraet ind efter kompasset og følger så en [fast sekvens på 2,798 sekunder](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/til-2.json) til pistolbordet.
+
+Fra 03 til mål aflæser [rutekoden](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/vej.py) kompasset og de lyserøde og røde prikker på minikortet. Den beregner Lucias position mellem billederne og justerer begge styrepinde under løbet. Kameraet bevæges i trin på 1/29,97 sekund.
+
+Ved 03–07 kobler makroen hver pil til en skive på minikortet. Den venter på, at sigtet falder til ro, og kontrollerer den røde midte. Ved 05 bremser den med L2 og venter på teksten om haglgeværet, før den trykker L1.
+
+Hold øje med, hvordan Lucia løber hen til pistolbordet ved post 02. Bliver pistolen taget lidt længere fra bordet, kan det give fem straffe på i alt 25 sekunder. Hvis makroen kommer skævt ind ved bordet, så stop og se på skærmen, før du starter et nyt forsøg.
+
+Guld kræver **højst 45 sekunder**. Aflæs medaljen og tiden for det aktuelle forsøg direkte på **COMPLETE**-skærmen. [Rundelog](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json)

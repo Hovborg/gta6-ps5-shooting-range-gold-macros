@@ -16,12 +16,15 @@ Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De
 |---|---|---:|---|
 | [Griffin Loop Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s | [Log](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 | [Griffin Loop Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s | [Log](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
+| [Griffin Loop Advanced](arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | `Griffin-Loop-Advanced` | 45 s | [Log](arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
 
-Spil som Lucia i blåt. Markér **Restart Challenge**, og lad menuen stå åben. Aflæs **TIME** i mål for det aktuelle forsøg. Begge offentlige makroer er kun testet offline.
+Spil som Lucia i blåt. Markér **Restart Challenge**, og lad menuen stå åben. Aflæs medaljen og tiden for det aktuelle forsøg på resultatskærmen. De offentlige Loop-makroer er kun testet offline.
 
 [Opsætning og rute for Beginner](docs/loop.da.md#griffin-loop-beginner) · Makroen tjekker minikortet før afgang fra hver post. Ved 04 vælger den vejen til 05 ud fra to aflæsninger.
 
 [Opsætning og rute for Intermediate](docs/loop.da.md#griffin-loop-intermediate) · Makroen følger hjulet ved 01, stopper også ved 03 og tjekker minikortet før hvert løbestræk.
+
+[Opsætning og rute for Advanced](docs/loop.da.md#griffin-loop-advanced) · Tactical Rifle med kikkert ved 01, pistol ved 02–04 og haglgevær ved 05–07. Makroen følger minikortet fra 03 til mål.
 
 ### Griffin 3-Point
 
@@ -115,6 +118,8 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
 | Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
 | OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
+| SciPy | Kobler pilene på skærmen til skiverne på minikortet i Loop Advanced. |
 | OpenAI Codex | Hjalp med at tilpasse makroerne ved at sammenligne skærmbilleder og logge mellem forsøgene. Afspilning kræver ingen AI-konto. |
+| Claude Code og FFmpeg | Brugt til at udvikle Loop Advanced og sammenholde optagelsen med tidspunkterne for controllerinput. Afspilning kræver ingen af dem. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

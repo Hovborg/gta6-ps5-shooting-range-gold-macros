@@ -16,12 +16,15 @@ These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 
 |---|---|---:|---|
 | [Griffin Loop Beginner](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | `Griffin-Loop-Beginner` | 30 s | [Log](arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 | [Griffin Loop Intermediate](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | `Griffin-Loop-Intermediate` | 40 s | [Log](arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
+| [Griffin Loop Advanced](arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | `Griffin-Loop-Advanced` | 45 s | [Log](arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
 
-Play as Lucia in blue. Highlight **Restart Challenge** and leave the menu open. At the finish, read **TIME** for this attempt. Both public macros have only been tested offline.
+Play as Lucia in blue. Highlight **Restart Challenge** and leave the menu open. Read the medal and time for this attempt on the results screen. The public Loop macros have only been tested offline.
 
 [Beginner setup and route](docs/loop.en.md#griffin-loop-beginner) · The macro checks the minimap before leaving each station. At 04 it uses two readings to choose the path to 05.
 
 [Intermediate setup and route](docs/loop.en.md#griffin-loop-intermediate) · The macro tracks the wheel at 01, adds a stop at 03 and checks the minimap before each leg.
+
+[Advanced setup and route](docs/loop.en.md#griffin-loop-advanced) · Scoped Tactical Rifle at 01, pistol at 02–04 and shotgun at 05–07. The macro follows the minimap from 03 to the finish.
 
 ### Griffin 3-Point
 
@@ -115,6 +118,8 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
 | Python 3.14 | Runs the macros and schedules controller input. |
 | OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
+| SciPy | Matches the arrows on screen to the targets on the minimap in Loop Advanced. |
 | OpenAI Codex | Helped tune the macros by comparing screenshots with input logs between attempts. Playback requires no AI account. |
+| Claude Code and FFmpeg | Used to develop Loop Advanced and review the recorded frames against controller timings. Neither is needed for playback. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)
