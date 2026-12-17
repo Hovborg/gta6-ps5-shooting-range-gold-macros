@@ -1712,6 +1712,15 @@
     "timing_live/ziRetry.png",
     "timing_live/ziTimeout.png"
   ],
+  "Zombie-Advanced": [
+    "zombie_advanced/backdrop.npz",
+    "zombie_advanced/clock.npz",
+    "zombie_advanced/complete.png",
+    "zombie_advanced/multiplier.npz",
+    "zombie_advanced/north.png",
+    "zombie_advanced/score.npz",
+    "zombie_advanced/targets.npz"
+  ],
   "Saloon-Beginner": [
     "ranch/snend.png",
     "ranch/sz0c.png",

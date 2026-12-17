@@ -17,6 +17,7 @@
 | [Hunting-Master](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py) | [170943_HMStick](../arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/status.json) |
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
+| [Zombie-Advanced](../arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py) | [log.json](../arkiv/Zombie-Advanced/Guldrunde-9300/log.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 | [Saloon-Intermediate](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | [182059_salStick](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json) |
 | [Saloon-Advanced](../arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | [log.json](../arkiv/Saloon-Advanced/Guldrunde-6650/log.json) |
@@ -52,7 +53,9 @@ Koden kontrollerer både timeren og skiltet på frugtboden. Tælleren alene kan 
 
 ## Zombie
 
-Makroen kontrollerer kameravinklen ved start. Intermediate har en særskilt aflæsning af det røde ur i de sidste sekunder. Hvis makroen sætter spillet på pause, skal du genoptage øvelsen og lade tiden løbe ud for at få resultatet.
+**Beginner og Intermediate** · Makroen kontrollerer kameravinklen ved start. Intermediate har en særskilt aflæsning af det røde ur i de sidste sekunder. Hvis makroen sætter spillet på pause, skal du genoptage øvelsen og lade tiden løbe ud for at få resultatet.
+
+**Advanced** · Spil som Lucia i båsen mærket 5 og 6 med **CLASS ASSAULT RIFLE**. Start fra **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Guld kræver 8000 point. Aflæs medaljen og pointene for forsøget på den nye resultatskærm. [Opsætning til Zombie Advanced](zombie.da.md)
 
 ## Saloon
 

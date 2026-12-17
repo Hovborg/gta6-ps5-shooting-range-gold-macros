@@ -50,7 +50,8 @@ def main(argv=None):
     local.configure(args.data, args.live, args.billede)
     local.guard()
     if args.bane in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate",
-                     "Griffin-Loop-Advanced", "Griffin-Hook-Beginner", "Saloon-Advanced"):
+                     "Griffin-Loop-Advanced", "Griffin-Hook-Beginner", "Saloon-Advanced",
+                     "Zombie-Advanced"):
         from motor.loop_player import play
         return play(ROOT / row["kode"], args.billede, args.live)
     if args.bane.startswith("Alien-"):

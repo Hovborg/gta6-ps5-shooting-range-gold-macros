@@ -75,6 +75,7 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Hunting | [Master](arkiv/Hunting-Master/Guldrunde-10200/170943_HMStick/round_options.py) | `Hunting-Master` | 10000 |
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
+| Zombie | [Advanced](arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py) | `Zombie-Advanced` | 8000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 | Saloon | [Advanced](arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | `Saloon-Advanced` | 6500 |
@@ -85,6 +86,10 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Alien | [Master](arkiv/Alien-Master/Guldrunde-14025/alien_master.py) | `Alien-Master` | 14000 |
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
+
+### Zombie Advanced
+
+Play as Lucia in the bay marked 5 and 6 with **CLASS ASSAULT RIFLE**. Start on **ZOMBIE - ADVANCED COMPLETE** with **Restart** available. The macro restarts once, tracks targets as they move and leaves the new result on screen. The public macro has only been tested offline. [Zombie Advanced setup](docs/zombie.en.md) · [Run log](arkiv/Zombie-Advanced/Guldrunde-9300/log.json)
 
 ### Saloon Advanced
 

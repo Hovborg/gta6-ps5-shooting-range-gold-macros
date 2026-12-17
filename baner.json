@@ -143,6 +143,18 @@
     "billede_sha256": "60c4cdd923510e36d84b4da23a8062f99ffd1ea57f244c22dc2ba84bcb511857",
     "note": "22 Bullseyes, 0 strafpoint og 2,874 s tilbage ved pause. Resultatet holdt, da tiden løb ud."
   },
+  "Zombie-Advanced": {
+    "resultat": 9300,
+    "enhed": "point",
+    "guld": 8000,
+    "kode": "arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py",
+    "log": [
+      "arkiv/Zombie-Advanced/Guldrunde-9300/log.json"
+    ],
+    "kilderunde": "guldprofil-zombie-advanced",
+    "billede_sha256": "bc1f17d1eee566db24e6a7fb5e0f3143ae7a5464816395fc250b76f1f9f92126",
+    "note": "Lucia mellem markering 5 og 6. Assault Rifle. Start ved ZOMBIE - ADVANCED COMPLETE med Restart synlig."
+  },
   "Saloon-Beginner": {
     "resultat": 4125,
     "enhed": "point",

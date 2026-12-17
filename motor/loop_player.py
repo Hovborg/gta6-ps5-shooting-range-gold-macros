@@ -34,9 +34,10 @@ def play(script, picture, client):
         if picture is not None:
             still = local.Still(picture)
             frame = capture(still).bgr
-            if script.parents[2].name == "Saloon-Advanced":
+            if script.parents[2].name in ("Saloon-Advanced", "Zombie-Advanced"):
                 if not refs.menu(frame):
-                    raise ValueError("Vis SALOON - ADVANCED COMPLETE med Restart.")
+                    course = script.parents[2].name.split("-")[0].upper()
+                    raise ValueError(f"Vis {course} - ADVANCED COMPLETE med Restart.")
                 return still.stick("right", .5, 0)
             if not refs.menu(frame):
                 course = script.parents[2].name.removeprefix("Griffin-").replace("-", " ")
