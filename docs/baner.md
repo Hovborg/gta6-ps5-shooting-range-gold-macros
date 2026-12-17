@@ -31,6 +31,7 @@
 | [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 | [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
 | [Griffin-Loop-Advanced](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
+| [Griffin-Hook-Beginner](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | [Log](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
 
 ## Cops & Robbers
 
@@ -99,6 +100,10 @@ Guld kræver højst 40 sekunder. Den gemte guldrunde brugte syv tidsstyrede str�
 ## Griffin Loop Advanced
 
 Guld kræver højst 45 sekunder. Aflæs medaljen og tiden for det aktuelle forsøg på afslutningsskærmen. [Opsætning og rute for Advanced](loop.da.md#griffin-loop-advanced)
+
+## Griffin Hook Beginner
+
+Guld kræver højst 25 sekunder. Aflæs medaljen og tiden for det aktuelle forsøg på **HOOK - BEGINNER COMPLETE**. Den arkiverede runde gav guld i spillet. Den offentlige makro er kun testet offline. Start den med **Restart Challenge** markeret. Den arkiverede inputlog starter med **Map** markeret. [Opsætning og rute til Hook](hook.da.md)
 
 ## Andre optagelser
 

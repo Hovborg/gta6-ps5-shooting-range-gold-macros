@@ -50,6 +50,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `ranch/` | Market scenes and timers, Saloon menus and counter digits. |
 | `fruitclock/` | Locally generated Market timer and medal references. |
 | `griffin/loop/` | Local reference images for Griffin Loop Beginner, Intermediate and Advanced. |
+| `griffin/hook/` | Pause, completion and pickup references for Griffin Hook Beginner. |
 
 ### Griffin Loop Beginner
 
@@ -127,6 +128,10 @@ For **Advanced**, add these references to the shared images in the table above.
 Select Advanced with **Restart Challenge** highlighted. The macro waits for full Focus at the start marker. At station 03, it switches to the R3 view if needed and activates Focus. You may need to adjust stick sensitivity. The recording used custom settings without saving their values.
 
 Test the highlighted restart menu with `--billede` before playback. Check the [run logs](ranges.en.md#griffin-3-point) for station changes.
+
+### Griffin Hook Beginner
+
+Select **Griffin → Hook → Beginner** in PS5 Story Mode as Lucia. Use the English HUD and an uncropped 1280 × 720 Remote Play feed. Pause in the challenge and highlight **Restart Challenge**. Follow the [Hook guide](hook.en.md#reference-images) to capture the reference images and test the menu offline. For playback, use `Griffin-Hook-Beginner` in the [launcher command](#run-one-challenge-on-ps5).
 
 ### Saloon Beginner
 

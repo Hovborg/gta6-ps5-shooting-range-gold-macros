@@ -4,7 +4,7 @@
 
 Brug en agent, der kan køre lokale kommandoer og se billeder. Hent [projektet som ZIP](https://github.com/Hovborg/gta6-ps5-shooting-range-gold-macros/archive/refs/heads/main.zip), pak det ud og følg [installationsvejledningen](opsaetning.md). Åbn mappen med `ai.py` i agenten. Giv den [AI.json](../AI.json) og beskeden herunder.
 
-> Gennemfør alle understøttede baner i GTA VI Story Mode fra AI.json. Følg docs/agent.da.md. Start med offlinekontrollen. Når jeg har godkendt styring af PS5, skal du bruge de synlige menuer og køre én passende makro ad gangen. Kontrollér rundens medalje og resultat, før du går videre. Prøv hver klar bane én gang, og giv derefter baner uden guld ét ekstra forsøg. Stop ved en ukendt skærm. Fortæl, hvilke filer og baner der mangler.
+> Gennemfør alle understøttede baner i GTA VI Story Mode fra AI.json. Følg docs/agent.da.md. Start med offlinekontrollen. Når jeg har godkendt styring af PS5, skal du bruge de synlige menuer og køre én passende makro ad gangen. Kontrollér rundens medalje og resultat, før du går videre. Prøv hver klar bane én gang, og giv derefter baner uden guld ét ekstra forsøg, hvor vejledningen tillader det. Stop ved en ukendt skærm. Fortæl, hvilke filer og baner der mangler.
 
 Agenten læser menuerne og vælger næste bane. Python sørger for timingen af knaptrykkene. En chat, der kun kan læse JSON-filen, kan analysere målingerne. Afspilning kræver lokal Python, PsConnector, spillet og dine egne referencebilleder.
 
@@ -31,6 +31,8 @@ Til `Griffin-Loop-Intermediate` viser `python spil.py Griffin-Loop-Intermediate 
 Til `Griffin-Loop-Advanced` skal du følge [opsætningen og offlinetesten til Advanced](opsaetning.md#griffin-loop-advanced). Kør `python ai.py data Griffin-Loop-Advanced` for at se det dokumenterede resultat og inputloggen.
 
 I `AI.json` og `python ai.py data Griffin-3-Point-Advanced` har `runs` to ekstra hændelsestyper. Hver `step` viser tiden ved stationen, afvigelser i pixels, antallet af markører og om afvigelserne er inden for grænsen. Hver `grid` viser markørernes placering ved station 03. Feltet `inputs` samler knaptryk og stickbevægelser pr. log med millisekunder fra første bevægelse. Brug inputloggen til analyse, og lad makroen styre efter spilbilledet.
+
+Følg [Hook-vejledningen](hook.da.md#referencebilleder) til `Griffin-Hook-Beginner`, og kontrollér, at `probe` foreslår **Cross**, når **Restart Challenge** er markeret. Kør `python ai.py data Griffin-Hook-Beginner` for at se den gemte runde. Den arkiverede inputlog starter med **Map** markeret.
 
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
 
@@ -71,6 +73,8 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **[Griffin Loop Advanced](loop.da.md#griffin-loop-advanced)** · Kontrollér Lucia i blåt, **LOOP - ADVANCED** og at **Restart Challenge** er markeret før `run Griffin-Loop-Advanced`. Aflæs medaljen og tiden på et nyt billede af **COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 45 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input. Brug makroen sammen med nye billeder fra spillet. Den oprindelige log starter på Map og indeholder input efter mål. Afspiller du de input med Restart Challenge markeret, flytter du menuvalget.
 
+**[Griffin Hook Beginner](hook.da.md)** · Kontrollér, at du spiller som Lucia på **HOOK - BEGINNER**, og at **Restart Challenge** er markeret før `run Griffin-Hook-Beginner`. Kør ét forsøg uden pause eller omforsøg. Aflæs medaljen og tiden på et nyt billede af **HOOK - BEGINNER COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 25 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input. Den offentlige makro er kun testet offline.
+
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 
 **Saloon Beginner** kræver [plads 4](opsaetning.md#saloon-beginner). Hvis pausemenuen dækker resultatet, skal du lukke den og se det nye billede, før du registrerer medaljen.
@@ -82,7 +86,7 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 **[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Advanced holder to pauser. Master holder én på ca. 129 sekunder. Begge fortsætter automatisk. Send ingen menuvalg under pauserne. De samlede sekvenser er kun testet offline. På Intermediate og Advanced tæller uret videre efter sidste input. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
-2. Kontrollér bane og sværhedsgrad. Markér **Map** i pausemenuen på Alien og genstart på de øvrige baner. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
+2. Kontrollér bane og sværhedsgrad. Markér **Map** på Alien, **Restart Challenge** på Griffin Loop og Hook eller genstart på de øvrige baner i pausemenuen. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
 3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.

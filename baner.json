@@ -306,5 +306,17 @@
     "kilderunde": "guldprofil-loop-advanced",
     "billede_sha256": "637b417bec9a4fe3b7ec381f9edf189ced88afb51389bf824c57bcdb2f7321b7",
     "note": "Syv poster. Markér Restart Challenge. Kontrollér tid og medalje på LOOP - ADVANCED COMPLETE."
+  },
+  "Griffin-Hook-Beginner": {
+    "resultat": 20201,
+    "enhed": "ms",
+    "guld": 25000,
+    "kode": "arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py",
+    "log": [
+      "arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json"
+    ],
+    "kilderunde": "guldprofil-hook-beginner",
+    "billede_sha256": "2e325fc32789fc48b2ff8dc11670e603ab05d3541af55df6a79e62cdfae88b85",
+    "note": "Fire poster. Markér Restart Challenge. Kontrollér tid og medalje på HOOK - BEGINNER COMPLETE."
   }
 }

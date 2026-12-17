@@ -34,10 +34,15 @@ def play(script, picture, client):
         if picture is not None:
             still = local.Still(picture)
             if not refs.menu(capture(still).bgr):
-                level = script.parents[2].name.split("-")[-1]
-                raise ValueError(f"Vælg Restart Challenge på Loop {level}.")
+                course = script.parents[2].name.removeprefix("Griffin-").replace("-", " ")
+                raise ValueError(f"Vælg Restart Challenge på {course}.")
             return still.tap("cross", .083)
         with exclusive(local.ROOT / "lokalt" / "loop"), local.viewer() as pad:
-            # The Loop adapter serializes frame and movement calls on this one
+            # The shared Loop and Hook adapter serializes frame and movement calls on this one
             # verified client. It also checks STOP and F9 during each segment.
-            return game.run(pad.ps, refs)
+            result = game.run(pad.ps, refs)
+            # The archived Advanced entry raises on every unconfirmed exit.
+            # Its only normal return follows the COMPLETE check in ben8.
+            if result is None and script.parents[2].name == "Griffin-Loop-Advanced":
+                return True
+            return result

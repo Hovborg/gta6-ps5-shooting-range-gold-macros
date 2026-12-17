@@ -31,6 +31,7 @@
 | [Griffin-Loop-Beginner](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Beginner/Guldrunde-29-595/log.json) |
 | [Griffin-Loop-Intermediate](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Intermediate/Guldrunde-37-527/log.json) |
 | [Griffin-Loop-Advanced](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/griffin_loop/spil.py) | [log.json](../arkiv/Griffin-Loop-Advanced/Guldrunde-36-161/log.json) |
+| [Griffin-Hook-Beginner](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | [Log](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
 
 ## Cops & Robbers
 
@@ -99,6 +100,10 @@ Gold requires 40 seconds or less. The recorded gold run used seven timed legs th
 ## Griffin Loop Advanced
 
 Gold requires 45 seconds or less. Use the medal and time on the completion screen for the current attempt. [Advanced setup and route](loop.en.md#griffin-loop-advanced)
+
+## Griffin Hook Beginner
+
+Gold requires 25 seconds or less. Read the medal and time for the current attempt on **HOOK - BEGINNER COMPLETE**. The archived run earned gold in-game. The public macro has only been tested offline. Start it with **Restart Challenge** highlighted. The archived input starts on **Map**. [Hook setup and route](hook.en.md)
 
 ## Other recordings
 

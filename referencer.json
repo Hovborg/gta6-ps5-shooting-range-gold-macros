@@ -2164,5 +2164,14 @@
     "griffin/loop/finish.jpg",
     "griffin/loop/hud.jpg",
     "griffin/loop/north.jpg"
+  ],
+  "Griffin-Hook-Beginner": [
+    "griffin/hook/complete.jpg",
+    "griffin/hook/l1.png",
+    "griffin/hook/restart.png",
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

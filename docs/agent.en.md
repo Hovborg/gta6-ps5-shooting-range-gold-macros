@@ -4,7 +4,7 @@
 
 Use an agent that can run local commands and inspect images. Download the [project ZIP](https://github.com/Hovborg/gta6-ps5-shooting-range-gold-macros/archive/refs/heads/main.zip), extract it and complete [setup](setup.en.md). Open the folder containing `ai.py` in your agent. Give it [AI.json](../AI.json) and the message below.
 
-> Work through every supported GTA VI Story Mode challenge in AI.json. Follow docs/agent.en.md. Start with the offline checks. Once I authorise PS5 control, use the visible menus and run one matching macro at a time. Check the current medal and result before moving on. Try each ready challenge once, then retry missed targets once. Stop on an unfamiliar screen. Report missing files and unresolved challenges.
+> Work through every supported GTA VI Story Mode challenge in AI.json. Follow docs/agent.en.md. Start with the offline checks. Once I authorise PS5 control, use the visible menus and run one matching macro at a time. Check the current medal and result before moving on. Try each ready challenge once, then retry missed targets once where the guide allows it. Stop on an unfamiliar screen. Report missing files and unresolved challenges.
 
 The agent reads the menus and chooses the next challenge. Python handles the timed input. A chat that can only read the JSON can analyse the observations. Playing requires local Python, PsConnector, the game and your own reference images.
 
@@ -31,6 +31,8 @@ For `Griffin-Loop-Intermediate`, list the references with `python spil.py Griffi
 For `Griffin-Loop-Advanced`, follow the [Advanced setup and offline test](setup.en.md#griffin-loop-advanced). Run `python ai.py data Griffin-Loop-Advanced` to inspect the recorded result and input log.
 
 In `AI.json` and `python ai.py data Griffin-3-Point-Advanced`, the `runs` list includes two extra events. Each `step` gives the time at the station, pixel offsets, marker count and whether the offsets are within tolerance. Each `grid` gives marker positions at station 03. The `inputs` list groups button and stick changes by log, in milliseconds from the first movement. Use it for analysis. Let the macro respond to the current screen during play.
+
+For `Griffin-Hook-Beginner`, follow the [Hook guide](hook.en.md#reference-images) and check that `probe` proposes **Cross** from the highlighted **Restart Challenge** entry. Use `python ai.py data Griffin-Hook-Beginner` to inspect the recorded run. The archived input starts on **Map**.
 
 For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
 
@@ -71,6 +73,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 
 **[Griffin Loop Advanced](loop.en.md#griffin-loop-advanced)** · Verify Lucia in blue, **LOOP - ADVANCED** and **Restart Challenge** highlighted before `run Griffin-Loop-Advanced`. Read the medal and time on a fresh **COMPLETE** image and record the time in milliseconds. Gold requires 45 seconds or less. If the macro stops early, inspect the screen before any further input. Use the macro with fresh video frames. The original log starts on Map and includes inputs after the finish. Replaying those inputs from Restart Challenge would move the menu selection.
 
+**[Griffin Hook Beginner](hook.en.md)** · Verify Lucia, **HOOK - BEGINNER** and **Restart Challenge** highlighted before `run Griffin-Hook-Beginner`. Run one attempt without pausing or retrying. Read the medal and time on a fresh **HOOK - BEGINNER COMPLETE** image and record the time in milliseconds. Gold requires 25 seconds or less. If the macro stops early, inspect a fresh screen before any further input. The public macro has only been tested offline.
+
 **Hunting Master** requires [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) with **Restart Challenge** highlighted in the challenge pause menu. If the pause menu covers the results, close it and read the current medal before recording it.
 
 **Saloon Beginner** requires [booth 4](setup.en.md#saloon-beginner). If the pause menu covers the results, close it and inspect the new screen before recording the medal.
@@ -82,7 +86,7 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 **[Alien](setup.en.md#alien)** · Pause an active round as Lucia. With **Map** highlighted, `probe` should return `right`. Advanced pauses twice. Master pauses for about 129 seconds. Both resume automatically. Do not send menu input during pauses. Both combined sequences have only been tested offline. On Intermediate and Advanced, the clock keeps running after the last input. Wait for the result, then request a fresh screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
-2. Confirm the range and difficulty. Highlight **Map** for Alien or retry for other challenges in the pause menu. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
+2. Confirm the range and difficulty. In the pause menu, highlight **Map** for Alien, **Restart Challenge** for Griffin Loop and Hook, or retry for the other challenges. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
 3. If the round pauses, inspect the screen before resuming. Finish the challenge and read the results screen. Check the range and difficulty again. The last clock sample can differ from the final time.
 4. For `MEDAL` use `gold`, `silver`, `bronze`, `none` or `unknown`. For `VALUE` use integer points or milliseconds, e.g. 7.5 seconds is `7500`. If the attempt failed to start, use `unknown 0`. The agent reads the medal. The tool checks the reported gold against the target and requires a detected start.
 5. Check `plan` again. Resolve `pending` before starting another run. If a command failed, get a fresh screen before deciding whether to continue. Progress stays in `lokalt/ai/progress.json`.

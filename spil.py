@@ -49,7 +49,8 @@ def main(argv=None):
                          "Se --filer og docs/opsaetning.md.")
     local.configure(args.data, args.live, args.billede)
     local.guard()
-    if args.bane in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate", "Griffin-Loop-Advanced"):
+    if args.bane in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate",
+                     "Griffin-Loop-Advanced", "Griffin-Hook-Beginner"):
         from motor.loop_player import play
         return play(ROOT / row["kode"], args.billede, args.live)
     if args.bane.startswith("Alien-"):

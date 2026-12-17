@@ -50,6 +50,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `ranch/` | Market-scener og ure samt Saloon-menuer og cifre til tælleren. |
 | `fruitclock/` | Lokalt byggede Market-filer til ur og medaljefelter. |
 | `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner, Intermediate og Advanced. |
+| `griffin/hook/` | Referencer til pausemenu, resultatskærm og våbenopsamling i Griffin Hook Beginner. |
 
 ### Griffin Loop Beginner
 
@@ -127,6 +128,10 @@ Til **Advanced** skal du også gemme følgende billeder.
 Vælg Advanced med **Restart Challenge** markeret. Makroen venter på fuld Focus ved startmarkeringen. Ved station 03 skifter den om nødvendigt til R3-visningen og aktiverer Focus. Du kan få brug for at justere stickfølsomheden. De ændrede indstillinger fremgår ikke af rundeloggen.
 
 Test med `--billede`, mens genstart er markeret. Se stationsskiftene i [rundeloggene](baner.md#griffin-3-point).
+
+### Griffin Hook Beginner
+
+Vælg **Griffin → Hook → Beginner** i Story Mode på PS5 som Lucia. Brug engelsk HUD og et ubeskåret Remote Play-billede på 1280 × 720. Sæt øvelsen på pause, og markér **Restart Challenge**. Følg [Hook-vejledningen](hook.da.md#referencebilleder) for at tage referencebillederne og teste menuen offline. Brug `Griffin-Hook-Beginner` i [startkommandoen](#kør-én-runde-på-ps5) ved afspilning.
 
 ### Saloon Beginner
 

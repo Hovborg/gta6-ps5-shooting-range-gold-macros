@@ -62,11 +62,15 @@ def check_row(name, row):
         require(row["resultat"] >= row["guld"], f"Under guld • {name}")
         if row["enhed"] == "point":
             require(any(e[1] == row["resultat"] for e in events), f"Point mangler • {name}")
-    if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate", "Griffin-Loop-Advanced"):
+    if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate",
+                "Griffin-Loop-Advanced", "Griffin-Hook-Beginner"):
         from motor.loop_data import check_run
         path = archived(name, row["log"][0], ".json")
         log = json.loads(path.read_bytes())
-        if name == "Griffin-Loop-Advanced":
+        if name == "Griffin-Hook-Beginner":
+            from motor.hook_data import verify
+            verify(log, path.parent, row)
+        elif name == "Griffin-Loop-Advanced":
             from motor.loop_advanced import verify
             verify(log, path.parent, row)
         elif name == "Griffin-Loop-Intermediate":
@@ -108,6 +112,13 @@ def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
     for name, paths in references.items():
+        if name == "Griffin-Hook-Beginner":
+            require(len(paths) == 7 and set(paths) == {
+                "griffin/hook/complete.jpg", "griffin/hook/l1.png", "griffin/hook/restart.png",
+                "griffin/loop/advanced-arrow.png", "griffin/loop/finish.jpg",
+                "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
+            }, "Ugyldige Hook-referencer")
+            continue
         if name in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate", "Griffin-Loop-Advanced"):
             require(paths and all(re.fullmatch(r"griffin/loop/[a-z0-9-]+\.(?:png|jpg)", p)
                                   for p in paths), "Ugyldig Loop-reference")
@@ -140,11 +151,16 @@ def new_rounds(source):
         if folder.is_dir() and folder.relative_to(source) not in known:
             if folder.parent == source / "Griffin-Loop/Advanced/Guld":
                 from motor.loop_advanced import RESULT_SHA256, SOURCE_SHA256
-                images = [p for p in folder.rglob("resultat*.jpg") if p.is_file()]
-                logs = [p for p in folder.rglob("input*.json") if p.is_file()]
-                if len(images) == len(logs) == 1 and images[0].parent == logs[0].parent:
-                    if digest(images[0]) == RESULT_SHA256 and digest(logs[0]) == SOURCE_SHA256:
-                        continue
+            elif folder.relative_to(source).parts[0] == "Griffin-Hook":
+                from motor.hook_data import RESULT_SHA256, SOURCE_SHA256
+            else:
+                print("Kontrollér", folder.relative_to(source).as_posix())
+                continue
+            images = [p for p in folder.rglob("resultat*.jpg") if p.is_file()]
+            logs = [p for p in folder.rglob("input*.json") if p.is_file()]
+            if len(images) == len(logs) == 1 and images[0].parent == logs[0].parent:
+                if digest(images[0]) == RESULT_SHA256 and digest(logs[0]) == SOURCE_SHA256:
+                    continue
             print("Kontrollér", folder.relative_to(source).as_posix())
 
 

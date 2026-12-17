@@ -2,7 +2,7 @@
 
 [English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [AI-agent](docs/agent.da.md) · [Baner og rundelogge](docs/baner.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
 
 Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De bruger billeder på 1280 × 720 til at kontrollere startmenuen. De fleste følger også spillets ur, point eller figurer undervejs.
 
@@ -39,6 +39,14 @@ Spil som Lucia i blåt. Markér **Restart Challenge**, og lad menuen stå åben.
 **3-Point Intermediate** · Gem Focus til station 03. Brug sluttiden fra resultatskærmen.
 
 **3-Point Advanced** · Start med fuld Focus. Makroen bruger R3-visningen ved station 03. [Tjek dine stickindstillinger](docs/opsaetning.md#griffin-3-point), hvis bevægelserne rammer ved siden af.
+
+### Griffin Hook
+
+| Python-makro | Banenavn | Guldkrav | Rundelog |
+|---|---|---:|---|
+| [Griffin Hook Beginner](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | `Griffin-Hook-Beginner` | 25 s | [Log](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
+
+Spil som Lucia med engelsk HUD. Markér **Restart Challenge**. Makroen kører ét forsøg uden pause eller omforsøg. Aflæs medaljen og tiden på **HOOK - BEGINNER COMPLETE**. Den offentlige makro er kun testet offline. [Opsætning og rute til Hook](docs/hook.da.md)
 
 ## Spil med en AI-agent
 
@@ -118,8 +126,8 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Henter billedet fra PS5 og sender controllerinput. |
 | Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
 | OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
-| SciPy | Kobler pilene på skærmen til skiverne på minikortet i Loop Advanced. |
+| SciPy | Kobler registrerede markører til skiver i Griffin Loop Advanced og Hook Beginner. |
 | OpenAI Codex | Hjalp med at tilpasse makroerne ved at sammenligne skærmbilleder og logge mellem forsøgene. Afspilning kræver ingen AI-konto. |
-| Claude Code og FFmpeg | Brugt til at udvikle Loop Advanced og sammenholde optagelsen med tidspunkterne for controllerinput. Afspilning kræver ingen af dem. |
+| Claude Code og FFmpeg | Brugt til at udvikle Loop Advanced og Hook Beginner og sammenholde optagelserne med tidspunkterne for controllerinput. Afspilning kræver ingen af dem. |
 
 [Alle kodevarianter](arkiv) · [Kontrol af nye guldrunder](docs/udgivelse.md)

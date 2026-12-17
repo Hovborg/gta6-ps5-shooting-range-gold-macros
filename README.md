@@ -2,7 +2,7 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Rodgers Ranch](#rodgers-ranch-macros)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Rodgers Ranch](#rodgers-ranch-macros)
 
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
@@ -39,6 +39,14 @@ Play as Lucia in blue. Highlight **Restart Challenge** and leave the menu open. 
 **3-Point Intermediate** · Save Focus for station 03. Use the finish time on the results screen.
 
 **3-Point Advanced** · Start with full Focus. The macro uses the R3 view at station 03. [Check your stick settings](docs/setup.en.md#griffin-3-point) if movement is off.
+
+### Griffin Hook
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin Hook Beginner](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | `Griffin-Hook-Beginner` | 25 s | [Log](arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
+
+Play as Lucia with the English HUD. Highlight **Restart Challenge**. The macro makes one attempt without pausing or retrying. Read the medal and time on **HOOK - BEGINNER COMPLETE**. The public macro has only been tested offline. [Hook setup and route](docs/hook.en.md)
 
 ## Play with an AI agent
 
@@ -118,8 +126,8 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 | [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
 | Python 3.14 | Runs the macros and schedules controller input. |
 | OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
-| SciPy | Matches the arrows on screen to the targets on the minimap in Loop Advanced. |
+| SciPy | Matches detected markers to targets in Griffin Loop Advanced and Hook Beginner. |
 | OpenAI Codex | Helped tune the macros by comparing screenshots with input logs between attempts. Playback requires no AI account. |
-| Claude Code and FFmpeg | Used to develop Loop Advanced and review the recorded frames against controller timings. Neither is needed for playback. |
+| Claude Code and FFmpeg | Used to develop Loop Advanced and Hook Beginner and compare gameplay footage with controller timings. Neither is needed for playback. |
 
 [All code variants](arkiv) · [Verifying new gold runs](docs/publishing.en.md)
