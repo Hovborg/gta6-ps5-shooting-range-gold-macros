@@ -52,6 +52,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner, Intermediate og Advanced. |
 | `griffin/hook/` | Referencer til pausemenu, resultatskærm og våbenopsamling i Griffin Hook Beginner. |
 | `zombie_advanced/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Advanced. |
+| `zombie_master/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Master. |
 
 ### Griffin Loop Beginner
 
@@ -215,6 +216,10 @@ På **Advanced** og **Master** skal du lade **Map** være markeret under automat
 
 Spil som Lucia i båsen mærket 5 og 6 på Rodgers Ranch. Kontrollér **CLASS ASSAULT RIFLE**, og start fra **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Følg [vejledningen til Zombie Advanced](zombie.da.md) for at klargøre dine egne referencer og afprøve resultatskærmen offline.
 
+### Zombie Master
+
+Spil som Lucia i båsen mærket 5 og 6 på Rodgers Ranch. Kontrollér **CLASS SHOTGUN**, og brug engelsk HUD med et ubeskåret billede på 1280 × 720. Lad **ZOMBIE - MASTER COMPLETE** stå med **Restart** tilgængelig. Følg [vejledningen til Zombie Master](zombie-master.da.md) for at kalibrere til haglgeværet i `lokalt/work/zombie_master/` og afprøve startskærmen offline.
+
 ### Hunting og Cops & Robbers
 
 Gem tre billeder i `timing_live`. Brug `enkelt.png` med et encifret Bullseyes-tal, `dobbelt.png` med et tocifret tal og `resultat.png` med afslutningsoverskrift og genstartsfelt. Har du allerede en `saloon315.npz`, bruger programmet den sammen med `000905_round100/20c.png`. Cops indlæser også Hunting-skabeloner ved opstart.
@@ -242,7 +247,7 @@ Advanced og Master bruger desuden `timing_live/033816_advanced/g5.png` og `timin
 
 1. Aktivér [Remote Play](https://www.playstation.com/da-dk/remote-play/) på din PS5.
 2. Hent og udpak [PsConnector v0.0.1-dev.2 til Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Forbind konsollen i `psconnector-view` efter [klientens vejledning](https://github.com/loykin/psconnector).
-3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Lad banens **COMPLETE**-skærm stå med **Restart** tilgængelig på Zombie Advanced og Saloon Advanced. Markér **Map** i pausemenuen på Alien. Markér genstart i pausemenuen på de øvrige baner. Kontrollér, at ingen andre programmer styrer konsollen.
+3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Lad banens **COMPLETE**-skærm stå med **Restart** tilgængelig på Zombie Advanced, Zombie Master og Saloon Advanced. Markér **Map** i pausemenuen på Alien. Markér genstart i pausemenuen på de øvrige baner. Kontrollér, at ingen andre programmer styrer konsollen.
 4. Test menuen med `--billede`. Kontrollér, at det foreslåede controllerinput passer til den valgte menu.
 5. Kør kommandoerne herunder for Zombie Beginner. Indsæt den fulde sti til `python/psconnector.py` fra din udpakkede PsConnector-mappe, når PowerShell spørger.
 

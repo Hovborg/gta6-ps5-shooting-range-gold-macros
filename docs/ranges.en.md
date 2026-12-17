@@ -18,6 +18,7 @@
 | [Zombie-Beginner](../arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | [192040_zombiePlay](../arkiv/Zombie-Beginner/Guldrunde-6175/192040_zombiePlay/status.json) |
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Zombie-Advanced](../arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py) | [log.json](../arkiv/Zombie-Advanced/Guldrunde-9300/log.json) |
+| [Zombie-Master](../arkiv/Zombie-Master/Guldrunde-14825/zombie_master/master.py) | [log.json](../arkiv/Zombie-Master/Guldrunde-14825/log.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 | [Saloon-Intermediate](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | [182059_salStick](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json) |
 | [Saloon-Advanced](../arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | [log.json](../arkiv/Saloon-Advanced/Guldrunde-6650/log.json) |
@@ -56,6 +57,8 @@ The [launcher](../motor/hunting.py) selects the correct version of `hunt_int.py`
 **Beginner and Intermediate** · The macro checks the camera angle at the start. Intermediate uses a separate reader for the red timer in the final seconds. If the macro pauses the game, resume the challenge and let time expire to see the result.
 
 **Advanced** · Play as Lucia in the bay marked 5 and 6 with **CLASS ASSAULT RIFLE**. Start from **ZOMBIE - ADVANCED COMPLETE** with **Restart** available. Gold requires 8000 points. Read the medal and score for the attempt on the new results screen. [Zombie Advanced setup](zombie.en.md)
+
+**Master** · Play as Lucia in the bay marked 5 and 6 with **CLASS SHOTGUN**. Start from **ZOMBIE - MASTER COMPLETE** with **Restart** available. Gold requires 10000 points. The macro tracks groups in real time, aims between nearby targets and checks positions where targets can hide. Read the medal and score on the new results screen. The public macro has only been tested offline. [Zombie Master setup](zombie-master.en.md)
 
 ## Saloon
 

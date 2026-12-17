@@ -74,6 +74,9 @@ def challenge(name):
     if name == "Zombie-Advanced":
         from motor.zombie_advanced import details
         entry.update(details(logs[0]))
+    if name == "Zombie-Master":
+        from motor.zombie_master import details
+        entry.update(details(logs[0]))
     if name == "Saloon-Advanced":
         from motor.saloon_advanced import details
         entry.update(details(logs[0]))
@@ -139,6 +142,7 @@ def export():
             "Inputs follow log order. Griffin 3-Point Advanced starts at first movement. Hunting Master includes menu input. Subtract start_ms[i] from inputs[i] timestamps to measure time since restart. The before and resumed events use the original host clock.",
             "Saloon Intermediate inputs include the menu. Here start_ms[i] marks the first clock check, about 2950 ms after releasing Cross. The pt rows record score checks, including attempts with no change in score.",
             "Zombie Advanced tracks moving targets from the live view. Use event_columns to interpret the recording. Do not replay its inputs or the camera search after tracking ended.",
+            "Zombie Master resets the camera before Cross and aims at single targets or pairs. Group labels are estimates. Use the live view for each shot and ignore the recorded tail after tracking ends.",
             "Saloon Advanced tracks targets and changes aim after each shot. Its inputs describe one attempt, starting with the camera turn before Cross. Use event_columns for its runs.",
             "Saloon Master inputs start at the pause overlay on a result. Here start_ms[i] marks zero points and 60000 ms on the clock before L2. Both h and pt rows end with the penalty count.",
             "Loop uses PC milliseconds from Cross on Beginner and from the first leg on Intermediate. A leg contains scheduled movement relative to its own start. Nested camera and step durations are in seconds. Use the board time for gold.",
@@ -156,7 +160,7 @@ def export():
             "For missing files see python ai.py data ID. Use recorded inputs for analysis only. Run the macro against the current screen.",
             "Only with the player's permission in Story Mode, use python ai.py screen --live CLIENT. Inspect the returned local image.",
             "Use python ai.py menu KEY --seen TOKEN --live CLIENT for one visible menu choice. Inspect each new screen.",
-            "Check range and difficulty. For Zombie Advanced and Saloon Advanced stay on COMPLETE with Restart available. Highlight Map for Alien, Restart Challenge for Griffin Loop and Hook, or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once.",
+            "Check range and difficulty. For Zombie Advanced, Zombie Master and Saloon Advanced stay on COMPLETE with Restart available. Highlight Map for Alien, Restart Challenge for Griffin Loop and Hook, or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once.",
             "Inspect the new screen. Check for a pause overlay. Read the medal on the current results screen.",
             "Read the current result. Use python ai.py record ID MEDAL VALUE --seen TOKEN with points or integer milliseconds.",
             "Refresh the plan. Continue with the next unresolved challenge. Stop on unknown screens, STOP or a player interruption."

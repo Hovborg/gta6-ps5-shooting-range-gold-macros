@@ -76,6 +76,7 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Zombie | [Advanced](arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py) | `Zombie-Advanced` | 8000 |
+| Zombie | [Master](arkiv/Zombie-Master/Guldrunde-14825/zombie_master/master.py) | `Zombie-Master` | 10000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 | Saloon | [Advanced](arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | `Saloon-Advanced` | 6500 |
@@ -90,6 +91,10 @@ Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediat
 ### Zombie Advanced
 
 Spil som Lucia i båsen mærket 5 og 6 med **CLASS ASSAULT RIFLE**. Start på **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Makroen genstarter én gang, følger de bevægelige figurer og lader det nye resultat stå på skærmen. Den offentlige makro er kun testet offline. [Opsætning til Zombie Advanced](docs/zombie.da.md) · [Rundelog](arkiv/Zombie-Advanced/Guldrunde-9300/log.json)
+
+### Zombie Master
+
+Spil som Lucia i båsen mærket 5 og 6 med **CLASS SHOTGUN**. Start på **ZOMBIE - MASTER COMPLETE**, hvor **Restart** er tilgængelig. Makroen genstarter én gang, sigter mellem figurer, der står tæt, og lader det nye resultat stå på skærmen. Den offentlige makro er kun testet offline. [Opsætning til Zombie Master](docs/zombie-master.da.md) · [Rundelog](arkiv/Zombie-Master/Guldrunde-14825/log.json)
 
 ### Saloon Advanced
 

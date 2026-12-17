@@ -76,6 +76,7 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Zombie | [Beginner](arkiv/Zombie-Beginner/Guldrunde-6175/zombie_Beginner.py) | `Zombie-Beginner` | 6000 |
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Zombie | [Advanced](arkiv/Zombie-Advanced/Guldrunde-9300/zombie/spil.py) | `Zombie-Advanced` | 8000 |
+| Zombie | [Master](arkiv/Zombie-Master/Guldrunde-14825/zombie_master/master.py) | `Zombie-Master` | 10000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
 | Saloon | [Advanced](arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | `Saloon-Advanced` | 6500 |
@@ -90,6 +91,10 @@ Market uses seconds. The other ranges use points. The Market Intermediate source
 ### Zombie Advanced
 
 Play as Lucia in the bay marked 5 and 6 with **CLASS ASSAULT RIFLE**. Start on **ZOMBIE - ADVANCED COMPLETE** with **Restart** available. The macro restarts once, tracks targets as they move and leaves the new result on screen. The public macro has only been tested offline. [Zombie Advanced setup](docs/zombie.en.md) · [Run log](arkiv/Zombie-Advanced/Guldrunde-9300/log.json)
+
+### Zombie Master
+
+Play as Lucia in the bay marked 5 and 6 with **CLASS SHOTGUN**. Start on **ZOMBIE - MASTER COMPLETE** with **Restart** available. The macro restarts once, aims between nearby targets and leaves the new result on screen. The public macro has only been tested offline. [Zombie Master setup](docs/zombie-master.en.md) · [Run log](arkiv/Zombie-Master/Guldrunde-14825/log.json)
 
 ### Saloon Advanced
 

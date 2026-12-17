@@ -16,7 +16,7 @@ def package(folder):
     sys.modules[name] = module
     try:
         spec.loader.exec_module(module)
-        yield importlib.import_module(name + ".spil")
+        yield importlib.import_module(name + "." + getattr(module, "ENTRY", "spil"))
     finally:
         for key in list(sys.modules):
             if key == name or key.startswith(name + "."):
@@ -34,6 +34,10 @@ def play(script, picture, client):
         if picture is not None:
             still = local.Still(picture)
             frame = capture(still).bgr
+            if script.parents[2].name == "Zombie-Master":
+                if not refs.menu(frame):
+                    raise ValueError("Vis ZOMBIE - MASTER COMPLETE med Restart.")
+                return still.stick("right", 0, 1)
             if script.parents[2].name in ("Saloon-Advanced", "Zombie-Advanced"):
                 if not refs.menu(frame):
                     course = script.parents[2].name.split("-")[0].upper()

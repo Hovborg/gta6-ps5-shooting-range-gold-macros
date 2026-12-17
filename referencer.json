@@ -1721,6 +1721,15 @@
     "zombie_advanced/score.npz",
     "zombie_advanced/targets.npz"
   ],
+  "Zombie-Master": [
+    "zombie_master/backdrop.npz",
+    "zombie_master/clock.npz",
+    "zombie_master/complete.png",
+    "zombie_master/multiplier.npz",
+    "zombie_master/north.png",
+    "zombie_master/score.npz",
+    "zombie_master/targets.npz"
+  ],
   "Saloon-Beginner": [
     "ranch/snend.png",
     "ranch/sz0c.png",

@@ -155,6 +155,18 @@
     "billede_sha256": "bc1f17d1eee566db24e6a7fb5e0f3143ae7a5464816395fc250b76f1f9f92126",
     "note": "Lucia mellem markering 5 og 6. Assault Rifle. Start ved ZOMBIE - ADVANCED COMPLETE med Restart synlig."
   },
+  "Zombie-Master": {
+    "resultat": 14825,
+    "enhed": "point",
+    "guld": 10000,
+    "kode": "arkiv/Zombie-Master/Guldrunde-14825/zombie_master/master.py",
+    "log": [
+      "arkiv/Zombie-Master/Guldrunde-14825/log.json"
+    ],
+    "kilderunde": "guldprofil-zombie-master",
+    "billede_sha256": "971e8d0b2856c5fbd95a27f05a83dc920f478f67f438676ea18b2ec002b70bca",
+    "note": "Lucia mellem markering 5 og 6. Shotgun. Start ved ZOMBIE - MASTER COMPLETE med Restart synlig."
+  },
   "Saloon-Beginner": {
     "resultat": 4125,
     "enhed": "point",

@@ -52,6 +52,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `griffin/loop/` | Local reference images for Griffin Loop Beginner, Intermediate and Advanced. |
 | `griffin/hook/` | Pause, completion and pickup references for Griffin Hook Beginner. |
 | `zombie_advanced/` | Results screen, compass, HUD and target references for Zombie Advanced. |
+| `zombie_master/` | Results screen, compass, HUD and target references for Zombie Master. |
 
 ### Griffin Loop Beginner
 
@@ -215,6 +216,10 @@ On **Advanced** and **Master**, leave **Map** selected during automatic pauses. 
 
 Play as Lucia in the bay marked 5 and 6 at Rodgers Ranch. Verify **CLASS ASSAULT RIFLE** and start from **ZOMBIE - ADVANCED COMPLETE** with **Restart** available. Follow the [Zombie Advanced guide](zombie.en.md) to prepare your own references and test the results screen offline.
 
+### Zombie Master
+
+Play as Lucia in the bay marked 5 and 6 at Rodgers Ranch. Verify **CLASS SHOTGUN** and use the English HUD with an uncropped 1280 × 720 feed. Leave **ZOMBIE - MASTER COMPLETE** visible with **Restart** available. Follow the [Zombie Master guide](zombie-master.en.md) to build your shotgun calibration in `lokalt/work/zombie_master/` and test the start screen offline.
+
 ### Hunting and Cops & Robbers
 
 Save three images under `timing_live`. Use `enkelt.png` for a single-digit Bullseyes count, `dobbelt.png` for a two-digit count and `resultat.png` for the results heading and retry prompt. If you already have `saloon315.npz`, the program uses it with `000905_round100/20c.png`. Cops also loads Hunting templates at startup.
@@ -242,7 +247,7 @@ Advanced and Master also use `timing_live/033816_advanced/g5.png` and `timing_li
 
 1. Enable [Remote Play](https://www.playstation.com/en-us/remote-play/) on your PS5.
 2. Download and extract [PsConnector v0.0.1-dev.2 for Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Connect your console in `psconnector-view` using the [client instructions](https://github.com/loykin/psconnector).
-3. Select the range and difficulty in GTA VI Story Mode. For Zombie Advanced and Saloon Advanced, leave the challenge's **COMPLETE** screen visible with **Restart** available. For Alien, highlight **Map** in the pause menu. For the remaining challenges, highlight the restart option in the pause menu. Make sure no other program is sending input.
+3. Select the range and difficulty in GTA VI Story Mode. For Zombie Advanced, Zombie Master and Saloon Advanced, leave the challenge's **COMPLETE** screen visible with **Restart** available. For Alien, highlight **Map** in the pause menu. For the remaining challenges, highlight the restart option in the pause menu. Make sure no other program is sending input.
 4. Test the menu with `--billede`. Check that the proposed control input makes sense for the screen you selected.
 5. Run the following commands for Zombie Beginner. At the prompt, paste the full path to `python/psconnector.py` from your extracted PsConnector folder.
 

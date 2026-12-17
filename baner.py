@@ -84,6 +84,9 @@ def check_row(name, row):
     if name == "Zombie-Advanced":
         from motor.zombie_advanced import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Zombie-Master":
+        from motor.zombie_master import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -118,6 +121,12 @@ def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
     for name, paths in references.items():
+        if name == "Zombie-Master":
+            require(paths == sorted("zombie_master/" + file for file in (
+                "complete.png", "north.png", "backdrop.npz", "targets.npz",
+                "multiplier.npz", "clock.npz", "score.npz",
+            )), "Ugyldige Zombie Master-referencer")
+            continue
         if name == "Zombie-Advanced":
             require(paths == sorted("zombie_advanced/" + file for file in (
                 "complete.png", "north.png", "backdrop.npz", "targets.npz",
@@ -171,6 +180,8 @@ def new_rounds(source):
                 from motor.loop_advanced import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Zombie-Advanced":
                 from motor.zombie_advanced import RESULT_SHA256, SOURCE_SHA256
+            elif folder.parent == source / "Zombie-Master":
+                from motor.zombie_master import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Saloon-Advanced":
                 from motor.saloon_advanced import RESULT_SHA256, SOURCE_SHA256
             elif folder.relative_to(source).parts[0] == "Griffin-Hook":
