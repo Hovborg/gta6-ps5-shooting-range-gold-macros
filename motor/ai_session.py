@@ -70,6 +70,9 @@ def probe(name, refs, image):
         raise RuntimeError(proc.stdout[-600:].strip() or f"Launcher exited with {proc.returncode}")
     match = re.search(r"^Første foreslåede input \('([a-z0-9]+)',", proc.stdout, re.MULTILINE)
     require(match and match[1] in ("cross", "right", "up", "l1"), "Unrecognised start screen.")
+    if name == "Saloon-Advanced":
+        require("Første foreslåede input ('right', 0.5, 0)" in proc.stdout, "Unexpected camera input.")
+        return {"id": name, "first_stick": "right", "x": .5, "y": 0, "offline": True}
     return {"id": name, "first_button": match[1], "offline": True}
 
 

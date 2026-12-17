@@ -77,6 +77,7 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
+| Saloon | [Advanced](arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | `Saloon-Advanced` | 6500 |
 | Saloon | [Master](arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | `Saloon-Master` | 8000 |
 | Alien | [Beginner](arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | `Alien-Beginner` | 8000 |
 | Alien | [Intermediate](arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | `Alien-Intermediate` | 4500 |
@@ -84,6 +85,10 @@ Click a difficulty to open its source code. Use the ID in the third column in th
 | Alien | [Master](arkiv/Alien-Master/Guldrunde-14025/alien_master.py) | `Alien-Master` | 14000 |
 
 Market uses seconds. The other ranges use points. The Market Intermediate source is a later copy. The exact version used for the gold run is unknown.
+
+### Saloon Advanced
+
+Play as Lucia in the bay marked 3 and 4 with the Revolver. Start on **SALOON - ADVANCED COMPLETE** with **Restart** available. The macro restarts once, tracks targets as they move and checks the score after each shot. The public macro has only been tested offline. [Saloon Advanced setup](docs/saloon.en.md) · [Run log](arkiv/Saloon-Advanced/Guldrunde-6650/log.json)
 
 ### How the Alien macros work
 
@@ -99,10 +104,6 @@ To tune a macro, keep the same camera and stick settings.
 4. Replay from the start before adding the next group. Once the full sequence is ready, check whether it earns gold three times in a row.
 
 Run `python ai.py data Alien-Master` to inspect the gold run. Compare the planned inputs (`inputs`) with the PC send times (`timing_ms`) and the recorded scores (`runs`).
-
-## Under test
-
-**Saloon Advanced** keeps the stick movements fixed. It reads the score and **Bullseyes** counter to decide whether to repeat a button press once or move on. It is not yet listed in [AI.json](AI.json).
 
 ## Try a macro without a PS5
 

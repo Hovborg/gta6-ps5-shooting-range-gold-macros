@@ -78,6 +78,9 @@ def check_row(name, row):
             verify(log, path.parent, row)
         else:
             check_run(log, path.parent, row["resultat"])
+    if name == "Saloon-Advanced":
+        from motor.saloon_advanced import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -112,6 +115,12 @@ def check():
     references = json.loads((ROOT / "referencer.json").read_bytes())
     require(set(references) == set(INDEX), "Uoverensstemmelse i referencelisten")
     for name, paths in references.items():
+        if name == "Saloon-Advanced":
+            require(paths == sorted("saloon_advanced/" + file for file in (
+                "complete.png", "north.png", "patroner.npz", "salo_facade.npz",
+                "salo_kant.npz", "salo_tal.npz", "spilur.npz",
+            )), "Ugyldige Saloon Advanced-referencer")
+            continue
         if name == "Griffin-Hook-Beginner":
             require(len(paths) == 7 and set(paths) == {
                 "griffin/hook/complete.jpg", "griffin/hook/l1.png", "griffin/hook/restart.png",
@@ -151,6 +160,8 @@ def new_rounds(source):
         if folder.is_dir() and folder.relative_to(source) not in known:
             if folder.parent == source / "Griffin-Loop/Advanced/Guld":
                 from motor.loop_advanced import RESULT_SHA256, SOURCE_SHA256
+            elif folder.parent == source / "Saloon-Advanced":
+                from motor.saloon_advanced import RESULT_SHA256, SOURCE_SHA256
             elif folder.relative_to(source).parts[0] == "Griffin-Hook":
                 from motor.hook_data import RESULT_SHA256, SOURCE_SHA256
             else:

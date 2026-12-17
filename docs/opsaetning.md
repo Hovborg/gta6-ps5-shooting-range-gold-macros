@@ -162,6 +162,10 @@ Genbrug tællerbillederne, de to ikoner i `023820_gold13/` og `zaPauseEnd1.png` 
 
 Test menuen med `python spil.py Saloon-Intermediate --billede lokalt/pause.png`. Saloon Intermediate og Hunting Master deler controllerkode. Filen `timing_live/STOP-HUNTING` stopper begge makroer.
 
+### Saloon Advanced
+
+Brug båsen mærket 3 og 4 på Rodgers Ranch. Spil som Lucia med Revolver, og start fra **SALOON - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Følg [vejledningen til Saloon Advanced](saloon.da.md) for at klargøre dine egne referencer og teste resultatskærmen offline.
+
 ### Saloon Master
 
 Brug plads 4 på Rodgers Ranch. Åbn banens pausemenu, og markér **Restart Challenge**, før du starter makroen. Kør `python spil.py Saloon-Master --filer`, og gem dine egne fulde billeder på 1280 × 720 under de viste stier.
@@ -233,8 +237,8 @@ Advanced og Master bruger desuden `timing_live/033816_advanced/g5.png` og `timin
 
 1. Aktivér [Remote Play](https://www.playstation.com/da-dk/remote-play/) på din PS5.
 2. Hent og udpak [PsConnector v0.0.1-dev.2 til Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Forbind konsollen i `psconnector-view` efter [klientens vejledning](https://github.com/loykin/psconnector).
-3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Markér **Map** i banens pausemenu på Alien og genstart på de øvrige baner. Kontrollér, at ingen andre programmer styrer konsollen.
-4. Test menuen med `--billede`. Kontrollér, at det foreslåede knaptryk passer til den valgte menu.
+3. Vælg banen og sværhedsgraden i GTA VI Story Mode. Åbn **SALOON - ADVANCED COMPLETE** med **Restart** tilgængelig på Saloon Advanced. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien eller genstart på resten. Kontrollér, at ingen andre programmer styrer konsollen.
+4. Test menuen med `--billede`. Kontrollér, at det foreslåede controllerinput passer til den valgte menu.
 5. Kør kommandoerne herunder for Zombie Beginner. Indsæt den fulde sti til `python/psconnector.py` fra din udpakkede PsConnector-mappe, når PowerShell spørger.
 
 ```powershell

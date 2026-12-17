@@ -77,6 +77,7 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Zombie | [Intermediate](arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | `Zombie-Intermediate` | 6000 |
 | Saloon | [Beginner](arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | `Saloon-Beginner` | 4000 |
 | Saloon | [Intermediate](arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | `Saloon-Intermediate` | 7500 |
+| Saloon | [Advanced](arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | `Saloon-Advanced` | 6500 |
 | Saloon | [Master](arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | `Saloon-Master` | 8000 |
 | Alien | [Beginner](arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | `Alien-Beginner` | 8000 |
 | Alien | [Intermediate](arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | `Alien-Intermediate` | 4500 |
@@ -84,6 +85,10 @@ Klik på niveauet for at åbne koden. Brug banenavnet fra tredje kolonne i komma
 | Alien | [Master](arkiv/Alien-Master/Guldrunde-14025/alien_master.py) | `Alien-Master` | 14000 |
 
 Market måles i sekunder. De øvrige krav er point. Koden til Market Intermediate er en senere kopi. Den præcise version fra guldrunden er ukendt.
+
+### Saloon Advanced
+
+Spil som Lucia i båsen mærket 3 og 4 med Revolver. Start på **SALOON - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Makroen genstarter én gang, følger figurerne og tjekker point efter hvert skud. Den offentlige makro er kun testet offline. [Opsætning til Saloon Advanced](docs/saloon.da.md) · [Rundelog](arkiv/Saloon-Advanced/Guldrunde-6650/log.json)
 
 ### Sådan virker Alien-makroerne
 
@@ -99,10 +104,6 @@ Brug de samme kamera- og stickindstillinger, når du tilpasser en makro.
 4. Prøv igen fra start, før du tilføjer de næste skiver. Når hele banen er klar, så tjek, om samme makro giver guld tre gange i træk.
 
 Kør `python ai.py data Alien-Master` for at se guldrunden. Sammenlign de planlagte tryk og bevægelser (`inputs`) med tidspunkterne, hvor pc’en sendte dem (`timing_ms`), og pointene ved hver aflæsning (`runs`).
-
-## Under afprøvning
-
-**Saloon Advanced** bruger faste bevægelser med styrepinden. Makroen aflæser point og **Bullseyes** for at afgøre, om den skal gentage et knaptryk én gang eller gå videre. Den er endnu ikke med i [AI.json](AI.json).
 
 ## Prøv en makro uden PS5
 

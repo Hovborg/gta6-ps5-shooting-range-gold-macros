@@ -26,7 +26,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("bane", choices=list(INDEX))
     parser.add_argument("--data", type=Path, default=ROOT / "lokalt" / "work",
-                        help="Lokal datamappe med timing_live, ranch, fruitclock og griffin")
+                        help="Lokal datamappe med banernes referencer")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--filer", action="store_true", help="Vis kendte referencefiler uden forbindelse")
     mode.add_argument("--billede", type=Path, help="Prøv åbningen på ét billede uden controller")
@@ -50,7 +50,7 @@ def main(argv=None):
     local.configure(args.data, args.live, args.billede)
     local.guard()
     if args.bane in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate",
-                     "Griffin-Loop-Advanced", "Griffin-Hook-Beginner"):
+                     "Griffin-Loop-Advanced", "Griffin-Hook-Beginner", "Saloon-Advanced"):
         from motor.loop_player import play
         return play(ROOT / row["kode"], args.billede, args.live)
     if args.bane.startswith("Alien-"):

@@ -162,6 +162,10 @@ Reuse the counter images, the two `023820_gold13/` icons and `zaPauseEnd1.png` f
 
 Test the menu with `python spil.py Saloon-Intermediate --billede lokalt/pause.png`. Saloon Intermediate shares the controller code with Hunting Master. The file `timing_live/STOP-HUNTING` stops both macros.
 
+### Saloon Advanced
+
+Use the bay marked 3 and 4 at Rodgers Ranch. Play as Lucia with the Revolver and start from **SALOON - ADVANCED COMPLETE** with **Restart** available. Follow the [Saloon Advanced guide](saloon.en.md) to prepare your own references and test the results screen offline.
+
 ### Saloon Master
 
 Use booth 4 at Rodgers Ranch. Open the challenge pause menu and highlight **Restart Challenge** before launching the macro. Run `python spil.py Saloon-Master --filer` and save your own full 1280 × 720 frames using the listed paths.
@@ -233,8 +237,8 @@ Advanced and Master also use `timing_live/033816_advanced/g5.png` and `timing_li
 
 1. Enable [Remote Play](https://www.playstation.com/en-us/remote-play/) on your PS5.
 2. Download and extract [PsConnector v0.0.1-dev.2 for Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Connect your console in `psconnector-view` using the [client instructions](https://github.com/loykin/psconnector).
-3. Select the range and difficulty in GTA VI Story Mode. In the challenge pause menu, highlight **Map** for Alien or retry for other challenges. Make sure no other program is sending input.
-4. Test the menu with `--billede`. Check that the proposed button press makes sense for the screen you selected.
+3. Select the range and difficulty in GTA VI Story Mode. For Saloon Advanced, open **SALOON - ADVANCED COMPLETE** with **Restart** available. In the other challenges, use the pause menu and highlight **Map** for Alien or the restart option for the remaining challenges. Make sure no other program is sending input.
+4. Test the menu with `--billede`. Check that the proposed control input makes sense for the screen you selected.
 5. Run the following commands for Zombie Beginner. At the prompt, paste the full path to `python/psconnector.py` from your extracted PsConnector folder.
 
 ```powershell

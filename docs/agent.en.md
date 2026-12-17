@@ -20,7 +20,7 @@ Run these commands from the project folder. Replace `Zombie-Beginner` with any I
 
 - `plan` lists missing file counts, attempts and reported gold medals. `next` favours untried challenges with all files present. Only `complete: true` means every challenge has a reported gold.
 - `data` lists exact filenames and archived observations. The paths in `missing` start in `lokalt/work`. Follow [calibration](setup.en.md#calibration) for missing images.
-- `probe` checks your own 1280 × 720 pause screenshot. It stops before the first button press. Check the proposed button against the picture.
+- `probe` checks your own 1280 × 720 screenshot of the starting screen. It stops before the first controller input. Check the proposed input against the picture.
 
 For Griffin Loop Beginner, use `python spil.py Griffin-Loop-Beginner --filer` to list the required images and `python spil.py Griffin-Loop-Beginner --billede lokalt/loop-pause.png` to test the pause image offline. Confirm that the proposed first button is **Cross**.
 
@@ -37,6 +37,8 @@ For `Griffin-Hook-Beginner`, follow the [Hook guide](hook.en.md#reference-images
 For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
 
 For Saloon Intermediate, use `tracking_columns` for `h` rows and `columns` for `pt` rows in `AI.json` or `python ai.py data Saloon-Intermediate`. The timestamps in `inputs[i]` are milliseconds from the start of the log, including the first menu input. The first input is `right` in the regular pause menu. `start_ms[i]` marks when game clock readings begin, about 2.95 seconds after restart. For playback, start the macro with **Restart Challenge** already highlighted.
+
+For `Saloon-Advanced`, follow the [Saloon guide](saloon.en.md#local-references) and probe a **SALOON - ADVANCED COMPLETE** frame with **Restart** available. Look for `first_stick` set to `right` with `x` at 0.5. This turns the camera. Use `python ai.py data Saloon-Advanced` to inspect the run.
 
 For Saloon Master, `AI.json` and `python ai.py data Saloon-Master` use `tracking_columns` for `h` rows and `columns` for `pt` rows. The last field in both is `penalties`. The timestamps in `inputs[i]` are milliseconds from the start of the log, including menu input. The first input is `options` from the pause overlay on the results screen. `start_ms[i]` marks the reading of 0 points and 60 seconds remaining just before `L2`.
 
@@ -81,12 +83,14 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 
 **Saloon Intermediate** uses [booth 4 at Rodgers Ranch](setup.en.md#saloon-intermediate). Verify **Restart Challenge** is highlighted before starting. If the pause menu covers the results, close it and read the visible medal before recording it.
 
+**[Saloon Advanced](saloon.en.md)** · Check Lucia, the bay marked 3 and 4, **CLASS REVOLVER** and **SALOON - ADVANCED COMPLETE** with **Restart** available. Use `run Saloon-Advanced` for one attempt. On a fresh **COMPLETE** image, record the medal and points for that attempt. If the macro stops early, inspect a fresh screen before any further input.
+
 **Saloon Master** uses [booth 4 at Rodgers Ranch](setup.en.md#saloon-master). Start with **Restart Challenge** highlighted in the challenge pause menu. Close the pause overlay if it covers the results screen, then read the medal.
 
 **[Alien](setup.en.md#alien)** · Pause an active round as Lucia. With **Map** highlighted, `probe` should return `right`. Advanced pauses twice. Master pauses for about 129 seconds. Both resume automatically. Do not send menu input during pauses. Both combined sequences have only been tested offline. On Intermediate and Advanced, the clock keeps running after the last input. Wait for the result, then request a fresh screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
-2. Confirm the range and difficulty. In the pause menu, highlight **Map** for Alien, **Restart Challenge** for Griffin Loop and Hook, or retry for the other challenges. `run` checks the first button offline, then lets the macro play. Keep other controllers idle.
+2. Confirm the range and difficulty. Start Saloon Advanced from its **COMPLETE** screen. In the other challenges, use the pause menu and highlight **Map** for Alien, **Restart Challenge** for Griffin Loop and Hook, or retry for the remaining challenges. `run` checks the start screen before letting the macro play. Keep other controllers idle.
 3. If the round pauses, inspect the screen before resuming. Finish the challenge and read the results screen. Check the range and difficulty again. The last clock sample can differ from the final time.
 4. For `MEDAL` use `gold`, `silver`, `bronze`, `none` or `unknown`. For `VALUE` use integer points or milliseconds, e.g. 7.5 seconds is `7500`. If the attempt failed to start, use `unknown 0`. The agent reads the medal. The tool checks the reported gold against the target and requires a detected start.
 5. Check `plan` again. Resolve `pending` before starting another run. If a command failed, get a fresh screen before deciding whether to continue. Progress stays in `lokalt/ai/progress.json`.

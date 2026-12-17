@@ -19,6 +19,7 @@
 | [Zombie-Intermediate](../arkiv/Zombie-Intermediate/Guldrunde-6200/zombie_Intermediate.py) | [203322_zombiePlay](../arkiv/Zombie-Intermediate/Guldrunde-6200/203322_zombiePlay/status.json) |
 | [Saloon-Beginner](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/saloon_play.py) | [051900_saloonLive](../arkiv/Saloon-Beginner/Guldrunde-4125/051900_saloonLive/status.json) |
 | [Saloon-Intermediate](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/saloon_board.py) | [182059_salStick](../arkiv/Saloon-Intermediate/Guldrunde-7675/182059_salStick/status.json) |
+| [Saloon-Advanced](../arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py) | [log.json](../arkiv/Saloon-Advanced/Guldrunde-6650/log.json) |
 | [Saloon-Master](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/saloon_final.py) | [185902_salStick](../arkiv/Saloon-Master/Guldrunde-8350/185902_salStick/status.json) |
 | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/alien_beginner.py) | [Alien-Beginner](../arkiv/Alien-Beginner/Guldrunde-8025/status.json) |
 | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/alien_intermediate.py) | [Alien-Intermediate](../arkiv/Alien-Intermediate/Guldrunde-4650/status.json) |
@@ -60,6 +61,8 @@ Makroen kontrollerer kameravinklen ved start. Intermediate har en særskilt afl�
 Loggen indeholder point, multiplikator, resterende tid, antal Bullseyes og billedmålinger. Se felternes rækkefølge i `columns` i [AI.json](../AI.json).
 
 **Intermediate** · Brug [plads 4 på Rodgers Ranch](opsaetning.md#saloon-intermediate) med **Restart Challenge** markeret i banens pausemenu. Python-makroen bruger OpenCV og NumPy til at genkende facaden i skiftende lys og sender bevægelser med højre stick via PsConnector. Hvis pausemenuen dækker resultatet, skal du lukke den for at aflæse medaljen.
+
+**Advanced** · Spil som Lucia med Revolver i båsen mærket 3 og 4. Start fra **SALOON - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Guld kræver 6500 point. Aflæs medaljen for det aktuelle forsøg på den nye resultatskærm. [Opsætning til Saloon Advanced](saloon.da.md)
 
 **Master** · Runden varer 60 sekunder. Brug [plads 4 på Rodgers Ranch](opsaetning.md#saloon-master) med **Restart Challenge** markeret i banens pausemenu. Python-makroen bruger OpenCV og NumPy til at genkende facaden fra tre vinkler og aflæse Bullseyes og Penalties særskilt. PsConnector sender controllerinput. Hvis pausemenuen dækker resultatet, skal du lukke den for at aflæse medaljen.
 

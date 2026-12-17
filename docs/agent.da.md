@@ -20,7 +20,7 @@ Kør kommandoerne fra projektmappen. Erstat `Zombie-Beginner` med et af banenavn
 
 - `plan` viser antal manglende filer, forsøg og registrerede guldmedaljer. `next` prioriterer uprøvede baner med alle filer på plads. Først når `complete` er `true`, er der registreret guld på alle baner.
 - `data` viser filnavne og målinger fra de gemte runder. Stierne i `missing` starter i `lokalt/work`. Følg [kalibreringen](opsaetning.md#kalibrering), hvis du mangler billeder.
-- `probe` afprøver dit eget billede af pausemenuen på 1280 × 720. Den stopper før første knaptryk. Kontrollér, at den foreslåede knap passer til billedet.
+- `probe` afprøver dit eget billede af startskærmen på 1280 × 720. Den stopper før første controllerinput. Kontrollér, at det foreslåede input passer til billedet.
 
 Brug `python spil.py Griffin-Loop-Beginner --filer` til at vise de nødvendige billeder og `python spil.py Griffin-Loop-Beginner --billede lokalt/loop-pause.png` til at teste pausebilledet offline. Kontrollér, at det foreslåede første tryk er **Cross**.
 
@@ -37,6 +37,8 @@ Følg [Hook-vejledningen](hook.da.md#referencebilleder) til `Griffin-Hook-Beginn
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
 
 For Saloon Intermediate skal du bruge `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker i `AI.json` eller `python ai.py data Saloon-Intermediate`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter første menuvalg. Første input er `right` i den almindelige pausemenu. `start_ms[i]` angiver, hvornår aflæsningen af spiluret begynder, ca. 2,95 sekunder efter genstart. Start makroen med **Restart Challenge** allerede markeret.
+
+Følg [Saloon-vejledningen](saloon.da.md#lokale-referencer) til `Saloon-Advanced`. Test et billede af **SALOON - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Se efter `first_stick` sat til `right` med `x` på 0,5. Det drejer kameraet. Kør `python ai.py data Saloon-Advanced` for at se rundeloggen.
 
 For Saloon Master bruger `AI.json` og `python ai.py data Saloon-Master` feltet `tracking_columns` til `h`-rækker og `columns` til `pt`-rækker. Sidste felt i begge er `penalties`. Tiderne i `inputs[i]` er millisekunder fra logstart og omfatter menuinput. Første input er `options` fra pausemenuen over resultatet. `start_ms[i]` markerer aflæsningen af 0 point og 60 sekunder tilbage lige før `L2`.
 
@@ -81,12 +83,14 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **Saloon Intermediate** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-intermediate). Kontrollér, at **Restart Challenge** er markeret før start. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den synlige medalje, før du registrerer den.
 
+**[Saloon Advanced](saloon.da.md)** · Kontrollér Lucia, båsen mærket 3 og 4, **CLASS REVOLVER** og **SALOON - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Kør ét forsøg med `run Saloon-Advanced`. Registrér medaljen og pointene for forsøget på et nyt **COMPLETE**-billede. Hvis makroen stopper tidligt, så se på skærmen igen før næste input.
+
 **Saloon Master** bruger [plads 4 på Rodgers Ranch](opsaetning.md#saloon-master). Start med **Restart Challenge** markeret i banens pausemenu. Luk pausemenuen, hvis den dækker resultatskærmen, og aflæs medaljen.
 
 **[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Advanced holder to pauser. Master holder én på ca. 129 sekunder. Begge fortsætter automatisk. Send ingen menuvalg under pauserne. De samlede sekvenser er kun testet offline. På Intermediate og Advanced tæller uret videre efter sidste input. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
-2. Kontrollér bane og sværhedsgrad. Markér **Map** på Alien, **Restart Challenge** på Griffin Loop og Hook eller genstart på de øvrige baner i pausemenuen. `run` tester den første knap offline og starter derefter makroen. Lad andre controllere ligge.
+2. Kontrollér bane og sværhedsgrad. Start Saloon Advanced fra banens **COMPLETE**-skærm. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien, **Restart Challenge** på Griffin Loop og Hook eller genstart på resten. `run` tjekker startskærmen, før makroen går i gang. Lad andre controllere ligge.
 3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.

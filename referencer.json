@@ -1983,6 +1983,15 @@
     "timing_live/naarHunting/052526_sIntRestart.png",
     "timing_live/zaPauseEnd1.png"
   ],
+  "Saloon-Advanced": [
+    "saloon_advanced/complete.png",
+    "saloon_advanced/north.png",
+    "saloon_advanced/patroner.npz",
+    "saloon_advanced/salo_facade.npz",
+    "saloon_advanced/salo_kant.npz",
+    "saloon_advanced/salo_tal.npz",
+    "saloon_advanced/spilur.npz"
+  ],
   "Saloon-Master": [
     "ranch/snend.png",
     "ranch/sz0c.png",

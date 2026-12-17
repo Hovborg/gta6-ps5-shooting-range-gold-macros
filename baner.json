@@ -165,6 +165,18 @@
     "billede_sha256": "10cffe7689e040a30ea085554b5e4f391d338394f0795d78f7c636af7621a9af",
     "note": "Plads 4. Sidste måling viser 15 Bullseyes, ×5 og 16,992 s tilbage. Inputloggen begynder i pausemenuen."
   },
+  "Saloon-Advanced": {
+    "resultat": 6650,
+    "enhed": "point",
+    "guld": 6500,
+    "kode": "arkiv/Saloon-Advanced/Guldrunde-6650/saloon/spil.py",
+    "log": [
+      "arkiv/Saloon-Advanced/Guldrunde-6650/log.json"
+    ],
+    "kilderunde": "guldprofil-saloon-advanced",
+    "billede_sha256": "61982fcdc8f2b43ea4f10cb49cd450594fd4090fa4277282ce2535097253e165",
+    "note": "Lucia mellem markering 3 og 4. Revolver. Start ved SALOON - ADVANCED COMPLETE med Restart synlig."
+  },
   "Saloon-Master": {
     "resultat": 8350,
     "enhed": "point",

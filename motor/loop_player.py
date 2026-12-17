@@ -33,12 +33,17 @@ def play(script, picture, client):
         refs = game.References()
         if picture is not None:
             still = local.Still(picture)
-            if not refs.menu(capture(still).bgr):
+            frame = capture(still).bgr
+            if script.parents[2].name == "Saloon-Advanced":
+                if not refs.menu(frame):
+                    raise ValueError("Vis SALOON - ADVANCED COMPLETE med Restart.")
+                return still.stick("right", .5, 0)
+            if not refs.menu(frame):
                 course = script.parents[2].name.removeprefix("Griffin-").replace("-", " ")
                 raise ValueError(f"Vælg Restart Challenge på {course}.")
             return still.tap("cross", .083)
         with exclusive(local.ROOT / "lokalt" / "loop"), local.viewer() as pad:
-            # The shared Loop and Hook adapter serializes frame and movement calls on this one
+            # The shared viewer adapter serializes frame and movement calls on this one
             # verified client. It also checks STOP and F9 during each segment.
             result = game.run(pad.ps, refs)
             # The archived Advanced entry raises on every unconfirmed exit.
