@@ -399,5 +399,17 @@
     ],
     "billede_sha256": "aea801f0d29fd894ff20c33b107abe272e534dfb42483ce8bf5fefbddd145c0d",
     "note": "Start med Lucia ved startlinjen fra bordet. Hold pause med Map markeret. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - INTERMEDIATE COMPLETE."
+  },
+  "Griffin-Compound-Advanced": {
+    "resultat": 41320,
+    "enhed": "ms",
+    "guld": 45000,
+    "kode": "arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py",
+    "log": [
+      "arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json"
+    ],
+    "billede_sha256": "25a7cac1657d81cb16a4034914ac80fcf20a3e1172ab44d12dd59460b97a14cb",
+    "source_sha256": "298c7ccef905bb08b15eb21f1ebe3d7464b524d1f71e738ad61dda3bdd79255c",
+    "note": "Markér Restart Challenge med Lucia. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - ADVANCED COMPLETE."
   }
 }

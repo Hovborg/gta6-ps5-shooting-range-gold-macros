@@ -2235,5 +2235,14 @@
     "griffin/loop/finish.jpg",
     "griffin/loop/hud.jpg",
     "griffin/loop/north.jpg"
+  ],
+  "Griffin-Compound-Advanced": [
+    "griffin/compound-advanced/complete.jpg",
+    "griffin/compound-advanced/restart.png",
+    "griffin/compound-advanced/targets.png",
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

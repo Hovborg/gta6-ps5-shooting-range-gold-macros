@@ -99,6 +99,9 @@ def check_row(name, row):
     if name == "Griffin-Compound-Intermediate":
         from motor.compound_intermediate import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Griffin-Compound-Advanced":
+        from motor.compound_advanced import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -150,6 +153,13 @@ def check():
                 "complete.png", "north.png", "patroner.npz", "salo_facade.npz",
                 "salo_kant.npz", "salo_tal.npz", "spilur.npz",
             )), "Ugyldige Saloon Advanced-referencer")
+            continue
+        if name == "Griffin-Compound-Advanced":
+            require(paths == [
+                "griffin/compound-advanced/complete.jpg", "griffin/compound-advanced/restart.png",
+                "griffin/compound-advanced/targets.png", "griffin/loop/advanced-arrow.png",
+                "griffin/loop/finish.jpg", "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
+            ], "Ugyldige Compound Advanced-referencer")
             continue
         if name == "Griffin-Compound-Intermediate":
             require(paths == [
@@ -205,14 +215,20 @@ def new_rounds(source):
     for folder in sorted(folders):
         if folder.is_dir() and folder.relative_to(source) not in known:
             maze = folder.relative_to(source).parts[0] == "Griffin-Maze"
-            if folder.relative_to(source).parts[0] in ("Griffin-Compound", "Griffin-Compound-Intermediate"):
-                from motor import compound_intermediate as course
-                level = folder.relative_to(source).parts[1]
-                images = [p for p in folder.rglob("*.jpg") if p.name == "tid1.jpg" or p.name.startswith("resultat")]
+            group, level = folder.relative_to(source).parts[:2]
+            if group in ("Griffin-Compound", "Griffin-Compound-Intermediate", "Griffin-Compound-Advanced"):
+                from motor import compound_advanced, compound_intermediate
+                images = [p for p in folder.rglob("*.jpg")
+                          if p.name in ("tid1.jpg", "efter09.jpg") or p.name.startswith("resultat")]
                 logs = [p for p in folder.rglob("input*.json") if p.is_file()]
-                if ((level in ("Guld", "Intermediate") or folder.parent == source / course.COURSE)
-                        and len(images) == 1 and digest(images[0]) == course.RESULT_SHA256
-                        and sorted(map(digest, logs)) == sorted(course.SOURCE_HASHES)):
+                photo = digest(images[0]) if len(images) == 1 else None
+                courses = ((compound_intermediate, compound_intermediate.SOURCE_HASHES),
+                           (compound_advanced, (compound_advanced.SOURCE_SHA256,)))
+                if any(photo == course.RESULT_SHA256
+                       and group in ("Griffin-Compound", course.COURSE)
+                       and (level in ("Guld", course.COURSE.split("-")[-1]) or folder.parent == source / course.COURSE)
+                       and sorted(map(digest, logs)) == sorted(hashes)
+                       for course, hashes in courses):
                     continue
                 print("Kontrollér", folder.relative_to(source).as_posix())
                 continue

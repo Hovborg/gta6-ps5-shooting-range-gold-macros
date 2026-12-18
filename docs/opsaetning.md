@@ -55,6 +55,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `griffin/maze-advanced/` | Referencer til pausemenu og resultatskærm i Griffin Maze Advanced. Bruger de samme fire Loop-referencer som Intermediate. |
 | `griffin/maze-master/` | Referencer til pausemenu og resultatskærm i Griffin Maze Master. Bruger de samme fire Loop-referencer som Advanced. |
 | `griffin/compound-intermediate/` | Referencer til pausemenu, resultatskærm, måltekst og skiver i Griffin Compound Intermediate. Bruger også fire fælles Loop-referencer. |
+| `griffin/compound-advanced/` | Referencer til genstart, resultatskærm og det første pistolpar i Griffin Compound Advanced. Bruger også fire fælles Loop-referencer. |
 | `zombie_advanced/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Advanced. |
 | `zombie_master/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Master. |
 
@@ -145,7 +146,7 @@ Vælg **Griffin → Maze → Intermediate** i Story Mode på PS5 som Lucia. Brug
 
 ### HDMI-optagelse til Griffin Maze
 
-Maze Advanced, Maze Master og Compound Intermediate bruger en ekstern HDMI-optageenhed i 1080p60 til spilbilledet og PsConnector til controllerinput. Brug engelsk HUD og et ubeskåret farvebillede. OpenCV henter hele billedet fra DirectShow-enheden og skalerer det til 1280 × 720.
+Maze Advanced, Maze Master, Compound Intermediate og Compound Advanced bruger en ekstern HDMI-optageenhed i 1080p60 til spilbilledet og PsConnector til controllerinput. Brug engelsk HUD og et ubeskåret farvebillede. OpenCV henter hele billedet fra DirectShow-enheden og skalerer det til 1280 × 720.
 
 Kontrollér, at optageenheden viser PS5, og luk andre programmer, der bruger den. Angiv enhedens heltalsindeks i Windows DirectShow i samme PowerShell-terminal som makroen.
 
@@ -164,6 +165,10 @@ Vælg **Griffin → Maze → Master** som Lucia med engelsk HUD. Lad **Restart C
 ### Griffin Compound Intermediate
 
 Vælg **Griffin → Compound → Intermediate** ved banebordet som Lucia med engelsk HUD. Vent på fuld Focus bag den første startstreg, og sæt spillet på pause med **Map** markeret. Klargør [HDMI-optagelsen](#hdmi-optagelse-til-griffin-maze), og følg [Compound-vejledningen](compound.da.md) for at tage referencebilleder og kontrollere offline, at første tryk er **Options**. Brug `Griffin-Compound-Intermediate` i [startkommandoen](#kør-én-runde-på-ps5).
+
+### Griffin Compound Advanced
+
+Vælg **Griffin → Compound → Advanced** ved banebordet som Lucia med engelsk HUD. Lad **Restart Challenge** være markeret i pausemenuen. Klargør [HDMI-optagelsen](#hdmi-optagelse-til-griffin-maze), og følg [vejledningen til Compound Advanced](compound-advanced.da.md) for at tage referencebilleder og kontrollere offline, at første tryk er **Cross**. Brug `Griffin-Compound-Advanced` i [startkommandoen](#kør-én-runde-på-ps5).
 
 ### Saloon Beginner
 

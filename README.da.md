@@ -67,10 +67,13 @@ I **Maze → Master** starter du som Lucia med **Restart Challenge** markeret og
 | Python-makro | Banenavn | Guldkrav | Rundelog |
 |---|---|---:|---|
 | [Griffin Compound Intermediate](arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | `Griffin-Compound-Intermediate` | 60 s | [Log](arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
+| [Griffin Compound Advanced](arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) | `Griffin-Compound-Advanced` | 45 s | [Log](arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json) |
 
 Vælg **Compound → Intermediate** ved banebordet som Lucia. Sæt spillet på pause bag startstregen med fuld Focus og **Map** markeret. Makroen fortsætter med Options og bruger HDMI-optagelse i 1080p60 til at følge minikortet og kontrollere skiverne.
 
 Brug **Gil's Kalinga .50 Pistol** ved 01–02, **Duke 556 Assault Rifle** ved 03–07 og **Moreland 850 Shotgun** ved 08–10. Aflæs medaljen og tiden på **COMPOUND - INTERMEDIATE COMPLETE**. Den offentlige makro er kun testet offline. [Opsætning og rute til Compound](docs/compound.da.md)
+
+På **Compound → Advanced** skal du starte som Lucia med **Restart Challenge** markeret og en HDMI-optageenhed i 1080p60 tilsluttet. Brug **Duke 1922** ved 01–04, **Duke 556 Assault Rifle** ved 05–06 og **Kozlov KVGA-12** ved 07–09. Makroen bruger Focus ved 09. Den offentlige version er kun testet offline. [Opsætning og rute til Advanced](docs/compound-advanced.da.md)
 
 ## Spil med en AI-agent
 
@@ -158,7 +161,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 
 | Program | Funktion |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced, Maze Master og Compound Intermediate bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced, Maze Master, Compound Intermediate og Compound Advanced bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
 | Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
 | OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
 | SciPy | Kobler registrerede markører til skiver i Griffin Loop Advanced, Hook Beginner, Maze og Compound Intermediate. |

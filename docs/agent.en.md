@@ -42,6 +42,8 @@ For `Griffin-Maze-Master`, follow the [Master guide](maze-master.en.md) and veri
 
 For `Griffin-Compound-Intermediate`, follow the [Compound guide](compound.en.md) and check that `probe` proposes **Options** with **Map** highlighted. Use `python ai.py data Griffin-Compound-Intermediate` to inspect the run log.
 
+Follow the [Compound Advanced guide](compound-advanced.en.md) and check that `probe` proposes **Cross** with **Restart Challenge** highlighted. Use `python ai.py data Griffin-Compound-Advanced` to inspect the run log.
+
 For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
 
 For `Zombie-Advanced`, follow the [offline start check](zombie.en.md#check-the-starting-screen). Probe a **ZOMBIE - ADVANCED COMPLETE** frame with **Restart** available and look for `first_stick` set to `right` with `x` at `0.5`.
@@ -91,13 +93,15 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 
 **[Griffin Maze Intermediate](maze.en.md)** · Verify that you're playing as Lucia in **MAZE - INTERMEDIATE** with **Restart Challenge** highlighted before `run Griffin-Maze-Intermediate`. Let the macro wait behind the line until Focus is full. Read the medal and time on a fresh **MAZE - INTERMEDIATE COMPLETE** image and record the time in milliseconds. Gold requires 35 seconds or less. If the macro stops early, inspect a fresh screen before any further input.
 
-For Maze Advanced, Maze Master and Compound Intermediate, follow the [shared HDMI setup](setup.en.md#hdmi-capture-for-griffin-maze) and set `GTA6_CAPTURE_INDEX` in the terminal before `run`. The agent uses the PsConnector preview before and after the run. During the run, the macro reads the HDMI capture and uses PsConnector for input.
+For Maze Advanced, Maze Master, Compound Intermediate and Compound Advanced, follow the [shared HDMI setup](setup.en.md#hdmi-capture-for-griffin-maze) and set `GTA6_CAPTURE_INDEX` in the terminal before `run`. The agent uses the PsConnector preview before and after the run. During the run, the macro reads the HDMI capture and uses PsConnector for input.
 
 **[Griffin Maze Advanced](maze-advanced.en.md)** · Verify Lucia, **MAZE - ADVANCED** and **Restart Challenge** highlighted before `run Griffin-Maze-Advanced`. Read the medal and time on a fresh **MAZE - ADVANCED COMPLETE** image and record the time in milliseconds. Gold requires 35 seconds or less.
 
 **[Griffin Maze Master](maze-master.en.md)** · Verify Lucia, **MAZE - MASTER** and **Restart Challenge** highlighted before `run Griffin-Maze-Master`. Read the medal and time on a fresh **MAZE - MASTER COMPLETE** image and record the time in milliseconds. Gold requires 40 seconds or less.
 
 **[Griffin Compound Intermediate](compound.en.md)** · Enter from the range table as Lucia, wait for full Focus behind the initial line and pause with **Map** highlighted. Use `run Griffin-Compound-Intermediate` for one attempt. Read the medal and time on a fresh **COMPOUND - INTERMEDIATE COMPLETE** image. Gold requires 60 seconds or less. If the macro stops early, inspect a fresh screen before any further input.
+
+**[Griffin Compound Advanced](compound-advanced.en.md)** · Verify Lucia, **COMPOUND - ADVANCED** and **Restart Challenge** highlighted before `run Griffin-Compound-Advanced`. Read the medal and time on a fresh **COMPOUND - ADVANCED COMPLETE** image and record the time in milliseconds. Gold requires 45 seconds or less.
 
 **Hunting Master** requires [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) with **Restart Challenge** highlighted in the challenge pause menu. If the pause menu covers the results, close it and read the current medal before recording it.
 
@@ -116,7 +120,7 @@ For Maze Advanced, Maze Master and Compound Intermediate, follow the [shared HDM
 **[Alien](setup.en.md#alien)** · Pause an active round as Lucia. With **Map** highlighted, `probe` should return `right`. Advanced pauses twice. Master pauses for about 129 seconds. Both resume automatically. Do not send menu input during pauses. Both combined sequences have only been tested offline. On Intermediate and Advanced, the clock keeps running after the last input. Wait for the result, then request a fresh screen before recording the medal.
 
 1. Navigate using `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` or `options`. Inspect the new image after each step. If the screen has changed or is unclear, stop and get a new observation.
-2. Confirm the range and difficulty. Start Zombie Advanced, Zombie Master and Saloon Advanced from their **COMPLETE** screens with **Restart** available. In the pause menu, highlight **Map** for Alien and Griffin Compound Intermediate, **Restart Challenge** for Griffin Loop, Hook and Maze, or retry for the remaining challenges. `run` checks the start screen before letting the macro play. Keep other controllers idle.
+2. Confirm the range and difficulty. Start Zombie Advanced, Zombie Master and Saloon Advanced from their **COMPLETE** screens with **Restart** available. In the pause menu, highlight **Map** for Alien and Griffin Compound Intermediate, **Restart Challenge** for Griffin Loop, Hook, Maze and Compound Advanced, or retry for the remaining challenges. `run` checks the start screen before letting the macro play. Keep other controllers idle.
 3. If the round pauses, inspect the screen before resuming. Finish the challenge and read the results screen. Check the range and difficulty again. The last clock sample can differ from the final time.
 4. For `MEDAL` use `gold`, `silver`, `bronze`, `none` or `unknown`. For `VALUE` use integer points or milliseconds, e.g. 7.5 seconds is `7500`. If the attempt failed to start, use `unknown 0`. The agent reads the medal. The tool checks the reported gold against the target and requires a detected start.
 5. Check `plan` again. Resolve `pending` before starting another run. If a command failed, get a fresh screen before deciding whether to continue. Progress stays in `lokalt/ai/progress.json`.

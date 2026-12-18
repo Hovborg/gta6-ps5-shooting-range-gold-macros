@@ -1,6 +1,6 @@
 # Griffin Compound Intermediate
 
-[English](compound.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-compound-intermediate)
+[English](compound.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-compound-intermediate) · [Compound Advanced](compound-advanced.da.md)
 
 Vælg **Griffin → Compound → Intermediate** ved banebordet som Lucia i GTA VI Story Mode på PS5. Guld kræver **højst 60 sekunder**. Bliv bag den første startstreg, til Focus er fuld. Sæt spillet på pause med **Map** markeret i den engelske menu. [Makroen](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) fortsætter med Options. [Rundelog](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json)
 

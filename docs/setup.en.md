@@ -55,6 +55,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `griffin/maze-advanced/` | Pause and completion references for Griffin Maze Advanced. Uses the same four shared Loop references as Intermediate. |
 | `griffin/maze-master/` | Pause and completion references for Griffin Maze Master. Uses the same four shared Loop references as Advanced. |
 | `griffin/compound-intermediate/` | Pause, completion, finish objective and target references for Griffin Compound Intermediate. Also uses four shared Loop references. |
+| `griffin/compound-advanced/` | Restart, completion and first pistol pair references for Griffin Compound Advanced. Also uses four shared Loop references. |
 | `zombie_advanced/` | Results screen, compass, HUD and target references for Zombie Advanced. |
 | `zombie_master/` | Results screen, compass, HUD and target references for Zombie Master. |
 
@@ -145,7 +146,7 @@ Select **Griffin → Maze → Intermediate** in PS5 Story Mode as Lucia. Use the
 
 ### HDMI capture for Griffin Maze
 
-Maze Advanced, Maze Master and Compound Intermediate use an external 1080p60 HDMI capture device for the game image and PsConnector for controller input. Use the English HUD and keep the colour image uncropped. OpenCV reads the DirectShow device and scales the full frame to 1280 × 720.
+Maze Advanced, Maze Master, Compound Intermediate and Compound Advanced use an external 1080p60 HDMI capture device for the game image and PsConnector for controller input. Use the English HUD and keep the colour image uncropped. OpenCV reads the DirectShow device and scales the full frame to 1280 × 720.
 
 Check that the capture device shows the PS5, then close any other software using the device. Enter its integer Windows DirectShow index in the same PowerShell terminal that will run the macro.
 
@@ -164,6 +165,10 @@ Select **Griffin → Maze → Master** as Lucia with the English HUD. Leave **Re
 ### Griffin Compound Intermediate
 
 Select **Griffin → Compound → Intermediate** at the range table as Lucia with the English HUD. Wait for full Focus behind the initial start line, then pause with **Map** highlighted. Prepare the [HDMI capture](#hdmi-capture-for-griffin-maze) and follow the [Compound guide](compound.en.md) to save your references and check for **Options** offline. Use `Griffin-Compound-Intermediate` in the [launcher command](#run-one-challenge-on-ps5).
+
+### Griffin Compound Advanced
+
+Select **Griffin → Compound → Advanced** at the range table as Lucia with the English HUD. Leave **Restart Challenge** highlighted in the pause menu. Prepare the [HDMI capture](#hdmi-capture-for-griffin-maze) and follow the [Compound Advanced guide](compound-advanced.en.md) to save your references and check for **Cross** offline. Use `Griffin-Compound-Advanced` in the [launcher command](#run-one-challenge-on-ps5).
 
 ### Saloon Beginner
 
