@@ -52,6 +52,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `griffin/loop/` | Lokale referencebilleder til Griffin Loop Beginner, Intermediate og Advanced. |
 | `griffin/hook/` | Referencer til pausemenu, resultatskærm og våbenopsamling i Griffin Hook Beginner. |
 | `griffin/maze/` | Referencer til pausemenu og resultatskærm i Griffin Maze Intermediate. Bruger også fire fælles Loop-referencer. |
+| `griffin/maze-advanced/` | Referencer til pausemenu og resultatskærm i Griffin Maze Advanced. Bruger de samme fire Loop-referencer som Intermediate. |
 | `zombie_advanced/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Advanced. |
 | `zombie_master/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Master. |
 
@@ -139,6 +140,10 @@ Vælg **Griffin → Hook → Beginner** i Story Mode på PS5 som Lucia. Brug eng
 ### Griffin Maze Intermediate
 
 Vælg **Griffin → Maze → Intermediate** i Story Mode på PS5 som Lucia. Brug engelsk HUD og et ubeskåret Remote Play-billede på 1280 × 720. Sæt øvelsen på pause, og markér **Restart Challenge**. Følg [Maze-vejledningen](maze.da.md) for at tage dine egne referencebilleder og teste menuen offline. Brug `Griffin-Maze-Intermediate` i [startkommandoen](#kør-én-runde-på-ps5) ved afspilning.
+
+### Griffin Maze Advanced
+
+Vælg **Griffin → Maze → Advanced** som Lucia med engelsk HUD. Lad **Restart Challenge** stå markeret i pausemenuen. Følg [Advanced-vejledningen](maze-advanced.da.md) for at tage referencebilleder, teste menuen offline og vælge HDMI-optageenheden i 1080p60 i samme terminal som makroen. Brug `Griffin-Maze-Advanced` i [startkommandoen](#kør-én-runde-på-ps5).
 
 ### Saloon Beginner
 

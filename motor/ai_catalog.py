@@ -74,6 +74,9 @@ def challenge(name):
     if name == "Griffin-Maze-Intermediate":
         from motor.maze_intermediate import details
         entry.update(details(logs[0]))
+    if name == "Griffin-Maze-Advanced":
+        from motor.maze_advanced import details
+        entry.update(details(logs[0]))
     if name == "Zombie-Advanced":
         from motor.zombie_advanced import details
         entry.update(details(logs[0]))
@@ -151,6 +154,7 @@ def export():
             "Loop uses PC milliseconds from Cross on Beginner and from the first leg on Intermediate. A leg contains scheduled movement relative to its own start. Nested camera and step durations are in seconds. Use the board time for gold.",
             "Maze Intermediate has separate clocks for Focus preparation and the run. Start at Restart Challenge. Confirm the new time and medal on MAZE - INTERMEDIATE COMPLETE.",
             "Loop Advanced and Hook Beginner use PC milliseconds from the start of the log, before the menu input. The original starts on Map. The portable macro starts on Restart Challenge and stops at COMPLETE. Check the game time and medal there.",
+            "Maze Advanced needs GTA6_CAPTURE_INDEX for 1080p60 HDMI video. Highlight Restart Challenge. The log starts one menu action earlier on Map. Confirm the new time and medal on MAZE - ADVANCED COMPLETE.",
             "Alien frame_ms and scheduled_ms start at the first menu input. Each timing_ms row gives the corresponding PC dispatch time and call duration. The final input releases L2.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
@@ -158,6 +162,7 @@ def export():
         ],
         "requires": ["Local Windows shell and image viewing", "Python 3.14 and requirements.txt",
                      "PS5 Remote Play via PsConnector v0.0.1-dev.2",
+                     "Maze Advanced only: 1080p60 HDMI capture with GTA6_CAPTURE_INDEX set to its DirectShow device index",
                      "Player's own reference images from a 1280x720 feed in lokalt/work or --data DIR"],
         "workflow": [
             "Use the project folder and its virtual environment. Check python baner.py tjek and python ai.py plan.",

@@ -90,6 +90,9 @@ def check_row(name, row):
     if name == "Griffin-Maze-Intermediate":
         from motor.maze_intermediate import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Griffin-Maze-Advanced":
+        from motor.maze_advanced import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -142,11 +145,12 @@ def check():
                 "salo_kant.npz", "salo_tal.npz", "spilur.npz",
             )), "Ugyldige Saloon Advanced-referencer")
             continue
-        if name == "Griffin-Maze-Intermediate":
+        if name in ("Griffin-Maze-Intermediate", "Griffin-Maze-Advanced"):
+            group = "maze-advanced" if name.endswith("-Advanced") else "maze"
             require(paths == [
                 "griffin/loop/advanced-arrow.png", "griffin/loop/finish.jpg",
                 "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
-                "griffin/maze/complete.jpg", "griffin/maze/restart.png",
+                f"griffin/{group}/complete.jpg", f"griffin/{group}/restart.png",
             ], "Ugyldige Maze-referencer")
             continue
         if name == "Griffin-Hook-Beginner":
@@ -186,6 +190,7 @@ def new_rounds(source):
     # a different folder name. Identify copies by the actual completion frame.
     for folder in sorted(folders):
         if folder.is_dir() and folder.relative_to(source) not in known:
+            maze = folder.relative_to(source).parts[0] == "Griffin-Maze"
             if folder.parent == source / "Griffin-Loop/Advanced/Guld":
                 from motor.loop_advanced import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Zombie-Advanced":
@@ -194,17 +199,25 @@ def new_rounds(source):
                 from motor.zombie_master import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Saloon-Advanced":
                 from motor.saloon_advanced import RESULT_SHA256, SOURCE_SHA256
-            elif folder.relative_to(source).parts[0] == "Griffin-Maze":
-                from motor.maze_intermediate import RESULT_SHA256, SOURCE_SHA256
+            elif maze:
+                from motor import maze_advanced, maze_intermediate
+                level = folder.relative_to(source).parts[1]
+                pairs = {(course.RESULT_SHA256, course.SOURCE_SHA256)
+                         for course in (maze_intermediate, maze_advanced)
+                         if level in ("Guld", course.COURSE.rsplit("-", 1)[1])}
             elif folder.relative_to(source).parts[0] == "Griffin-Hook":
                 from motor.hook_data import RESULT_SHA256, SOURCE_SHA256
             else:
                 print("Kontrollér", folder.relative_to(source).as_posix())
                 continue
             images = [p for p in folder.rglob("resultat*.jpg") if p.is_file()]
+            if maze:
+                images.extend(p for p in folder.rglob("ud_maal.jpg") if p.is_file())
+            else:
+                pairs = {(RESULT_SHA256, SOURCE_SHA256)}
             logs = [p for p in folder.rglob("input*.json") if p.is_file()]
             if len(images) == len(logs) == 1 and images[0].parent == logs[0].parent:
-                if digest(images[0]) == RESULT_SHA256 and digest(logs[0]) == SOURCE_SHA256:
+                if (digest(images[0]), digest(logs[0])) in pairs:
                     continue
             print("Kontrollér", folder.relative_to(source).as_posix())
 

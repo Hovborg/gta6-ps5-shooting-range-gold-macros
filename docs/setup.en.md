@@ -52,6 +52,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `griffin/loop/` | Local reference images for Griffin Loop Beginner, Intermediate and Advanced. |
 | `griffin/hook/` | Pause, completion and pickup references for Griffin Hook Beginner. |
 | `griffin/maze/` | Pause and completion references for Griffin Maze Intermediate. Also uses four shared Loop references. |
+| `griffin/maze-advanced/` | Pause and completion references for Griffin Maze Advanced. Uses the same four shared Loop references as Intermediate. |
 | `zombie_advanced/` | Results screen, compass, HUD and target references for Zombie Advanced. |
 | `zombie_master/` | Results screen, compass, HUD and target references for Zombie Master. |
 
@@ -139,6 +140,10 @@ Select **Griffin → Hook → Beginner** in PS5 Story Mode as Lucia. Use the Eng
 ### Griffin Maze Intermediate
 
 Select **Griffin → Maze → Intermediate** in PS5 Story Mode as Lucia. Use the English HUD and an uncropped 1280 × 720 Remote Play feed. Pause in the challenge and highlight **Restart Challenge**. Follow the [Maze guide](maze.en.md) to capture your own reference images and test the menu offline. For playback, use `Griffin-Maze-Intermediate` in the [launcher command](#run-one-challenge-on-ps5).
+
+### Griffin Maze Advanced
+
+Select **Griffin → Maze → Advanced** as Lucia with the English HUD. Leave **Restart Challenge** highlighted in the pause menu. Follow the [Advanced guide](maze-advanced.en.md) to prepare the references, test the menu offline and select a 1080p60 HDMI capture device in the same terminal as the launcher. Use `Griffin-Maze-Advanced` in the [launcher command](#run-one-challenge-on-ps5).
 
 ### Saloon Beginner
 

@@ -1,6 +1,6 @@
 # Griffin Maze Intermediate
 
-[English](maze.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-maze-intermediate)
+[English](maze.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-maze-intermediate) · [Maze Advanced](maze-advanced.da.md)
 
 Vælg **Griffin → Maze → Intermediate** som Lucia i GTA VI Story Mode på PS5. Guld kræver **højst 35 sekunder**. [Makroen](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) aflæser skærmen under hele løbet. [Rundeloggen](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) indeholder input og målinger til analyse. Afspilning med faste tider ville springe rettelserne undervejs over.
 

@@ -53,8 +53,11 @@ Play as Lucia with the English HUD. Highlight **Restart Challenge**. The macro m
 | Python macro | Challenge ID | Gold target | Run log |
 |---|---|---:|---|
 | [Griffin Maze Intermediate](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | `Griffin-Maze-Intermediate` | 35 s | [Log](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
+| [Griffin Maze Advanced](arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) | `Griffin-Maze-Advanced` | 35 s | [Log](arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) |
 
 Play as Lucia in **Maze → Intermediate** with **Restart Challenge** highlighted in the pause menu. Use the **Fairview Kalinga .50** pistol at 01–02, the **Kozlov KVGA-12** shotgun at 03 and the **Hillinger M306** rifle at 04–05. The macro waits for full Focus behind the line, activates it at 04 and shoots 05 from the same table. It follows the pink zone to the finish. Read the medal and time yourself on the new **MAZE - INTERMEDIATE COMPLETE** screen. The public macro has only been tested offline. [Maze setup and route](docs/maze.en.md)
+
+For **Maze → Advanced**, start as Lucia with **Restart Challenge** highlighted and a 1080p60 HDMI capture device connected. Use the **Fairview Kalinga .50** at 01–02, the **Moreland 850 Shotgun** at 03 and the **Duke 556 Assault Rifle** at 04–05. The macro uses Focus at 04 and steps into the opening for 05. Read the medal and time on **MAZE - ADVANCED COMPLETE**. The public version has only been tested offline. [Advanced setup and route](docs/maze-advanced.en.md)
 
 ## Play with an AI agent
 
@@ -142,10 +145,10 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 
 | Program | Role |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Receives PS5 video and sends controller input. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sends controller input and supplies PS5 preview frames. Maze Advanced reads video from an external HDMI capture device during the run. |
 | Python 3.14 | Runs the macros and schedules controller input. |
 | OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
-| SciPy | Matches detected markers to targets in Griffin Loop Advanced and Hook Beginner. |
+| SciPy | Matches detected markers to targets in Griffin Loop Advanced, Hook Beginner and Maze. |
 | OpenAI Codex | Helped tune the macros by comparing screenshots with input logs between attempts. Playback requires no AI account. |
 | Claude Code and FFmpeg | Used to develop Loop Advanced and Hook Beginner and compare gameplay footage with controller timings. Neither is needed for playback. |
 

@@ -36,6 +36,8 @@ For `Griffin-Hook-Beginner`, follow the [Hook guide](hook.en.md#reference-images
 
 For `Griffin-Maze-Intermediate`, follow the [Maze guide](maze.en.md) and check that `probe` proposes **Cross** with **Restart Challenge** highlighted.
 
+For `Griffin-Maze-Advanced`, follow the [Advanced guide](maze-advanced.en.md) and expect **Cross** from the highlighted **Restart Challenge** menu. Use `python ai.py data Griffin-Maze-Advanced` to inspect the log, which includes the original move from **Map** to **Restart Challenge**.
+
 For Hunting Master, `python ai.py data Hunting-Master` includes menu presses, stick movements and `release_all`. Subtract `start_ms[i]` from each timestamp in `inputs[i]` to get milliseconds since restart. Negative values belong to the menu. The recorded attempt started at the results screen. Start the macro from the pause menu and let it read the screen instead of replaying the recorded buttons.
 
 For `Zombie-Advanced`, follow the [offline start check](zombie.en.md#check-the-starting-screen). Probe a **ZOMBIE - ADVANCED COMPLETE** frame with **Restart** available and look for `first_stick` set to `right` with `x` at `0.5`.
@@ -84,6 +86,8 @@ Each observation replaces `lokalt/ai/screen.png`. Inspect the returned image bef
 **[Griffin Hook Beginner](hook.en.md)** · Verify Lucia, **HOOK - BEGINNER** and **Restart Challenge** highlighted before `run Griffin-Hook-Beginner`. Run one attempt without pausing or retrying. Read the medal and time on a fresh **HOOK - BEGINNER COMPLETE** image and record the time in milliseconds. Gold requires 25 seconds or less. If the macro stops early, inspect a fresh screen before any further input. The public macro has only been tested offline.
 
 **[Griffin Maze Intermediate](maze.en.md)** · Verify that you're playing as Lucia in **MAZE - INTERMEDIATE** with **Restart Challenge** highlighted before `run Griffin-Maze-Intermediate`. Let the macro wait behind the line until Focus is full. Read the medal and time on a fresh **MAZE - INTERMEDIATE COMPLETE** image and record the time in milliseconds. Gold requires 35 seconds or less. If the macro stops early, inspect a fresh screen before any further input.
+
+**[Griffin Maze Advanced](maze-advanced.en.md)** · Verify Lucia, **MAZE - ADVANCED** and **Restart Challenge** highlighted. Set `GTA6_CAPTURE_INDEX` in the terminal before `run Griffin-Maze-Advanced`. The agent uses the PsConnector preview before and after the run. The macro itself reads the HDMI capture and uses PsConnector for input. Read the medal and time on a fresh **MAZE - ADVANCED COMPLETE** image and record the time in milliseconds. Gold requires 35 seconds or less.
 
 **Hunting Master** requires [booth 6 at Rodgers Ranch](setup.en.md#hunting-master) with **Restart Challenge** highlighted in the challenge pause menu. If the pause menu covers the results, close it and read the current medal before recording it.
 

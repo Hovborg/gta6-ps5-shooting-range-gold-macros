@@ -366,5 +366,16 @@
     "kilderunde": "guldprofil-maze-intermediate",
     "billede_sha256": "82a693093f1581fbede82a586f1bf36c82e5da28bc7c3c102e886a1b04afd3bf",
     "note": "Markér Restart Challenge med Lucia. Vent på fuld Focus bag startlinjen. Aflæs tid og medalje på MAZE - INTERMEDIATE COMPLETE."
+  },
+  "Griffin-Maze-Advanced": {
+    "resultat": 34618,
+    "enhed": "ms",
+    "guld": 35000,
+    "kode": "arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py",
+    "log": [
+      "arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json"
+    ],
+    "billede_sha256": "b739472d674162d989a22b8cd2c9c22f12f055fbed71d6c458068f098831d169",
+    "note": "Markér Restart Challenge med Lucia. Brug ekstern HDMI-video. Aflæs tid og medalje på MAZE - ADVANCED COMPLETE."
   }
 }

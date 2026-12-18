@@ -1,6 +1,6 @@
 # Griffin Maze Intermediate
 
-**English** · [Dansk](maze.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-maze-intermediate)
+**English** · [Dansk](maze.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-maze-intermediate) · [Maze Advanced](maze-advanced.en.md)
 
 Select **Griffin → Maze → Intermediate** as Lucia in GTA VI Story Mode on PS5. Gold requires **35 seconds or less**. The [macro](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) reads the screen throughout the run. The [log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) records the inputs and observations for analysis. Replaying those inputs on a fixed timer would skip the corrections.
 
