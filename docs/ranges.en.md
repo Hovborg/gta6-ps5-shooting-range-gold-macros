@@ -41,6 +41,7 @@
 | [Griffin-Compound-Intermediate](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | [Log](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
 | [Griffin-Compound-Advanced](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) | [Log](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json) |
 | [Griffin-Compound-Master](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/griffin_compound_master/compound.py) | [Log](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/log.json) |
+| [Griffin-Villa-Intermediate](../arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/griffin_villa_intermediate/villa.py) | [Log](../arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/log.json) |
 
 ## Cops & Robbers
 
@@ -143,6 +144,10 @@ Gold requires 45 seconds or less. Start as Lucia with **Restart Challenge** high
 ## Griffin Compound Master
 
 Gold requires 55 seconds or less. Position Lucia behind the start line facing the pink barrier, then highlight **Map** in the pause menu. The macro follows the minimap through seven stations, uses Focus for the four rooftop targets and checks for **COMPOUND - MASTER COMPLETE**. The public version has only been tested offline. [Compound Master setup and route](compound-master.en.md)
+
+## Griffin Villa Intermediate
+
+Clear all 12 targets with **at least 50 seconds remaining** for gold. Start as Lucia with **Restart Challenge** highlighted and 1080p60 HDMI capture. The macro uses the supplied rifle throughout and runs without pausing or using Focus. Read the medal and remaining time on **VILLA - INTERMEDIATE COMPLETE**. [Villa setup and route](villa.en.md)
 
 ## Other recordings
 

@@ -46,6 +46,8 @@ Følg [vejledningen til Compound Advanced](compound-advanced.da.md), og kontroll
 
 Følg [vejledningen til Compound Master](compound-master.da.md), og kontrollér, at `probe` foreslår **Options** med **Map** markeret. Kør `python ai.py data Griffin-Compound-Master` for at se rundeloggen.
 
+Følg [Villa-vejledningen](villa.da.md) til `Griffin-Villa-Intermediate`. Kontrollér, at `probe` foreslår **Cross** med **Restart Challenge** markeret.
+
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
 
 Til `Zombie-Advanced` skal du følge [offlinetesten af startskærmen](zombie.da.md#kontrollér-startskærmen). Test et billede af **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Se efter `first_stick` sat til `right` med `x` på `0.5`.
@@ -95,7 +97,7 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **[Griffin Maze Intermediate](maze.da.md)** · Kontrollér, at du spiller som Lucia på **MAZE - INTERMEDIATE** med **Restart Challenge** markeret før `run Griffin-Maze-Intermediate`. Lad makroen vente bag startstregen, til Focus er fuld. Aflæs medaljen og tiden på et nyt billede af **MAZE - INTERMEDIATE COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input.
 
-Til Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced og Compound Master skal du følge den [fælles HDMI-opsætning](opsaetning.md#hdmi-optagelse-til-griffin-maze) og sætte `GTA6_CAPTURE_INDEX` i terminalen før `run`. Agenten bruger PsConnectors forhåndsvisning før og efter løbet. Under løbet bruger makroen HDMI-optageenheden til billeder og PsConnector til input.
+Til Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced, Compound Master og Villa Intermediate skal du følge den [fælles HDMI-opsætning](opsaetning.md#hdmi-optagelse-til-griffin-maze) og sætte `GTA6_CAPTURE_INDEX` i terminalen før `run`. Agenten bruger PsConnectors forhåndsvisning før og efter løbet. Under løbet bruger makroen HDMI-optageenheden til billeder og PsConnector til input.
 
 **[Griffin Maze Advanced](maze-advanced.da.md)** · Kontrollér, at Lucia er på **MAZE - ADVANCED** med **Restart Challenge** markeret før `run Griffin-Maze-Advanced`. Aflæs medaljen og tiden på et nyt billede af **MAZE - ADVANCED COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder.
 
@@ -106,6 +108,8 @@ Til Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced og Comp
 **[Griffin Compound Advanced](compound-advanced.da.md)** · Kontrollér, at Lucia er på **COMPOUND - ADVANCED** med **Restart Challenge** markeret før `run Griffin-Compound-Advanced`. Aflæs medaljen og tiden på et nyt billede af **COMPOUND - ADVANCED COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 45 sekunder.
 
 **[Griffin Compound Master](compound-master.da.md)** · Kontrollér, at Lucia står bag startstregen med kameraet mod den lyserøde barriere på **COMPOUND - MASTER** og **Map** markeret. Kør ét forsøg med `run Griffin-Compound-Master`. Aflæs medaljen og tiden på et nyt billede af **COMPOUND - MASTER COMPLETE**. Guld kræver højst 55 sekunder.
+
+**[Griffin Villa Intermediate](villa.da.md)** · Kontrollér, at Lucia er på **VILLA - INTERMEDIATE** med **Restart Challenge** markeret før `run Griffin-Villa-Intermediate`. Kør ét forsøg uden pause. Aflæs medaljen og tiden tilbage på et nyt billede af **VILLA - INTERMEDIATE COMPLETE**. Registrér tiden tilbage i millisekunder. Guld kræver mindst `50000`. Stopper makroen før tid, så se på et nyt billede før næste input.
 
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 
@@ -124,7 +128,7 @@ Til Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced og Comp
 **[Alien](opsaetning.md#alien)** · Sæt en aktiv runde med Lucia på pause. Med **Map** markeret skal `probe` svare `right`. Advanced holder to pauser. Master holder én på ca. 129 sekunder. Begge fortsætter automatisk. Send ingen menuvalg under pauserne. De samlede sekvenser er kun testet offline. På Intermediate og Advanced tæller uret videre efter sidste input. Vent på resultatet, og hent et nyt skærmbillede, før du registrerer medaljen.
 
 1. Brug `up`, `down`, `left`, `right`, `cross`, `circle`, `l1`, `r1` eller `options` til at navigere. Se det nye billede efter hvert trin. Stop og hent et nyt billede, hvis skærmen har ændret sig eller er uklar.
-2. Kontrollér bane og sværhedsgrad. Start Zombie Advanced, Zombie Master og Saloon Advanced fra deres **COMPLETE**-skærme med **Restart** tilgængelig. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien, Griffin Compound Intermediate og Griffin Compound Master, **Restart Challenge** på Griffin Loop, Hook, Maze og Compound Advanced eller genstart på resten. `run` tjekker startskærmen, før makroen går i gang. Lad andre controllere ligge.
+2. Kontrollér bane og sværhedsgrad. Start Zombie Advanced, Zombie Master og Saloon Advanced fra deres **COMPLETE**-skærme med **Restart** tilgængelig. Brug pausemenuen på de øvrige baner, og markér **Map** på Alien, Griffin Compound Intermediate og Griffin Compound Master, **Restart Challenge** på Griffin Loop, Hook, Maze, Compound Advanced og Villa Intermediate eller genstart på resten. `run` tjekker startskærmen, før makroen går i gang. Lad andre controllere ligge.
 3. Hvis runden går på pause, så kontrollér skærmen, før du genoptager. Gennemfør øvelsen og aflæs resultatet på resultatskærmen. Kontrollér bane og sværhedsgrad igen. Den sidste aflæsning af uret kan afvige fra sluttiden.
 4. Brug `gold`, `silver`, `bronze`, `none` eller `unknown` som `MEDAL`. Angiv `VALUE` som heltal i point eller millisekunder. Eksempelvis er 7,5 sekunder `7500`. Brug `unknown 0`, hvis runden ikke kom i gang. Agenten aflæser medaljen. Programmet kontrollerer guldkravet og kræver, at det har registreret rundens start.
 5. Kør `plan` igen. Afklar `pending`, før du starter næste runde. Hvis en kommando fejler, så hent et nyt billede, før du beslutter, om du vil fortsætte. Resultaterne gemmes i `lokalt/ai/progress.json`.

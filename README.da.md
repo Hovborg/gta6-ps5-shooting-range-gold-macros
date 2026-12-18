@@ -2,7 +2,7 @@
 
 [English](README.md) · **Dansk** · [Installation](docs/opsaetning.md) · [AI-agent](docs/agent.da.md) · [Baner og rundelogge](docs/baner.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Griffin Compound](#griffin-compound) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Griffin Compound](#griffin-compound) · [Griffin Villa](#griffin-villa) · [Rodgers Ranch](#makroer-til-rodgers-ranch)
 
 Makroerne kører på Windows og styrer GTA VI Story Mode via PS5 Remote Play. De bruger billeder på 1280 × 720 til at kontrollere startmenuen. De fleste følger også spillets ur, point eller figurer undervejs.
 
@@ -77,6 +77,14 @@ Brug **Gil's Kalinga .50 Pistol** ved 01–02, **Duke 556 Assault Rifle** ved 03
 På **Compound → Advanced** skal du starte som Lucia med **Restart Challenge** markeret og en HDMI-optageenhed i 1080p60 tilsluttet. Brug **Duke 1922** ved 01–04, **Duke 556 Assault Rifle** ved 05–06 og **Kozlov KVGA-12** ved 07–09. Makroen bruger Focus ved 09. Den offentlige version er kun testet offline. [Opsætning og rute til Advanced](docs/compound-advanced.da.md)
 
 På **Compound → Master** skal du stå som Lucia bag startstregen med kameraet mod den lyserøde barriere og **Map** markeret i pausemenuen. Brug HDMI-optagelse i 1080p60. Brug **Duke 1922** ved 01–02, **Kozlov KVGA-12** ved 03–04 og **Duke 556** ved 05–07. Makroen bruger Focus på taget ved 07. Aflæs medaljen og tiden på **COMPOUND - MASTER COMPLETE**. Den offentlige version er kun testet offline. [Opsætning og rute til Compound Master](docs/compound-master.da.md)
+
+### Griffin Villa
+
+| Python-makro | Banenavn | Guldkrav | Rundelog |
+|---|---|---:|---|
+| [Griffin Villa Intermediate](arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/griffin_villa_intermediate/villa.py) | `Griffin-Villa-Intermediate` | ≥ 50 s tilbage | [Log](arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/log.json) |
+
+Spil som Lucia på **Villa → Intermediate** med **Restart Challenge** markeret og en HDMI-optageenhed i 1080p60 tilsluttet. Brug banens riffel til alle 12 skiver. Makroen kører hele runden uden pause eller Focus. Aflæs medaljen og tiden tilbage på **VILLA - INTERMEDIATE COMPLETE**. Den offentlige makro er kun testet offline. [Opsætning og rute til Villa](docs/villa.da.md)
 
 ## Spil med en AI-agent
 
@@ -164,7 +172,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 
 | Program | Funktion |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced og Compound Master bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced, Compound Master og Villa Intermediate bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
 | Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
 | OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
 | SciPy | Kobler registrerede markører til skiver i Griffin Loop Advanced, Hook Beginner, Maze og Compound Intermediate. |

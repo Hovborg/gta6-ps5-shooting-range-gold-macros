@@ -423,5 +423,17 @@
     "billede_sha256": "b8499e5da1926fe7e26faaedd99e79819e37856de214b3270f975d624d0caecf",
     "source_sha256": "f3a781fdb058dc9c205a6067e1e540bf2cfa591025e730f57bc9a3ee4241859f",
     "note": "Markér Map med Lucia bag den lyserøde startlinje. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - MASTER COMPLETE."
+  },
+  "Griffin-Villa-Intermediate": {
+    "resultat": 54574,
+    "enhed": "ms_tilbage",
+    "guld": 50000,
+    "kode": "arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/griffin_villa_intermediate/villa.py",
+    "log": [
+      "arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/log.json"
+    ],
+    "billede_sha256": "7ce05590cf71a5b50e1c3f253dde137b0731547b7b440ee3ec569e3b8abcbe94",
+    "source_sha256": "4dcb322c06e93dd84837f65899dfec2dd2dab3fb629f33b9a9c0e016f09fce9d",
+    "note": "Markér Restart Challenge med Lucia. Brug ekstern HDMI-video. Aflæs resterende tid og medalje på VILLA - INTERMEDIATE COMPLETE."
   }
 }

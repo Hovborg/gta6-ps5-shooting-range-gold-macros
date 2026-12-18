@@ -2268,5 +2268,30 @@
     "griffin/loop/finish.jpg",
     "griffin/loop/hud.jpg",
     "griffin/loop/north.jpg"
+  ],
+  "Griffin-Villa-Intermediate": [
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg",
+    "griffin/villa/arrow.png",
+    "griffin/villa/complete.jpg",
+    "griffin/villa/north-alt.png",
+    "griffin/villa/restart.png",
+    "griffin/villa/start.jpg",
+    "griffin/villa/t1.png",
+    "griffin/villa/t10.png",
+    "griffin/villa/t11-alt.png",
+    "griffin/villa/t11.png",
+    "griffin/villa/t12.png",
+    "griffin/villa/t2.png",
+    "griffin/villa/t3.png",
+    "griffin/villa/t4.png",
+    "griffin/villa/t5.png",
+    "griffin/villa/t6.png",
+    "griffin/villa/t7.png",
+    "griffin/villa/t8.png",
+    "griffin/villa/t9-alt.png",
+    "griffin/villa/t9-sun.png",
+    "griffin/villa/t9.png"
   ]
 }

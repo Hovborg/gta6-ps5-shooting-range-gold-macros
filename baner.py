@@ -105,6 +105,9 @@ def check_row(name, row):
     if name == "Griffin-Compound-Master":
         from motor.compound_master import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Griffin-Villa-Intermediate":
+        from motor.villa_intermediate import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -156,6 +159,13 @@ def check():
                 "complete.png", "north.png", "patroner.npz", "salo_facade.npz",
                 "salo_kant.npz", "salo_tal.npz", "spilur.npz",
             )), "Ugyldige Saloon Advanced-referencer")
+            continue
+        if name == "Griffin-Villa-Intermediate":
+            files = ("arrow.png", "complete.jpg", "restart.png", "start.jpg", "north-alt.png", "t9-sun.png",
+                     "t9-alt.png", "t11-alt.png", *(f"t{i}.png" for i in range(1, 13)))
+            require(paths == [
+                "griffin/loop/finish.jpg", "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
+            ] + sorted("griffin/villa/" + file for file in files), "Ugyldige Villa-referencer")
             continue
         if name == "Griffin-Compound-Master":
             files = ("baand.png", "ring.png", "sol.png", "map.png", "complete.jpg",
@@ -227,6 +237,15 @@ def new_rounds(source):
         if folder.is_dir() and folder.relative_to(source) not in known:
             maze = folder.relative_to(source).parts[0] == "Griffin-Maze"
             group, level = folder.relative_to(source).parts[:2]
+            if group in ("Griffin-Villa", "Griffin-Villa-Intermediate"):
+                from motor import villa_intermediate as villa
+                logs = [p for p in folder.rglob("input*.json") if p.is_file()]
+                if ((level in ("Guld", "Intermediate") or folder.parent == source / villa.COURSE)
+                        and len(logs) == 1 and digest(logs[0]) == villa.SOURCE_SHA256
+                        and any(digest(p) == villa.RESULT_SHA256 for p in folder.rglob("resultat*.jpg"))):
+                    continue
+                print("Kontrollér", folder.relative_to(source).as_posix())
+                continue
             if group in ("Griffin-Compound", "Griffin-Compound-Intermediate", "Griffin-Compound-Advanced",
                          "Griffin-Compound-Master"):
                 from motor import compound_advanced, compound_intermediate, compound_master

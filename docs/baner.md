@@ -41,6 +41,7 @@
 | [Griffin-Compound-Intermediate](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | [Log](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
 | [Griffin-Compound-Advanced](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) | [Log](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json) |
 | [Griffin-Compound-Master](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/griffin_compound_master/compound.py) | [Log](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/log.json) |
+| [Griffin-Villa-Intermediate](../arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/griffin_villa_intermediate/villa.py) | [Log](../arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/log.json) |
 
 ## Cops & Robbers
 
@@ -143,6 +144,10 @@ Guld kræver højst 45 sekunder. Start som Lucia med **Restart Challenge** marke
 ## Griffin Compound Master
 
 Guld kræver højst 55 sekunder. Stå som Lucia bag startstregen med kameraet mod den lyserøde barriere, og markér **Map** i pausemenuen. Makroen følger minikortet gennem syv poster, bruger Focus ved de fire skiver på taget og kontrollerer for **COMPOUND - MASTER COMPLETE**. Den offentlige version er kun testet offline. [Opsætning og rute til Compound Master](compound-master.da.md)
+
+## Griffin Villa Intermediate
+
+Skyd alle 12 skiver med **mindst 50 sekunder tilbage** for at få guld. Start som Lucia med **Restart Challenge** markeret og HDMI-optagelse i 1080p60. Makroen bruger banens riffel hele vejen og kører uden pause eller Focus. Aflæs medaljen og tiden tilbage på **VILLA - INTERMEDIATE COMPLETE**. [Opsætning og rute til Villa](villa.da.md)
 
 ## Andre optagelser
 

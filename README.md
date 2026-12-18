@@ -2,7 +2,7 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Griffin Compound](#griffin-compound) · [Rodgers Ranch](#rodgers-ranch-macros)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Griffin Compound](#griffin-compound) · [Griffin Villa](#griffin-villa) · [Rodgers Ranch](#rodgers-ranch-macros)
 
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
@@ -77,6 +77,14 @@ Use **Gil's Kalinga .50 Pistol** at 01–02, the **Duke 556 Assault Rifle** at 0
 For **Compound → Advanced**, start as Lucia with **Restart Challenge** highlighted and a 1080p60 HDMI capture device connected. Use the **Duke 1922** at 01–04, the **Duke 556 Assault Rifle** at 05–06 and the **Kozlov KVGA-12** at 07–09. The macro uses Focus at 09. The public version has only been tested offline. [Advanced setup and route](docs/compound-advanced.en.md)
 
 For **Compound → Master**, position Lucia behind the start line facing the pink barrier and highlight **Map** in the pause menu. Use 1080p60 HDMI capture. Use the **Duke 1922** at 01–02, the **Kozlov KVGA-12** at 03–04 and the **Duke 556** at 05–07. The macro uses Focus on the roof at 07. Read the medal and time on **COMPOUND - MASTER COMPLETE**. The public version has only been tested offline. [Compound Master setup and route](docs/compound-master.en.md)
+
+### Griffin Villa
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin Villa Intermediate](arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/griffin_villa_intermediate/villa.py) | `Griffin-Villa-Intermediate` | ≥ 50 s remaining | [Log](arkiv/Griffin-Villa-Intermediate/Guldrunde-54-574/log.json) |
+
+Play as Lucia in **Villa → Intermediate** with **Restart Challenge** highlighted and a 1080p60 HDMI capture device connected. Use the supplied rifle for all 12 targets. The macro runs continuously without Focus. Read the medal and time remaining on **VILLA - INTERMEDIATE COMPLETE**. The public macro has only been tested offline. [Villa setup and route](docs/villa.en.md)
 
 ## Play with an AI agent
 
@@ -164,7 +172,7 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 
 | Program | Role |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sends controller input and supplies PS5 preview frames. Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced and Compound Master read video from an external HDMI capture device during the run. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sends controller input and supplies PS5 preview frames. Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced, Compound Master and Villa Intermediate read video from an external HDMI capture device during the run. |
 | Python 3.14 | Runs the macros and schedules controller input. |
 | OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
 | SciPy | Matches detected markers to targets in Griffin Loop Advanced, Hook Beginner, Maze and Compound Intermediate. |
