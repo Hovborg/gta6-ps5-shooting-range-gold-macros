@@ -86,6 +86,9 @@ def challenge(name):
     if name == "Griffin-Compound-Advanced":
         from motor.compound_advanced import details
         entry.update(details(logs[0]))
+    if name == "Griffin-Compound-Master":
+        from motor.compound_master import details
+        entry.update(details(logs[0]))
     if name == "Zombie-Advanced":
         from motor.zombie_advanced import details
         entry.update(details(logs[0]))
@@ -167,6 +170,7 @@ def export():
             "Maze Master also starts at Restart Challenge. Each target has one scoring area. The log includes the move from Map and recoil checks at 01–03. Read the new time and medal on MAZE - MASTER COMPLETE.",
             "Compound Intermediate starts at the line with Map highlighted. Options resumes play. The two input arrays use separate host clocks around a pause in the same attempt. Check COMPOUND - INTERMEDIATE COMPLETE.",
             "Compound Advanced starts on Restart Challenge. Skip the recorded move from Map. Use HDMI feedback at all nine stations and check the new time and medal on COMPOUND - ADVANCED COMPLETE.",
+            "Compound Master starts on Map behind the pink start barrier. Options resumes play. The recording starts unpaused. Use HDMI feedback at all seven stations and check COMPOUND - MASTER COMPLETE.",
             "Alien frame_ms and scheduled_ms start at the first menu input. Each timing_ms row gives the corresponding PC dispatch time and call duration. The final input releases L2.",
             "Points rows start with event, points, multiplier, remaining time. Five-field rows end with host elapsed time.",
             "Longer Hunting rows end with matching data. Market rows start with event and elapsed game time, then matching data and host time.",
@@ -174,14 +178,14 @@ def export():
         ],
         "requires": ["Local Windows shell and image viewing", "Python 3.14 and requirements.txt",
                      "PS5 Remote Play via PsConnector v0.0.1-dev.2",
-                     "Maze Advanced, Maze Master, Compound Intermediate and Compound Advanced require 1080p60 HDMI capture with GTA6_CAPTURE_INDEX set to its DirectShow device index",
+                     "Maze Advanced, Maze Master and all Compound courses require 1080p60 HDMI capture with GTA6_CAPTURE_INDEX set to its DirectShow device index",
                      "Player's own reference images from a 1280x720 feed in lokalt/work or --data DIR"],
         "workflow": [
             "Use the project folder and its virtual environment. Check python baner.py tjek and python ai.py plan.",
             "For missing files see python ai.py data ID. Use recorded inputs for analysis only. Run the macro against the current screen.",
             "Only with the player's permission in Story Mode, use python ai.py screen --live CLIENT. Inspect the returned local image.",
             "Use python ai.py menu KEY --seen TOKEN --live CLIENT for one visible menu choice. Inspect each new screen.",
-            "Check range and difficulty. For Zombie Advanced, Zombie Master and Saloon Advanced stay on COMPLETE with Restart available. Highlight Map for Alien and Griffin Compound Intermediate, Restart Challenge for Griffin Loop, Hook, Maze and Compound Advanced, or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once.",
+            "Check range and difficulty. For Zombie Advanced, Zombie Master and Saloon Advanced stay on COMPLETE with Restart available. Highlight Map for Alien, Compound Intermediate and Compound Master, Restart Challenge for Griffin Loop, Hook, Maze and Compound Advanced, or retry for other challenges. Use python ai.py run ID --seen TOKEN --live CLIENT once."
             "Inspect the new screen. Check for a pause overlay. Read the medal on the current results screen.",
             "Read the current result. Use python ai.py record ID MEDAL VALUE --seen TOKEN with points or integer milliseconds.",
             "Refresh the plan. Continue with the next unresolved challenge. Stop on unknown screens, STOP or a player interruption."

@@ -69,7 +69,8 @@ def probe(name, refs, image):
     if proc.returncode:
         raise RuntimeError(proc.stdout[-600:].strip() or f"Launcher exited with {proc.returncode}")
     match = re.search(r"^Første foreslåede input \('([a-z0-9]+)',", proc.stdout, re.MULTILINE)
-    allowed = ("options",) if name == "Griffin-Compound-Intermediate" else ("cross", "right", "up", "l1")
+    resume = name in ("Griffin-Compound-Intermediate", "Griffin-Compound-Master")
+    allowed = ("options",) if resume else ("cross", "right", "up", "l1")
     require(match and match[1] in allowed, "Unrecognised start screen.")
     if name == "Zombie-Master":
         require("Første foreslåede input ('right', 0, 1)" in proc.stdout, "Unexpected camera input.")

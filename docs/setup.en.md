@@ -56,6 +56,7 @@ The paths printed by `--filer` are relative to `lokalt/work`. If you already kee
 | `griffin/maze-master/` | Pause and completion references for Griffin Maze Master. Uses the same four shared Loop references as Advanced. |
 | `griffin/compound-intermediate/` | Pause, completion, finish objective and target references for Griffin Compound Intermediate. Also uses four shared Loop references. |
 | `griffin/compound-advanced/` | Restart, completion and first pistol pair references for Griffin Compound Advanced. Also uses four shared Loop references. |
+| `griffin/compound-master/` | Pause, completion and 16 scoring-area crops. Also uses four shared Loop references. |
 | `zombie_advanced/` | Results screen, compass, HUD and target references for Zombie Advanced. |
 | `zombie_master/` | Results screen, compass, HUD and target references for Zombie Master. |
 
@@ -146,7 +147,7 @@ Select **Griffin → Maze → Intermediate** in PS5 Story Mode as Lucia. Use the
 
 ### HDMI capture for Griffin Maze
 
-Maze Advanced, Maze Master, Compound Intermediate and Compound Advanced use an external 1080p60 HDMI capture device for the game image and PsConnector for controller input. Use the English HUD and keep the colour image uncropped. OpenCV reads the DirectShow device and scales the full frame to 1280 × 720.
+Maze Advanced, Maze Master, Compound Intermediate, Compound Advanced and Compound Master use an external 1080p60 HDMI capture device for the game image and PsConnector for controller input. Use the English HUD and keep the colour image uncropped. OpenCV reads the DirectShow device and scales the full frame to 1280 × 720.
 
 Check that the capture device shows the PS5, then close any other software using the device. Enter its integer Windows DirectShow index in the same PowerShell terminal that will run the macro.
 
@@ -169,6 +170,10 @@ Select **Griffin → Compound → Intermediate** at the range table as Lucia wit
 ### Griffin Compound Advanced
 
 Select **Griffin → Compound → Advanced** at the range table as Lucia with the English HUD. Leave **Restart Challenge** highlighted in the pause menu. Prepare the [HDMI capture](#hdmi-capture-for-griffin-maze) and follow the [Compound Advanced guide](compound-advanced.en.md) to save your references and check for **Cross** offline. Use `Griffin-Compound-Advanced` in the [launcher command](#run-one-challenge-on-ps5).
+
+### Griffin Compound Master
+
+Select **Griffin → Compound → Master** at the range table as Lucia with the English HUD. Stand behind the start line facing the pink barrier, then pause with **Map** highlighted. Follow the [HDMI setup](#hdmi-capture-for-griffin-maze) and the [Compound Master guide](compound-master.en.md). Expect **Options** in the offline check. Use `Griffin-Compound-Master` in the [launcher command](#run-one-challenge-on-ps5).
 
 ### Saloon Beginner
 
@@ -282,7 +287,7 @@ Advanced and Master also use `timing_live/033816_advanced/g5.png` and `timing_li
 
 1. Enable [Remote Play](https://www.playstation.com/en-us/remote-play/) on your PS5.
 2. Download and extract [PsConnector v0.0.1-dev.2 for Windows](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2). Connect your console in `psconnector-view` using the [client instructions](https://github.com/loykin/psconnector).
-3. Select the range and difficulty in GTA VI Story Mode. For Zombie Advanced, Zombie Master and Saloon Advanced, leave the challenge's **COMPLETE** screen visible with **Restart** available. Highlight **Map** in the pause menu for Alien and [Compound Intermediate](#griffin-compound-intermediate). For the remaining challenges, highlight the restart option in the pause menu. Make sure no other program is sending input.
+3. Select the range and difficulty in GTA VI Story Mode. For Zombie Advanced, Zombie Master and Saloon Advanced, leave the challenge's **COMPLETE** screen visible with **Restart** available. Highlight **Map** in the pause menu for Alien, [Compound Intermediate](#griffin-compound-intermediate) and [Compound Master](#griffin-compound-master). For the remaining challenges, highlight the restart option in the pause menu. Make sure no other program is sending input.
 4. Test the menu with `--billede`. Check that the proposed control input makes sense for the screen you selected.
 5. Run the following commands for Zombie Beginner. At the prompt, paste the full path to `python/psconnector.py` from your extracted PsConnector folder.
 

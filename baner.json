@@ -411,5 +411,17 @@
     "billede_sha256": "25a7cac1657d81cb16a4034914ac80fcf20a3e1172ab44d12dd59460b97a14cb",
     "source_sha256": "298c7ccef905bb08b15eb21f1ebe3d7464b524d1f71e738ad61dda3bdd79255c",
     "note": "Markér Restart Challenge med Lucia. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - ADVANCED COMPLETE."
+  },
+  "Griffin-Compound-Master": {
+    "resultat": 54953,
+    "enhed": "ms",
+    "guld": 55000,
+    "kode": "arkiv/Griffin-Compound-Master/Guldrunde-54-953/griffin_compound_master/compound.py",
+    "log": [
+      "arkiv/Griffin-Compound-Master/Guldrunde-54-953/log.json"
+    ],
+    "billede_sha256": "b8499e5da1926fe7e26faaedd99e79819e37856de214b3270f975d624d0caecf",
+    "source_sha256": "f3a781fdb058dc9c205a6067e1e540bf2cfa591025e730f57bc9a3ee4241859f",
+    "note": "Markér Map med Lucia bag den lyserøde startlinje. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - MASTER COMPLETE."
   }
 }

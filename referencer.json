@@ -2244,5 +2244,29 @@
     "griffin/loop/finish.jpg",
     "griffin/loop/hud.jpg",
     "griffin/loop/north.jpg"
+  ],
+  "Griffin-Compound-Master": [
+    "griffin/compound-master/b1.png",
+    "griffin/compound-master/b2.png",
+    "griffin/compound-master/b3.png",
+    "griffin/compound-master/b4.png",
+    "griffin/compound-master/b5.png",
+    "griffin/compound-master/baand.png",
+    "griffin/compound-master/complete.jpg",
+    "griffin/compound-master/map.png",
+    "griffin/compound-master/r1.png",
+    "griffin/compound-master/r2.png",
+    "griffin/compound-master/r3.png",
+    "griffin/compound-master/r4.png",
+    "griffin/compound-master/r5.png",
+    "griffin/compound-master/r6.png",
+    "griffin/compound-master/r7.png",
+    "griffin/compound-master/r8.png",
+    "griffin/compound-master/ring.png",
+    "griffin/compound-master/sol.png",
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

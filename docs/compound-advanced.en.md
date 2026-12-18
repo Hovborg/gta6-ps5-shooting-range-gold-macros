@@ -1,6 +1,6 @@
 # Griffin Compound Advanced
 
-**English** · [Dansk](compound-advanced.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-compound-advanced) · [Compound Intermediate](compound.en.md)
+**English** · [Dansk](compound-advanced.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-compound-advanced) · [Compound Intermediate](compound.en.md) · [Compound Master](compound-master.en.md)
 
 Select **Griffin → Compound → Advanced** at the range table as Lucia in GTA VI Story Mode on PS5. Gold requires **45 seconds or less**. Leave **Restart Challenge** highlighted in the English pause menu. The macro presses Cross once and waits behind the start line for full Focus. [Python macro](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) · [Run log](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json)
 

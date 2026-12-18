@@ -40,6 +40,7 @@
 | [Griffin-Maze-Master](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/griffin_maze_master/master.py) | [Log](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/log.json) |
 | [Griffin-Compound-Intermediate](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | [Log](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
 | [Griffin-Compound-Advanced](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) | [Log](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json) |
+| [Griffin-Compound-Master](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/griffin_compound_master/compound.py) | [Log](../arkiv/Griffin-Compound-Master/Guldrunde-54-953/log.json) |
 
 ## Cops & Robbers
 
@@ -138,6 +139,10 @@ Guld kræver højst 60 sekunder. Start som Lucia bag den første startstreg med 
 ## Griffin Compound Advanced
 
 Guld kræver højst 45 sekunder. Start som Lucia med **Restart Challenge** markeret i pausemenuen. Makroen venter på fuld Focus bag startstregen, bruger den ved den sidste af ni skydeposter og kontrollerer for **COMPOUND - ADVANCED COMPLETE** efter det lyserøde målfelt. Den offentlige version er kun testet offline. [Opsætning og rute til Compound Advanced](compound-advanced.da.md)
+
+## Griffin Compound Master
+
+Guld kræver højst 55 sekunder. Stå som Lucia bag startstregen med kameraet mod den lyserøde barriere, og markér **Map** i pausemenuen. Makroen følger minikortet gennem syv poster, bruger Focus ved de fire skiver på taget og kontrollerer for **COMPOUND - MASTER COMPLETE**. Den offentlige version er kun testet offline. [Opsætning og rute til Compound Master](compound-master.da.md)
 
 ## Andre optagelser
 

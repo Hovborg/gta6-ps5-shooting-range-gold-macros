@@ -1,6 +1,6 @@
 # Griffin Compound Advanced
 
-[English](compound-advanced.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-compound-advanced) · [Compound Intermediate](compound.da.md)
+[English](compound-advanced.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-compound-advanced) · [Compound Intermediate](compound.da.md) · [Compound Master](compound-master.da.md)
 
 Vælg **Griffin → Compound → Advanced** ved banebordet som Lucia i GTA VI Story Mode på PS5. Guld kræver **højst 45 sekunder**. Lad **Restart Challenge** være markeret i den engelske pausemenu. Makroen trykker én gang på Cross og venter bag startstregen på fuld Focus. [Python-makro](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/griffin_compound_advanced/compound.py) · [Rundelog](../arkiv/Griffin-Compound-Advanced/Guldrunde-41-320/log.json)
 
