@@ -51,7 +51,7 @@ def main(argv=None):
     local.guard()
     if args.bane in ("Griffin-Loop-Beginner", "Griffin-Loop-Intermediate",
                      "Griffin-Loop-Advanced", "Griffin-Hook-Beginner", "Griffin-Maze-Intermediate",
-                     "Griffin-Maze-Advanced",
+                     "Griffin-Maze-Advanced", "Griffin-Maze-Master",
                      "Saloon-Advanced", "Zombie-Advanced", "Zombie-Master"):
         from motor.loop_player import play
         return play(ROOT / row["kode"], args.billede, args.live)

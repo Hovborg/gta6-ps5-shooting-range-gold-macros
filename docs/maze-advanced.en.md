@@ -1,12 +1,12 @@
 # Griffin Maze Advanced
 
-**English** · [Dansk](maze-advanced.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-maze-advanced) · [Maze Intermediate](maze.en.md)
+**English** · [Dansk](maze-advanced.da.md) · [Macros](../README.md) · [Setup](setup.en.md) · [Agent](agent.en.md) · [Ranges](ranges.en.md#griffin-maze-advanced) · [Maze Intermediate](maze.en.md) · [Maze Master](maze-master.en.md)
 
 Select **Griffin → Maze → Advanced** as Lucia in GTA VI Story Mode on PS5. Gold requires **35 seconds or less**. The [macro](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) reads the minimap and targets throughout the run. The [run log](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) starts on **Map** and includes Right followed by Cross. For playback, start with **Restart Challenge** already highlighted. The macro uses the current image to steer and aim.
 
 ## Set up the capture
 
-The original run used PsConnector for controller input and a RØDE Streamer X for 1080p60 HDMI capture. The public macro uses OpenCV to read an external Windows DirectShow capture device and scales the full frame to 1280 × 720. OpenCV and NumPy read the game image, and SciPy helps match target markers. Use the English HUD. Keep the image uncropped and in colour.
+The original run used PsConnector for controller input and a RØDE Streamer X for 1080p60 HDMI capture. Follow the [shared HDMI setup](setup.en.md#hdmi-capture-for-griffin-maze) for playback. OpenCV and NumPy read the game image, and SciPy helps match target markers.
 
 Save these files under `lokalt/work`. Take the completion frame from any finished attempt on Advanced.
 
@@ -26,10 +26,9 @@ Save a fresh image of the highlighted pause menu as `lokalt/maze-advanced-pause.
 .\.venv\Scripts\python.exe ai.py data Griffin-Maze-Advanced
 ```
 
-The probe should return **Cross**. For live playback, follow the [PS5 setup](setup.en.md#run-one-challenge-on-ps5) and use the command below. Enter the integer Windows DirectShow index of your 1080p60 HDMI capture device. Check that it shows the PS5 and close any other software using the capture. The launcher gets frames from that device and sends controller inputs through PsConnector.
+The probe should return **Cross**. For live playback, follow the [PS5 setup](setup.en.md#run-one-challenge-on-ps5) and set `GTA6_CAPTURE_INDEX` as shown in the shared HDMI setup before running this command in the same terminal.
 
 ```powershell
-$env:GTA6_CAPTURE_INDEX = (Read-Host "DirectShow capture device index").Trim()
 $clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
 .\.venv\Scripts\python.exe spil.py Griffin-Maze-Advanced --live "$clientPath"
 ```

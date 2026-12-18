@@ -53,6 +53,7 @@ Stierne fra `--filer` starter i `lokalt/work`. Har du allerede dine referencebil
 | `griffin/hook/` | Referencer til pausemenu, resultatskærm og våbenopsamling i Griffin Hook Beginner. |
 | `griffin/maze/` | Referencer til pausemenu og resultatskærm i Griffin Maze Intermediate. Bruger også fire fælles Loop-referencer. |
 | `griffin/maze-advanced/` | Referencer til pausemenu og resultatskærm i Griffin Maze Advanced. Bruger de samme fire Loop-referencer som Intermediate. |
+| `griffin/maze-master/` | Referencer til pausemenu og resultatskærm i Griffin Maze Master. Bruger de samme fire Loop-referencer som Advanced. |
 | `zombie_advanced/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Advanced. |
 | `zombie_master/` | Referencer til resultatskærm, kompas, HUD og figurer i Zombie Master. |
 
@@ -141,9 +142,23 @@ Vælg **Griffin → Hook → Beginner** i Story Mode på PS5 som Lucia. Brug eng
 
 Vælg **Griffin → Maze → Intermediate** i Story Mode på PS5 som Lucia. Brug engelsk HUD og et ubeskåret Remote Play-billede på 1280 × 720. Sæt øvelsen på pause, og markér **Restart Challenge**. Følg [Maze-vejledningen](maze.da.md) for at tage dine egne referencebilleder og teste menuen offline. Brug `Griffin-Maze-Intermediate` i [startkommandoen](#kør-én-runde-på-ps5) ved afspilning.
 
+### HDMI-optagelse til Griffin Maze
+
+Maze Advanced og Master bruger en ekstern HDMI-optageenhed i 1080p60 til spilbilledet og PsConnector til controllerinput. Brug engelsk HUD og et ubeskåret farvebillede. OpenCV henter hele billedet fra DirectShow-enheden og skalerer det til 1280 × 720.
+
+Kontrollér, at optageenheden viser PS5, og luk andre programmer, der bruger den. Angiv enhedens heltalsindeks i Windows DirectShow i samme PowerShell-terminal som makroen.
+
+```powershell
+$env:GTA6_CAPTURE_INDEX = (Read-Host "DirectShow-indeks for optageenheden").Trim()
+```
+
 ### Griffin Maze Advanced
 
-Vælg **Griffin → Maze → Advanced** som Lucia med engelsk HUD. Lad **Restart Challenge** stå markeret i pausemenuen. Følg [Advanced-vejledningen](maze-advanced.da.md) for at tage referencebilleder, teste menuen offline og vælge HDMI-optageenheden i 1080p60 i samme terminal som makroen. Brug `Griffin-Maze-Advanced` i [startkommandoen](#kør-én-runde-på-ps5).
+Vælg **Griffin → Maze → Advanced** som Lucia med engelsk HUD. Lad **Restart Challenge** stå markeret i pausemenuen. Følg [Advanced-vejledningen](maze-advanced.da.md) for at tage referencebilleder og teste menuen offline. Klargør [HDMI-optagelsen](#hdmi-optagelse-til-griffin-maze), og brug `Griffin-Maze-Advanced` i [startkommandoen](#kør-én-runde-på-ps5).
+
+### Griffin Maze Master
+
+Vælg **Griffin → Maze → Master** som Lucia med engelsk HUD. Lad **Restart Challenge** stå markeret i pausemenuen. Følg [Master-vejledningen](maze-master.da.md) for at tage referencebilleder og teste menuen offline. Klargør [HDMI-optagelsen](#hdmi-optagelse-til-griffin-maze), og brug `Griffin-Maze-Master` i [startkommandoen](#kør-én-runde-på-ps5).
 
 ### Saloon Beginner
 

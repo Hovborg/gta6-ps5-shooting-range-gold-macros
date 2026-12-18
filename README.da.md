@@ -54,10 +54,13 @@ Spil som Lucia med engelsk HUD. Markér **Restart Challenge**. Makroen kører é
 |---|---|---:|---|
 | [Griffin Maze Intermediate](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | `Griffin-Maze-Intermediate` | 35 s | [Log](arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 | [Griffin Maze Advanced](arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) | `Griffin-Maze-Advanced` | 35 s | [Log](arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) |
+| [Griffin Maze Master](arkiv/Griffin-Maze-Master/Guldrunde-35-788/griffin_maze_master/master.py) | `Griffin-Maze-Master` | 40 s | [Log](arkiv/Griffin-Maze-Master/Guldrunde-35-788/log.json) |
 
 Spil som Lucia i **Maze → Intermediate** med **Restart Challenge** markeret i pausemenuen. Brug pistolen **Fairview Kalinga .50** ved 01–02, haglgeværet **Kozlov KVGA-12** ved 03 og riflen **Hillinger M306** ved 04–05. Makroen venter på fuld Focus bag startstregen, aktiverer Focus ved 04 og skyder skiverne ved 05 fra samme bord. Den følger det lyserøde felt i mål. Aflæs selv medaljen og tiden på den nye **MAZE - INTERMEDIATE COMPLETE**-skærm. Den offentlige makro er kun testet offline. [Opsætning og rute til Maze](docs/maze.da.md)
 
 I **Maze → Advanced** starter du som Lucia med **Restart Challenge** markeret og en HDMI-optageenhed tilsluttet i 1080p60. Brug **Fairview Kalinga .50** ved 01–02, **Moreland 850 Shotgun** ved 03 og **Duke 556 Assault Rifle** ved 04–05. Makroen bruger Focus ved 04 og går ind i åbningen til 05. Aflæs medaljen og tiden på **MAZE - ADVANCED COMPLETE**. Den offentlige version er kun testet offline. [Opsætning og rute til Advanced](docs/maze-advanced.da.md)
+
+I **Maze → Master** starter du som Lucia med **Restart Challenge** markeret og samme HDMI-opsætning. Brug pistolen **Fairview Kalinga .50** ved 01–02, **Moreland 850 Shotgun** ved 03 og **Duke 556 Assault Rifle** ved 04–05. Hver skive har ét træffelt. Makroen bruger Focus ved 04. Aflæs medaljen og tiden på **MAZE - MASTER COMPLETE**. Den offentlige version er kun testet offline. [Opsætning og rute til Master](docs/maze-master.da.md)
 
 ## Spil med en AI-agent
 
@@ -145,7 +148,7 @@ Følg [vejledningen](docs/opsaetning.md), og læg dine referencebilleder i `loka
 
 | Program | Funktion |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sender controllerinput og henter forhåndsvisning fra PS5. Maze Advanced og Master bruger billeder fra en ekstern HDMI-optageenhed under løbet. |
 | Python 3.14 | Kører makroerne og styrer tidspunktet for hvert tryk og hver bevægelse. |
 | OpenCV og NumPy | Tjekker menuer og aflæser spillets ur, point og andre oplysninger på skærmen. |
 | SciPy | Kobler registrerede markører til skiver i Griffin Loop Advanced, Hook Beginner og Maze. |

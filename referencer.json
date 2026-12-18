@@ -2216,5 +2216,13 @@
     "griffin/loop/north.jpg",
     "griffin/maze-advanced/complete.jpg",
     "griffin/maze-advanced/restart.png"
+  ],
+  "Griffin-Maze-Master": [
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg",
+    "griffin/maze-master/complete.jpg",
+    "griffin/maze-master/restart.png"
   ]
 }

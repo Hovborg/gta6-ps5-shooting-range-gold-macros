@@ -38,6 +38,8 @@ Følg [Maze-vejledningen](maze.da.md) til `Griffin-Maze-Intermediate`, og kontro
 
 Følg [Advanced-vejledningen](maze-advanced.da.md) til `Griffin-Maze-Advanced`. Forvent **Cross** fra pausemenuen med **Restart Challenge** markeret. Kør `python ai.py data Griffin-Maze-Advanced` for at se rundeloggen, som også indeholder det oprindelige skift fra **Map** til **Restart Challenge**.
 
+Følg [Master-vejledningen](maze-master.da.md) til `Griffin-Maze-Master`, og kontrollér, at `probe` foreslår **Cross** med **Restart Challenge** markeret. Kør `python ai.py data Griffin-Maze-Master` for at se den arkiverede rundes input.
+
 For Hunting Master viser `python ai.py data Hunting-Master` menutryk, stickbevægelser og `release_all`. Træk `start_ms[i]` fra hvert tidsstempel i `inputs[i]` for at få millisekunder siden genstart. Negative værdier hører til menuen. Optagelsen begyndte på resultatskærmen. Start makroen fra banens pausemenu, og lad den aflæse spilbilledet frem for at gentage de optagede knaptryk.
 
 Til `Zombie-Advanced` skal du følge [offlinetesten af startskærmen](zombie.da.md#kontrollér-startskærmen). Test et billede af **ZOMBIE - ADVANCED COMPLETE**, hvor **Restart** er tilgængelig. Se efter `first_stick` sat til `right` med `x` på `0.5`.
@@ -87,7 +89,11 @@ Hver aflæsning erstatter `lokalt/ai/screen.png`. Se billedet, før du bruger de
 
 **[Griffin Maze Intermediate](maze.da.md)** · Kontrollér, at du spiller som Lucia på **MAZE - INTERMEDIATE** med **Restart Challenge** markeret før `run Griffin-Maze-Intermediate`. Lad makroen vente bag startstregen, til Focus er fuld. Aflæs medaljen og tiden på et nyt billede af **MAZE - INTERMEDIATE COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder. Hvis makroen stopper før mål, så se på skærmen igen før næste input.
 
-**[Griffin Maze Advanced](maze-advanced.da.md)** · Kontrollér Lucia, **MAZE - ADVANCED** og **Restart Challenge** markeret. Sæt `GTA6_CAPTURE_INDEX` i terminalen før `run Griffin-Maze-Advanced`. Agenten bruger PsConnectors forhåndsvisning før og efter løbet. Selve makroen bruger HDMI-optageenheden til billeder og PsConnector til input. Aflæs medaljen og tiden på et nyt billede af **MAZE - ADVANCED COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder.
+Til Maze Advanced og Master skal du følge den [fælles HDMI-opsætning](opsaetning.md#hdmi-optagelse-til-griffin-maze) og sætte `GTA6_CAPTURE_INDEX` i terminalen før `run`. Agenten bruger PsConnectors forhåndsvisning før og efter løbet. Under løbet bruger makroen HDMI-optageenheden til billeder og PsConnector til input.
+
+**[Griffin Maze Advanced](maze-advanced.da.md)** · Kontrollér, at Lucia er på **MAZE - ADVANCED** med **Restart Challenge** markeret før `run Griffin-Maze-Advanced`. Aflæs medaljen og tiden på et nyt billede af **MAZE - ADVANCED COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 35 sekunder.
+
+**[Griffin Maze Master](maze-master.da.md)** · Kontrollér, at Lucia er på **MAZE - MASTER** med **Restart Challenge** markeret før `run Griffin-Maze-Master`. Aflæs medaljen og tiden på et nyt billede af **MAZE - MASTER COMPLETE**, og registrér tiden i millisekunder. Guld kræver højst 40 sekunder.
 
 **Hunting Master** kræver [plads 6 på Rodgers Ranch](opsaetning.md#hunting-master) med **Restart Challenge** markeret i banens pausemenu. Hvis pausemenuen dækker resultatet, skal du lukke den og aflæse den aktuelle medalje, før du registrerer den.
 

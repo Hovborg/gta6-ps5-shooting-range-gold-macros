@@ -1,12 +1,12 @@
 # Griffin Maze Advanced
 
-[English](maze-advanced.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-maze-advanced) · [Maze Intermediate](maze.da.md)
+[English](maze-advanced.en.md) · **Dansk** · [Makroer](../README.da.md) · [Opsætning](opsaetning.md) · [Agent](agent.da.md) · [Baner](baner.md#griffin-maze-advanced) · [Maze Intermediate](maze.da.md) · [Maze Master](maze-master.da.md)
 
 Vælg **Griffin → Maze → Advanced** som Lucia i GTA VI Story Mode på PS5. Guld kræver **højst 35 sekunder**. [Makroen](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) aflæser minikort og skiver under hele løbet. [Rundeloggen](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) starter på **Map** og indeholder højre efterfulgt af Cross. Start afspilning med **Restart Challenge** markeret. Makroen styrer og sigter efter det aktuelle billede.
 
 ## Klargør billedkilden
 
-Den oprindelige runde brugte PsConnector til controllerinput og en RØDE Streamer X til HDMI-optagelse i 1080p60. Den offentlige makro bruger OpenCV til at hente hele billedet fra en ekstern Windows DirectShow-enhed og skalere det til 1280 × 720. OpenCV og NumPy aflæser spilbilledet, og SciPy hjælper med at koble markører til skiver. Brug engelsk HUD og et ubeskåret farvebillede.
+Den oprindelige runde brugte PsConnector til controllerinput og en RØDE Streamer X til HDMI-optagelse i 1080p60. Følg den [fælles HDMI-opsætning](opsaetning.md#hdmi-optagelse-til-griffin-maze) ved afspilning. OpenCV og NumPy aflæser spilbilledet, og SciPy hjælper med at koble markører til skiver.
 
 Gem filerne under `lokalt/work`. Tag slutbilledet fra et gennemført forsøg på Advanced.
 
@@ -26,10 +26,9 @@ Gem et nyt billede af pausemenuen som `lokalt/maze-advanced-pause.png`. Kontroll
 .\.venv\Scripts\python.exe ai.py data Griffin-Maze-Advanced
 ```
 
-Prøven skal foreslå **Cross**. Følg [PS5-opsætningen](opsaetning.md#kør-én-runde-på-ps5), og brug kommandoen herunder til afspilning. Angiv heltalsindekset i Windows DirectShow for din HDMI-optageenhed i 1080p60. Kontrollér, at enheden viser PS5, og luk andre programmer, der bruger den. Makroen får billeder fra enheden og sender controllerinput gennem PsConnector.
+Prøven skal foreslå **Cross**. Følg [PS5-opsætningen](opsaetning.md#kør-én-runde-på-ps5), og sæt `GTA6_CAPTURE_INDEX` som vist i den fælles HDMI-opsætning. Kør derefter denne kommando i samme terminal.
 
 ```powershell
-$env:GTA6_CAPTURE_INDEX = (Read-Host "DirectShow-indeks for optageenheden").Trim()
 $clientPath = (Read-Host "psconnector.py").Trim().Trim('"')
 .\.venv\Scripts\python.exe spil.py Griffin-Maze-Advanced --live "$clientPath"
 ```

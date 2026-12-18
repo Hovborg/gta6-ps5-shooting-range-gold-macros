@@ -37,6 +37,7 @@
 | [Griffin-Hook-Beginner](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/griffin_hook/spil.py) | [Log](../arkiv/Griffin-Hook-Beginner/Guldrunde-20-201/log.json) |
 | [Griffin-Maze-Intermediate](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | [Log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 | [Griffin-Maze-Advanced](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) | [Log](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) |
+| [Griffin-Maze-Master](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/griffin_maze_master/master.py) | [Log](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/log.json) |
 
 ## Cops & Robbers
 
@@ -123,6 +124,10 @@ Gold requires 35 seconds or less. The class is **Pistol, Shotgun, Rifle**. Start
 ## Griffin Maze Advanced
 
 Gold requires 35 seconds or less. Start as Lucia with **Restart Challenge** highlighted in the pause menu. The run log starts on **Map** and includes the Right press to select **Restart Challenge**. The macro uses video from HDMI capture to track the route and targets. Read the medal and time on the new **MAZE - ADVANCED COMPLETE** screen. [Advanced setup and route](maze-advanced.en.md)
+
+## Griffin Maze Master
+
+Gold requires 40 seconds or less. The class is **Pistol, Shotgun, Rifle**. Start as Lucia with **Restart Challenge** highlighted in the pause menu. The macro uses HDMI capture to track the route and the single scoring area on each target. Read the medal and time on the new **MAZE - MASTER COMPLETE** screen. [Master setup and route](maze-master.en.md)
 
 ## Other recordings
 
