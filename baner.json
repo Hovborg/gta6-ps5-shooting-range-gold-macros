@@ -388,5 +388,16 @@
     ],
     "billede_sha256": "530f9114f52de56474dd3af22b6e279e73f4ed572aecef28806919b39de8872e",
     "note": "Markér Restart Challenge med Lucia. Brug ekstern HDMI-video. Aflæs tid og medalje på MAZE - MASTER COMPLETE."
+  },
+  "Griffin-Compound-Intermediate": {
+    "resultat": 56142,
+    "enhed": "ms",
+    "guld": 60000,
+    "kode": "arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py",
+    "log": [
+      "arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json"
+    ],
+    "billede_sha256": "aea801f0d29fd894ff20c33b107abe272e534dfb42483ce8bf5fefbddd145c0d",
+    "note": "Start med Lucia ved startlinjen fra bordet. Hold pause med Map markeret. Brug ekstern HDMI-video. Aflæs tid og medalje på COMPOUND - INTERMEDIATE COMPLETE."
   }
 }

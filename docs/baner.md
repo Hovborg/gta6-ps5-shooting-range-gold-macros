@@ -38,6 +38,7 @@
 | [Griffin-Maze-Intermediate](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | [Log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 | [Griffin-Maze-Advanced](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) | [Log](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) |
 | [Griffin-Maze-Master](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/griffin_maze_master/master.py) | [Log](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/log.json) |
+| [Griffin-Compound-Intermediate](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | [Log](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
 
 ## Cops & Robbers
 
@@ -128,6 +129,10 @@ Guld kræver højst 35 sekunder. Start som Lucia med **Restart Challenge** marke
 ## Griffin Maze Master
 
 Guld kræver højst 40 sekunder. Klassen er **Pistol, Shotgun, Rifle**. Start som Lucia med **Restart Challenge** markeret i pausemenuen. Makroen følger ruten og det ene træffelt på hver skive med billeder fra HDMI-optageenheden. Aflæs medaljen og tiden på den nye **MAZE - MASTER COMPLETE**-skærm. [Opsætning og rute til Master](maze-master.da.md)
+
+## Griffin Compound Intermediate
+
+Guld kræver højst 60 sekunder. Start som Lucia bag den første startstreg med fuld Focus og **Map** markeret i pausemenuen. Makroen bruger HDMI-optagelse til at følge minikortet, kontrollere skiverne og tjekke for **Reach the finish** før udgangen. Aflæs medaljen og tiden på **COMPOUND - INTERMEDIATE COMPLETE**. [Opsætning og rute til Compound](compound.da.md)
 
 ## Andre optagelser
 

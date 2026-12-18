@@ -2,7 +2,7 @@
 
 **English** · [Dansk](README.da.md) · [Installation](docs/setup.en.md) · [AI agent](docs/agent.en.md) · [Ranges and run logs](docs/ranges.en.md)
 
-[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Rodgers Ranch](#rodgers-ranch-macros)
+[Griffin Loop](#griffin-loop) · [Griffin 3-Point](#griffin-3-point) · [Griffin Hook](#griffin-hook) · [Griffin Maze](#griffin-maze) · [Griffin Compound](#griffin-compound) · [Rodgers Ranch](#rodgers-ranch-macros)
 
 These Windows macros control GTA VI Story Mode over PS5 Remote Play. They use a 1280 × 720 video feed to check the start menu. Most also track the game clock, score or targets during play.
 
@@ -61,6 +61,16 @@ Play as Lucia in **Maze → Intermediate** with **Restart Challenge** highlighte
 For **Maze → Advanced**, start as Lucia with **Restart Challenge** highlighted and a 1080p60 HDMI capture device connected. Use the **Fairview Kalinga .50** at 01–02, the **Moreland 850 Shotgun** at 03 and the **Duke 556 Assault Rifle** at 04–05. The macro uses Focus at 04 and steps into the opening for 05. Read the medal and time on **MAZE - ADVANCED COMPLETE**. The public version has only been tested offline. [Advanced setup and route](docs/maze-advanced.en.md)
 
 For **Maze → Master**, start as Lucia with **Restart Challenge** highlighted and the same HDMI setup. Use the **Fairview Kalinga .50** pistol at 01–02, the **Moreland 850 Shotgun** at 03 and the **Duke 556 Assault Rifle** at 04–05. Each target has one scoring area. The macro uses Focus at 04. Read the medal and time on **MAZE - MASTER COMPLETE**. The public version has only been tested offline. [Master setup and route](docs/maze-master.en.md)
+
+### Griffin Compound
+
+| Python macro | Challenge ID | Gold target | Run log |
+|---|---|---:|---|
+| [Griffin Compound Intermediate](arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | `Griffin-Compound-Intermediate` | 60 s | [Log](arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
+
+Enter **Compound → Intermediate** from the range table as Lucia. With full Focus, pause behind the start line and leave **Map** highlighted. The macro resumes with Options and uses 1080p60 HDMI capture to follow the minimap and check targets.
+
+Use **Gil's Kalinga .50 Pistol** at 01–02, the **Duke 556 Assault Rifle** at 03–07 and the **Moreland 850 Shotgun** at 08–10. Read the medal and time on **COMPOUND - INTERMEDIATE COMPLETE**. The public macro has only been tested offline. [Compound setup and route](docs/compound.en.md)
 
 ## Play with an AI agent
 
@@ -148,10 +158,10 @@ Follow the [setup guide](docs/setup.en.md) to prepare your references in `lokalt
 
 | Program | Role |
 |---|---|
-| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sends controller input and supplies PS5 preview frames. Maze Advanced and Master read video from an external HDMI capture device during the run. |
+| [PsConnector](https://github.com/loykin/psconnector/releases/tag/v0.0.1-dev.2) | Sends controller input and supplies PS5 preview frames. Maze Advanced, Maze Master and Compound Intermediate read video from an external HDMI capture device during the run. |
 | Python 3.14 | Runs the macros and schedules controller input. |
 | OpenCV and NumPy | Check menus and read the game clock, score and other on-screen indicators. |
-| SciPy | Matches detected markers to targets in Griffin Loop Advanced, Hook Beginner and Maze. |
+| SciPy | Matches detected markers to targets in Griffin Loop Advanced, Hook Beginner, Maze and Compound Intermediate. |
 | OpenAI Codex | Helped tune the macros by comparing screenshots with input logs between attempts. Playback requires no AI account. |
 | Claude Code and FFmpeg | Used to develop Loop Advanced and Hook Beginner and compare gameplay footage with controller timings. Neither is needed for playback. |
 

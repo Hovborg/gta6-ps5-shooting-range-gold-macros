@@ -34,6 +34,11 @@ def play(script, picture, client):
         if picture is not None:
             still = local.Still(picture)
             frame = capture(still).bgr
+            if script.parents[2].name == "Griffin-Compound-Intermediate":
+                if not refs.menu(frame):
+                    raise ValueError("Markér Map ved startlinjen på Compound Intermediate.")
+                # Still.tap treats Options as an error recovery on older courses.
+                raise local.OfflineStop(f"Første foreslåede input {game.RESUME}. Intet sendt.")
             if script.parents[2].name == "Zombie-Master":
                 if not refs.menu(frame):
                     raise ValueError("Vis ZOMBIE - MASTER COMPLETE med Restart.")

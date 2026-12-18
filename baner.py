@@ -96,6 +96,9 @@ def check_row(name, row):
     if name == "Griffin-Maze-Master":
         from motor.maze_master import verify
         verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
+    if name == "Griffin-Compound-Intermediate":
+        from motor.compound_intermediate import verify
+        verify(row, json.loads(archived(name, row["log"][0], ".json").read_bytes()))
     return len(events)
 
 
@@ -148,6 +151,14 @@ def check():
                 "salo_kant.npz", "salo_tal.npz", "spilur.npz",
             )), "Ugyldige Saloon Advanced-referencer")
             continue
+        if name == "Griffin-Compound-Intermediate":
+            require(paths == [
+                "griffin/compound-intermediate/complete.jpg", "griffin/compound-intermediate/finish.jpg",
+                "griffin/compound-intermediate/map.png", "griffin/compound-intermediate/stairs.png",
+                "griffin/compound-intermediate/targets.png", "griffin/loop/advanced-arrow.png",
+                "griffin/loop/finish.jpg", "griffin/loop/hud.jpg", "griffin/loop/north.jpg",
+            ], "Ugyldige Compound-referencer")
+            continue
         if name in ("Griffin-Maze-Intermediate", "Griffin-Maze-Advanced", "Griffin-Maze-Master"):
             group = "maze" if name.endswith("-Intermediate") else name.removeprefix("Griffin-").lower()
             require(paths == [
@@ -194,6 +205,17 @@ def new_rounds(source):
     for folder in sorted(folders):
         if folder.is_dir() and folder.relative_to(source) not in known:
             maze = folder.relative_to(source).parts[0] == "Griffin-Maze"
+            if folder.relative_to(source).parts[0] in ("Griffin-Compound", "Griffin-Compound-Intermediate"):
+                from motor import compound_intermediate as course
+                level = folder.relative_to(source).parts[1]
+                images = [p for p in folder.rglob("*.jpg") if p.name == "tid1.jpg" or p.name.startswith("resultat")]
+                logs = [p for p in folder.rglob("input*.json") if p.is_file()]
+                if ((level in ("Guld", "Intermediate") or folder.parent == source / course.COURSE)
+                        and len(images) == 1 and digest(images[0]) == course.RESULT_SHA256
+                        and sorted(map(digest, logs)) == sorted(course.SOURCE_HASHES)):
+                    continue
+                print("Kontrollér", folder.relative_to(source).as_posix())
+                continue
             if folder.parent == source / "Griffin-Loop/Advanced/Guld":
                 from motor.loop_advanced import RESULT_SHA256, SOURCE_SHA256
             elif folder.parent == source / "Zombie-Advanced":

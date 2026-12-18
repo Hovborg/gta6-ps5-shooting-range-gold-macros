@@ -2224,5 +2224,16 @@
     "griffin/loop/north.jpg",
     "griffin/maze-master/complete.jpg",
     "griffin/maze-master/restart.png"
+  ],
+  "Griffin-Compound-Intermediate": [
+    "griffin/compound-intermediate/complete.jpg",
+    "griffin/compound-intermediate/finish.jpg",
+    "griffin/compound-intermediate/map.png",
+    "griffin/compound-intermediate/stairs.png",
+    "griffin/compound-intermediate/targets.png",
+    "griffin/loop/advanced-arrow.png",
+    "griffin/loop/finish.jpg",
+    "griffin/loop/hud.jpg",
+    "griffin/loop/north.jpg"
   ]
 }

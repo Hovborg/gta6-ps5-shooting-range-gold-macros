@@ -38,6 +38,7 @@
 | [Griffin-Maze-Intermediate](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/griffin_maze/spil.py) | [Log](../arkiv/Griffin-Maze-Intermediate/Guldrunde-34-277/log.json) |
 | [Griffin-Maze-Advanced](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/griffin_maze_advanced/advanced.py) | [Log](../arkiv/Griffin-Maze-Advanced/Guldrunde-34-618/log.json) |
 | [Griffin-Maze-Master](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/griffin_maze_master/master.py) | [Log](../arkiv/Griffin-Maze-Master/Guldrunde-35-788/log.json) |
+| [Griffin-Compound-Intermediate](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/griffin_compound/compound.py) | [Log](../arkiv/Griffin-Compound-Intermediate/Guldrunde-56-142/log.json) |
 
 ## Cops & Robbers
 
@@ -128,6 +129,10 @@ Gold requires 35 seconds or less. Start as Lucia with **Restart Challenge** high
 ## Griffin Maze Master
 
 Gold requires 40 seconds or less. The class is **Pistol, Shotgun, Rifle**. Start as Lucia with **Restart Challenge** highlighted in the pause menu. The macro uses HDMI capture to track the route and the single scoring area on each target. Read the medal and time on the new **MAZE - MASTER COMPLETE** screen. [Master setup and route](maze-master.en.md)
+
+## Griffin Compound Intermediate
+
+Gold requires 60 seconds or less. Start as Lucia behind the initial line with full Focus and **Map** highlighted in the pause menu. The macro uses HDMI capture to follow the minimap, confirm targets and check for **Reach the finish** before the exit. Read the medal and time on **COMPOUND - INTERMEDIATE COMPLETE**. [Compound setup and route](compound.en.md)
 
 ## Other recordings
 
